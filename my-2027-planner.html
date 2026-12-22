@@ -115,6 +115,49 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 
 .calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.calendar-toolbar h3{margin:0}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.calendar-cell{min-width:0;min-height:62px;border:1px solid #ffffff30;background:#ffffff10;border-radius:12px;padding:6px;color:#fff;text-align:left}.calendar-cell.weekday{min-height:auto;text-align:center;background:transparent;border:0;color:#ffffffa8;font-size:12px;font-weight:700}.calendar-cell.outside{opacity:.35}.calendar-cell.selected{background:linear-gradient(145deg,#eee9ff,#cfc2ff);color:#24164f;border-color:#fff}.calendar-cell.today{box-shadow:inset 0 0 0 1px #fff}.calendar-cell .day-number{font-weight:700;font-size:13px}.calendar-cell .event-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin:5px 2px 0 0;background:#fff}.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:#ffffffc7;font-size:12px}.calendar-legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:5px}.calendar-legend span:nth-child(1):before{background:#a5b4fc}.calendar-legend span:nth-child(2):before{background:#f9a8d4}.calendar-legend span:nth-child(3):before{background:#86efac}.calendar-legend span:nth-child(4):before{background:#fde68a}.calendar-legend span:nth-child(5):before{background:#fdba74}.calendar-event{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff25}.calendar-event small{display:block;color:#ffffffb5}.calendar-event button{flex:0 0 auto}.routine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.routine-grid>div{padding:12px;border-radius:13px;background:#ffffff12;border:1px solid #ffffff25}.routine-grid b,.routine-grid span{display:block}.routine-grid span{font-size:13px;color:#ffffffb9;margin-top:3px}.mealday{padding:12px 0}.mealday .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mealday .field{min-width:0}.mealday .field input{width:100%;min-width:0}.mealday .meal-actions{display:flex;justify-content:flex-end;margin-top:4px}.calendar-actions{flex-wrap:wrap}.calendar-actions .btn{flex:1 1 220px}
 @media(max-width:650px){.calendar-toolbar{flex-wrap:wrap}.calendar-toolbar h3{flex:1;text-align:center}.calendar-cell{min-height:48px;padding:4px;border-radius:9px}.routine-grid{grid-template-columns:1fr}.mealday .row{grid-template-columns:1fr}.calendar-actions .btn{width:100%}}
+
+/* Eğitim oturumları: dar ekranlarda metin ve işlem butonu alt alta */
+#learningSessionList{width:100%;min-width:0}
+#learningSessionList .calendar-event{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  padding:14px 0;
+}
+#learningSessionList .calendar-event>div{min-width:0;width:100%}
+#learningSessionList .calendar-event b{
+  display:block;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.35;
+}
+#learningSessionList .calendar-event small{
+  display:block;
+  margin-top:5px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+#learningSessionList .calendar-event button{
+  display:flex;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  flex:none;
+  box-sizing:border-box;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  justify-self:stretch;
+}
+#learningStats{width:100%;min-width:0}
+#learningStats>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:650px){
+  #learningSessionList .calendar-event{grid-template-columns:minmax(0,1fr)}
+  #learningSessionList .calendar-event button{width:100%;margin:0}
+}
+
 </style>
 </head>
 <body>
