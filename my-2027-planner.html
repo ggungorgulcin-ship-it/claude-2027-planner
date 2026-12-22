@@ -915,7 +915,7 @@ function renderWeek(){const k=wkKey(),a=addDays(mon(now),7*vw),B=blocksFor(k),cu
    col+=`<div class="blk ${x.done?'done':''}" data-b="${x.id}" tabindex="0" role="button" aria-label="${esc(x.t)}, ${fmtT(x.h)}" style="--c:var(--${x.c});top:${top}px;height:${ht}px;left:calc(${x._l/nL*100}% + 3px);width:calc(${100/nL}% - 6px);animation-delay:${j*50}ms"><b>${x.rec?'↻ ':''}${esc(x.t)}</b><small>${fmtT(x.h)}${x.dur!==60?' · '+(x.dur<60?x.dur+' min':(x.dur/60)+' h'):''}</small><button class="x" data-bx="${x.id}" aria-label="Remove ${esc(x.t)}">×</button></div>`});
   if(td){const hn=new Date().getHours()+new Date().getMinutes()/60;if(hn>=H0&&hn<=H1)col+=`<div class="nowl" style="top:${(hn-H0)*PH}px"></div>`}
   h+=col+'</div>'}
- $('#cal').innerHTML=h;renderNums(k,a);renderDaha sonra()}
+ $('#cal').innerHTML=h;renderNums(k,a);renderDaha()}
 const findOwn=(k,id)=>(S.blocks[k]||[]).find(b=>b.id===id);
 function toggleBlock(id){const k=wkKey();let on;if(id.includes(':')){const [rid,d]=id.split(':'),key=k+':'+rid+':'+d;S.recDone[key]=!S.recDone[key];on=S.recDone[key]}else{const b=findOwn(k,id);if(!b)return;b.done=!b.done;on=b.done}
  save();renderWeek();const el=$(`[data-b="${id}"]`)||$(`[data-bt="${id}"]`);if(on){blip(760,.08);burst(el,12)}else blip(420,.05)}
@@ -930,9 +930,9 @@ function renderNums(k,a){let gl=0,sl=[],st=0,pg=0,md=0,ps=0;for(let i=0;i<7;i++)
  const me=Object.values(S.meals[k]||{}).filter(c=>c.ate).length,gy=(S.weeks[k]&&S.weeks[k].gym)||0,av=sl.length?sl.reduce((p,q)=>p+q,0)/sl.length:null;
  const T=[[gl,'glasses of water','t1'],[av==null?'–':av.toFixed(1)+'h','average sleep','t2'],[st>=1000?(Math.round(st/100)/10)+'K':st,'steps','t3'],[pg,'pages read','t4'],[gy,'gym sessions','t6'],[me,'planned meals eaten','t7'],[ps,'gün I posted','t5'],[md,'daily medals','t4']];
  $('#nums').innerHTML=T.map(([n,l,c])=>`<div style="--c:var(--${c})"><b class="dot">${n}</b><small>${l}</small></div>`).join('')}
-function renderDaha sonra(){const L=S.later;$('#later').innerHTML=L.length?L.map(x=>`<div class="chk ${x.d?'done':''}"><button class="box" data-lt="${x.id}" aria-label="Tick off ${esc(x.t)}">${CHECK}</button><span class="t">${esc(x.t)}</span><button class="rm" data-lx="${x.id}" aria-label="Remove ${esc(x.t)}">×</button></div>`).join(''):'<p class="empty">Tarih belirlemediğin notlar burada kalır.</p>';
+function renderDaha(){const L=S.later;$('#later').innerHTML=L.length?L.map(x=>`<div class="chk ${x.d?'done':''}"><button class="box" data-lt="${x.id}" aria-label="Tick off ${esc(x.t)}">${CHECK}</button><span class="t">${esc(x.t)}</span><button class="rm" data-lx="${x.id}" aria-label="Remove ${esc(x.t)}">×</button></div>`).join(''):'<p class="empty">Tarih belirlemediğin notlar burada kalır.</p>';
  const dn=L.filter(x=>x.d).length;chip($('#laterChip'),L.length?dn/L.length:0,'All done');if(!L.length)$('#laterChip').textContent='Empty'}
-function addDaha sonra(){const i=$('#laterIn'),v=i.value.trim();if(!v)return;S.later.push({id:uid(),t:v,d:false});i.value='';save();renderDaha sonra();blip(700,.06)}
+function addDaha sonra(){const i=$('#laterIn'),v=i.value.trim();if(!v)return;S.later.push({id:uid(),t:v,d:false});i.value='';save();renderDaha();blip(700,.06)}
 function sortDump(){const ta=$('#dump'),lines=ta.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length){toast('Write a few thoughts first, one per line');ta.focus();return}
  let w=0,th=0,lt=0;lines.forEach(l=>{const p=parseLine(l);if(p.gün.length){addParsed(p,0);w++}else{const T=day().three,i=T.findIndex(x=>!x.t.trim());if(i>=0){T[i]={t:p.t,d:false};th++}else{S.later.push({id:uid(),t:p.t,d:false});lt++}}});
  ta.value='';S.dump='';save();renderLists();renderBugünCal();
@@ -988,7 +988,7 @@ const pool=slot=>FOOD.map((f,i)=>Object.assign({i},f)).filter(f=>f.s===slot&&(S.
 const mealsOf=k=>S.meals[k]||(S.meals[k]={});
 const groOf=k=>S.groc[k]||(S.groc[k]={got:{},extra:[]});
 const tagsHTML=tg=>tg&&tg.length?`<span class="tags">${tg.map(x=>`<i class="${x}">${TAGN[x]}</i>`).join('')}</span>`:'';
-function renderYemek Planı(){const M=mealsOf(WEEK),a=mon(now);
+function renderYemek(){const M=mealsOf(WEEK),a=mon(now);
  $('#diet').innerHTML=[['veg','Veg'],['egg','+ Eggs'],['all','Everything']].map(([id,n])=>`<button class="${S.diet===id?'on':''}" data-diet="${id}">${n}</button>`).join('');
  let ate=0;$('#plate').innerHTML=SLOTS.map(([s,sn])=>{const k=todayIdx+s,c=M[k];if(c&&c.ate)ate++;return `<div class="meal ${c?'':'none'} ${c&&c.ate?'eaten':''}"><button class="mtop" data-meal="${k}"><span class="em">${c?c.e:'🍽️'}</span><small>${sn}</small><b>${c?esc(c.n):'Tap to pick'}</b>${c?tagsHTML(c.tg):''}</button>${c?`<button class="ate tap" data-ate="${k}">${c.ate?'Ate it ✓':'Ate it'}</button>`:''}</div>`}).join('');
  chip($('#plateChip'),ate/4,'All 4 eaten');
@@ -1004,14 +1004,14 @@ function renderGro(){const M=mealsOf(WEEK),G=groOf(WEEK),map=new Map();Object.va
 function planWeek(){const M=mealsOf(WEEK);let k=0;const used=new Set(Object.values(M).map(c=>c.n));
  SLOTS.forEach(([s])=>{const p=pool(s).sort(()=>Math.random()-.5);for(let i=0;i<7;i++){const key=i+s;if(M[key])continue;const f=p.find(x=>!used.has(x.n))||p[Math.floor(Math.random()*p.length)];used.add(f.n);M[key]={n:f.n,e:f.e,tg:f.tg,ing:f.ing,ate:false};k++}});
  if(!k){toast('Haftam is already planned ✦ tap any meal to swap it');return}
- save();renderYemek Planı();if(!RM)$$('#mgrid .mc:not(.add)').forEach((el,i)=>{el.classList.add('pop');el.style.animationDelay=(i*28)+'ms'});
+ save();renderYemek();if(!RM)$$('#mgrid .mc:not(.add)').forEach((el,i)=>{el.classList.add('pop');el.style.animationDelay=(i*28)+'ms'});
  blip(700,.1);setTimeout(()=>blip(940,.12),160);burst($('#planWeek'),24);toast(k+' meals planned ✦ tap any to swap')}
 let sheetKey=null;
 function openSheet(k){sheetKey=k;const d=+k[0],s=k.slice(1),c=mealsOf(WEEK)[k];$('#shK').textContent=DN[d]+' · '+SLOTS.find(x=>x[0]===s)[1];$('#shT').textContent=c?c.n:'Yemek seç';$('#mIn').value=c&&!(c.ing||[]).length?c.n:'';
  $('#ideas').innerHTML=pool(s).map(f=>`<button class="tap" data-pick="${f.i}"><span class="em">${f.e}</span><span>${esc(f.n)}${tagsHTML(f.tg)}</span></button>`).join('');
  $('#mClr').style.display=c?'':'none';$('#sheet').hidden=false;blip(600,.05);setTimeout(()=>$('#shClose').focus(),50)}
 function closeSheet(){$('#sheet').hidden=true;sheetKey=null}
-function setMeal(k,f){const M=mealsOf(WEEK),old=M[k];M[k]={n:f.n,e:f.e,tg:f.tg||[],ing:f.ing||[],ate:!!(old&&old.ate)};save();closeSheet();renderYemek Planı();blip(760,.08);const el=$(`#mgrid [data-meal="${k}"]`);if(el){el.classList.add('pop');burst(el,12)}}
+function setMeal(k,f){const M=mealsOf(WEEK),old=M[k];M[k]={n:f.n,e:f.e,tg:f.tg||[],ing:f.ing||[],ate:!!(old&&old.ate)};save();closeSheet();renderYemek();blip(760,.08);const el=$(`#mgrid [data-meal="${k}"]`);if(el){el.classList.add('pop');burst(el,12)}}
 function saveCustom(){const v=$('#mIn').value.trim();if(!v||!sheetKey)return;setMeal(sheetKey,{n:v,e:'🍽️',tg:[],ing:[]})}
 function addGro(){const i=$('#groIn'),v=i.value.trim();if(!v)return;const G=groOf(WEEK);if(!G.extra.includes(v))G.extra.push(v);i.value='';save();renderGro();blip(700,.06)}
 
@@ -1074,22 +1074,22 @@ function tapV6(t,D,e){
  if(t.id==='qaBtn'){quickEkle();return 1}
  if(D.bx){removeBlock(D.bx);return 1}
  if(D.bt){toggleBlock(D.bt);return 1}
- if(D.lt){const x=S.later.find(y=>y.id===D.lt);if(x){x.d=!x.d;save();renderDaha sonra();if(x.d){blip(720);burst($(`[data-lt="${D.lt}"]`),10)}}return 1}
- if(D.lx){S.later=S.later.filter(y=>y.id!==D.lx);save();renderDaha sonra();blip(330,.05);return 1}
+ if(D.lt){const x=S.later.find(y=>y.id===D.lt);if(x){x.d=!x.d;save();renderDaha();if(x.d){blip(720);burst($(`[data-lt="${D.lt}"]`),10)}}return 1}
+ if(D.lx){S.later=S.later.filter(y=>y.id!==D.lx);save();renderDaha();blip(330,.05);return 1}
  if(t.id==='laterEkle'){addDaha sonra();return 1}
  if(t.id==='clearWeek'){twoTap(t,'Haftamı temizle',()=>{delete S.blocks[wkKey()];S.rec=[];S.recDone={};S.later=[];save();renderWeek();blip(400,.1)});return 1}
- if(D.diet){S.diet=D.diet;save();renderYemek Planı();blip(500,.04);return 1}
+ if(D.diet){S.diet=D.diet;save();renderYemek();blip(500,.04);return 1}
  if(t.id==='planWeek'){planWeek();return 1}
  if(D.meal){openSheet(D.meal);return 1}
- if(D.ate){const c=mealsOf(WEEK)[D.ate];if(c){c.ate=!c.ate;save();renderYemek Planı();if(c.ate){blip(760);burst($(`[data-ate="${D.ate}"]`),14)}}return 1}
+ if(D.ate){const c=mealsOf(WEEK)[D.ate];if(c){c.ate=!c.ate;save();renderYemek();if(c.ate){blip(760);burst($(`[data-ate="${D.ate}"]`),14)}}return 1}
  if(D.pick){setMeal(sheetKey,FOOD[+D.pick]);return 1}
  if(t.id==='mSurp'){const p=pool(sheetKey.slice(1));setMeal(sheetKey,p[Math.floor(Math.random()*p.length)]);return 1}
- if(t.id==='mClr'){delete mealsOf(WEEK)[sheetKey];save();closeSheet();renderYemek Planı();blip(330,.05);return 1}
+ if(t.id==='mClr'){delete mealsOf(WEEK)[sheetKey];save();closeSheet();renderYemek();blip(330,.05);return 1}
  if(t.id==='mKaydet'){saveCustom();return 1}
  if(t.id==='shClose'){closeSheet();return 1}
  if(D.gro!=null){const G=groOf(WEEK);G.got[D.gro]=!G.got[D.gro];save();renderGro();if(G.got[D.gro])blip(700,.06);return 1}
  if(t.id==='groEkle'){addGro();return 1}
- if(t.id==='clearYemek Planı'){twoTap(t,'Yemek planını temizle',()=>{delete S.meals[WEEK];delete S.groc[WEEK];save();renderYemek Planı();blip(400,.1)});return 1}
+ if(t.id==='clearYemek Planı'){twoTap(t,'Yemek planını temizle',()=>{delete S.meals[WEEK];delete S.groc[WEEK];save();renderYemek();blip(400,.1)});return 1}
  if(D.ses){selS=D.ses;renderWork();blip(520,.05);return 1}
  if(D.set){tickSet(D.set);return 1}
  if(D.rest){S.restDef=+D.rest;save();renderMolaBtns();startMola(S.restDef);blip(640,.06);return 1}
@@ -1155,7 +1155,7 @@ function autoSample(){renderSampleBtn()}
 const VIEWS=['home','today','week','food','work','goals','chapters','wheel','story'];let curCh=1,played=false;
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
- if(v==='week')renderWeek();if(v==='food')renderYemek Planı();if(v==='work')renderWork();
+ if(v==='week')renderWeek();if(v==='food')renderYemek();if(v==='work')renderWork();
  if(v==='home'){renderBig4();renderPixels();if(!played){played=true;setTimeout(playCollage,250)}}
  if(v==='today')renderBugün();if(v==='goals')renderHedefler();if(v==='chapters')renderChaps(curCh);if(v==='wheel')renderWheel();
  window.scrollTo({top:0})}
