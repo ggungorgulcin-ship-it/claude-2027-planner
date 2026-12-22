@@ -252,6 +252,7 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (()=>{'use strict';
+const $=s=>document.querySelector(s);
 const KEY='denge-donusum-ajanda-2027-v1';
 const defaults={habits:{},priorities:{},weekly:{},learning:{},learningSessions:[],learningTargets:{},courseProgress:{},linkedinPosts:[],linkedinTargets:{},fields:{},events:[],courses:['Google AI Professional Certificate','Building Effective Human-Agent Teams (Beta)','AI Agents with MongoDB'],projects:['AI Agent Development ve Governance yol haritası','Agent Impact & Regression Guardian'],discoveries:[],shopping:[],meals:{},prep:{},family:{},monthly:{}};
 let data;try{data=Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){data={...defaults};}
@@ -324,7 +325,6 @@ $('#syncGoogleEvents').onclick=async()=>{
 };
 updateGoogleButtons();
 
-const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>$('#dailyDate').value||new Date().toISOString().slice(0,10);
 const dayData=()=>data.habits[today()]||(data.habits[today()]={});
