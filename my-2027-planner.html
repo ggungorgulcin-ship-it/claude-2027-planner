@@ -745,7 +745,7 @@ function goalProg(g){
 /* time */
 function renderTime(){const y0=new Date(2027,0,1),y1=new Date(2028,0,1),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  let pct=0,d;
- if(mid<y0){d=Math.round((y0-mid)/864e5);$('#cdNum').textContent=d;$('#cdTx').textContent=d===1?'day to 2027':'2027'ye kalan gün';$('#cdLabel').textContent='Geri sayım to 1 January';$('#navDays').textContent=d;$('#navDaysTx').textContent='2027'ye kalan gün'}
+ if(mid<y0){d=Math.round((y0-mid)/864e5);$('#cdNum').textContent=d;$('#cdTx').textContent=d===1?'day to 2027':`2027'ye kalan gün`;$('#cdLabel').textContent='Geri sayım to 1 January';$('#navDays').textContent=d;$('#navDaysTx').textContent=`2027'ye kalan gün`}
  else{d=Math.floor((mid-y0)/864e5)+1;pct=Math.min(100,Math.round((mid-y0)/(y1-y0)*100));$('#cdNum').textContent=d;$('#cdTx').textContent='of 365 gün';$('#cdLabel').textContent='Day of 2027';$('#navDays').textContent='Day '+d;$('#navDaysTx').textContent='of my take-off year'}
  $('#yrPct').textContent=pct+'%';setTimeout(()=>$('#yrBar').style.width=Math.max(pct,1)+'%',300);
  $('#todayDate').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
@@ -830,7 +830,7 @@ function renderHedefler(){const fs=[['all','All'],...AREAS.map(a=>[a.id,a.name])
   else if(g.jar)act=`<div class="cnt"><div style="flex:1"><div class="stat dot" style="font-size:36px">${S.cnt.save||0}K<small>of 10K</small></div><div class="bar"><i style="width:${p*100}%"></i></div></div><div class="pm"><button data-jar="-1" aria-label="Remove 1K">−</button><button class="plus" data-jar="1" aria-label="Ekle 1K">+</button></div></div>`;
   else if(g.n)act=`<div class="cnt"><div class="dots">${Array.from({length:g.n},(_,i)=>`<i class="${i<(S.cnt[g.id]||0)?'on':''}"></i>`).join('')}</div><span style="font-weight:500">${S.cnt[g.id]||0} of ${g.n} ${g.unit}</span><div class="pm"><button class="plus" data-cn="${g.id}" aria-label="Ekle one">+</button></div></div>`;
   else if(g.auto){const v=g.auto==='gym'?wsum(w=>w.gym||0):g.auto==='off'?wsum(w=>w.off!=null?1:0):wsum(w=>w.date?1:0),of=g.auto==='gym'?208:52,u=g.auto==='gym'?'gym sessions':g.auto==='off'?'gün off':'date nights';act=`<div style="margin-top:auto"><div class="row" style="justify-content:space-between;gap:8px"><b style="font-weight:500">${v} of ${of} ${u}</b><span class="chip">from Bugün</span></div><div class="bar"><i style="width:${Math.max(p*100,1)}%"></i></div></div>`}
-  return `<article class="glass goal tc ${g.secret?'secret':''}" style="--c:var(--${({hop:'t1',content:'t4',mba:'t2',body:'t3',mind:'t6',money:'t7',love:'t5',travel:'t1'})[g.area]})"><div class="pic">${pic}<span class="tag">${g.secret?'Özel':ar.name}</span></div><div class="body"><div class="row" style="gap:10px;flex-wrap:nowrap">${ico(ar.i)}<h3>${esc(g.title)}</h3></div><p>${g.secret?'Aralık 2027'ye kadar gizli':esc(g.how)}</p>${act}</div></article>`}).join('')}
+  return `<article class="glass goal tc ${g.secret?'secret':''}" style="--c:var(--${({hop:'t1',content:'t4',mba:'t2',body:'t3',mind:'t6',money:'t7',love:'t5',travel:'t1'})[g.area]})"><div class="pic">${pic}<span class="tag">${g.secret?'Özel':ar.name}</span></div><div class="body"><div class="row" style="gap:10px;flex-wrap:nowrap">${ico(ar.i)}<h3>${esc(g.title)}</h3></div><p>${g.secret?`Aralık 2027'ye kadar gizli`:esc(g.how)}</p>${act}</div></article>`}).join('')}
 
 /* chapters */
 function renderChaps(cur){const C=2*Math.PI*25;
@@ -932,7 +932,7 @@ function renderNums(k,a){let gl=0,sl=[],st=0,pg=0,md=0,ps=0;for(let i=0;i<7;i++)
  $('#nums').innerHTML=T.map(([n,l,c])=>`<div style="--c:var(--${c})"><b class="dot">${n}</b><small>${l}</small></div>`).join('')}
 function renderDaha(){const L=S.later;$('#later').innerHTML=L.length?L.map(x=>`<div class="chk ${x.d?'done':''}"><button class="box" data-lt="${x.id}" aria-label="Tick off ${esc(x.t)}">${CHECK}</button><span class="t">${esc(x.t)}</span><button class="rm" data-lx="${x.id}" aria-label="Remove ${esc(x.t)}">×</button></div>`).join(''):'<p class="empty">Tarih belirlemediğin notlar burada kalır.</p>';
  const dn=L.filter(x=>x.d).length;chip($('#laterChip'),L.length?dn/L.length:0,'All done');if(!L.length)$('#laterChip').textContent='Empty'}
-function addDaha sonra(){const i=$('#laterIn'),v=i.value.trim();if(!v)return;S.later.push({id:uid(),t:v,d:false});i.value='';save();renderDaha();blip(700,.06)}
+function addDaha(){const i=$('#laterIn'),v=i.value.trim();if(!v)return;S.later.push({id:uid(),t:v,d:false});i.value='';save();renderDaha();blip(700,.06)}
 function sortDump(){const ta=$('#dump'),lines=ta.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length){toast('Write a few thoughts first, one per line');ta.focus();return}
  let w=0,th=0,lt=0;lines.forEach(l=>{const p=parseLine(l);if(p.gün.length){addParsed(p,0);w++}else{const T=day().three,i=T.findIndex(x=>!x.t.trim());if(i>=0){T[i]={t:p.t,d:false};th++}else{S.later.push({id:uid(),t:p.t,d:false});lt++}}});
  ta.value='';S.dump='';save();renderLists();renderBugünCal();
@@ -1076,7 +1076,7 @@ function tapV6(t,D,e){
  if(D.bt){toggleBlock(D.bt);return 1}
  if(D.lt){const x=S.later.find(y=>y.id===D.lt);if(x){x.d=!x.d;save();renderDaha();if(x.d){blip(720);burst($(`[data-lt="${D.lt}"]`),10)}}return 1}
  if(D.lx){S.later=S.later.filter(y=>y.id!==D.lx);save();renderDaha();blip(330,.05);return 1}
- if(t.id==='laterEkle'){addDaha sonra();return 1}
+ if(t.id==='laterEkle'){addDaha();return 1}
  if(t.id==='clearWeek'){twoTap(t,'Haftamı temizle',()=>{delete S.blocks[wkKey()];S.rec=[];S.recDone={};S.later=[];save();renderWeek();blip(400,.1)});return 1}
  if(D.diet){S.diet=D.diet;save();renderYemek();blip(500,.04);return 1}
  if(t.id==='planWeek'){planWeek();return 1}
@@ -1101,7 +1101,7 @@ function tapV6(t,D,e){
  return 0}
 document.addEventListener('keydown',e=>{const t=e.target;
  if(e.key==='Escape'&&!$('#sheet').hidden){closeSheet();return}
- if(e.key==='Enter'){if(t.id==='qa'){e.preventDefault();quickEkle()}else if(t.id==='laterIn'){e.preventDefault();addDaha sonra()}else if(t.id==='groIn'){e.preventDefault();addGro()}else if(t.id==='mIn'){e.preventDefault();saveCustom()}else if(t.id==='dump'&&(e.metaKey||e.ctrlKey)){e.preventDefault();sortDump()}else if(t.classList&&t.classList.contains('blk')){e.preventDefault();toggleBlock(t.dataset.b)}}});
+ if(e.key==='Enter'){if(t.id==='qa'){e.preventDefault();quickEkle()}else if(t.id==='laterIn'){e.preventDefault();addDaha()}else if(t.id==='groIn'){e.preventDefault();addGro()}else if(t.id==='mIn'){e.preventDefault();saveCustom()}else if(t.id==='dump'&&(e.metaKey||e.ctrlKey)){e.preventDefault();sortDump()}else if(t.classList&&t.classList.contains('blk')){e.preventDefault();toggleBlock(t.dataset.b)}}});
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset)return;
  if(t.id==='dump'){S.dump=t.value;save();return}
  if(t.id==='line'){day().line=t.value;if(t.value.trim()&&!day().journal){day().journal=true;renderCalm();renderMedals()}save();return}
