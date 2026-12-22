@@ -113,13 +113,15 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
  .nav button{min-height:42px;padding:8px;font-size:12px;gap:6px}
 }
 
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.calendar-toolbar h3{margin:0}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.calendar-cell{min-width:0;min-height:62px;border:1px solid #ffffff30;background:#ffffff10;border-radius:12px;padding:6px;color:#fff;text-align:left}.calendar-cell.weekday{min-height:auto;text-align:center;background:transparent;border:0;color:#ffffffa8;font-size:12px;font-weight:700}.calendar-cell.outside{opacity:.35}.calendar-cell.selected{background:linear-gradient(145deg,#eee9ff,#cfc2ff);color:#24164f;border-color:#fff}.calendar-cell.today{box-shadow:inset 0 0 0 1px #fff}.calendar-cell .day-number{font-weight:700;font-size:13px}.calendar-cell .event-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin:5px 2px 0 0;background:#fff}.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:#ffffffc7;font-size:12px}.calendar-legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:5px}.calendar-legend span:nth-child(1):before{background:#a5b4fc}.calendar-legend span:nth-child(2):before{background:#f9a8d4}.calendar-legend span:nth-child(3):before{background:#86efac}.calendar-legend span:nth-child(4):before{background:#fde68a}.calendar-legend span:nth-child(5):before{background:#fdba74}.calendar-event{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff25}.calendar-event small{display:block;color:#ffffffb5}.calendar-event button{flex:0 0 auto}.routine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.routine-grid>div{padding:12px;border-radius:13px;background:#ffffff12;border:1px solid #ffffff25}.routine-grid b,.routine-grid span{display:block}.routine-grid span{font-size:13px;color:#ffffffb9;margin-top:3px}.mealday{padding:12px 0}.mealday .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mealday .field{min-width:0}.mealday .field input{width:100%;min-width:0}.mealday .meal-actions{display:flex;justify-content:flex-end;margin-top:4px}.calendar-actions{flex-wrap:wrap}.calendar-actions .btn{flex:1 1 220px}
+@media(max-width:650px){.calendar-toolbar{flex-wrap:wrap}.calendar-toolbar h3{flex:1;text-align:center}.calendar-cell{min-height:48px;padding:4px;border-radius:9px}.routine-grid{grid-template-columns:1fr}.mealday .row{grid-template-columns:1fr}.calendar-actions .btn{width:100%}}
 </style>
 </head>
 <body>
 <header><div class="brand"><div><div class="eyebrow">Kişisel planlama alanım</div><h1>2027 Ajanda</h1><p>Denge & Dönüşüm · Öğren, üret, sevdiklerine zaman ayır.</p></div><div class="year">2027</div></div></header>
 <div class="layout">
 <aside class="sidebar"><nav class="nav" aria-label="Ajanda bölümleri">
-<button class="active" data-page="home">✦ Ana Sayfam</button><button data-page="daily">☀ Günlük Planım</button><button data-page="weekly">▦ Haftalık Planım</button><button data-page="career">✧ AI & Kariyer</button><button data-page="family">♡ Ailem & Keşif</button><button data-page="food">♧ Yemek Planım</button><button data-page="budget">₺ Bütçem</button><button data-page="monthly">◷ Aylık Değerlendirmem</button>
+<button class="active" data-page="home">✦ Ana Sayfam</button><button data-page="calendar">▦ Takvimim</button><button data-page="daily">☀ Günlük Planım</button><button data-page="weekly">▦ Haftalık Planım</button><button data-page="career">✧ AI & Kariyer</button><button data-page="family">♡ Ailem & Keşif</button><button data-page="food">♧ Yemek Planım</button><button data-page="budget">₺ Bütçem</button><button data-page="monthly">◷ Aylık Değerlendirmem</button>
 </nav><div class="side-note"><b>Hatırlatma</b><br>Her şeyi aynı anda yapmak zorunda değilim. Planım bana hizmet eder; gerektiğinde değişebilir.</div></aside>
 <main class="content">
 <section class="page active" id="home"><div class="pagehead"><div><div class="eyebrow">Yeni bir yıl, sürdürülebilir bir tempo</div><h2>Merhaba, 2027 ✨</h2></div><span class="tag">Denge & Dönüşüm</span></div>
@@ -129,13 +131,38 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 <article class="card"><h3>Bu yılın öğrenme ritmi</h3><div class="metric">2,25–3 saat</div><p class="muted">Pazartesi, Çarşamba, Perşembe · 21.30 sonrası · 45–60 dakika</p></article>
 <article class="card"><h3>Planın çalışma ilkesi</h3><p>En fazla üç ana öncelik. Hafta sonları aile, keşif ve dinlenme için esnek. Aksayan planı suçluluk duymadan yeniden düzenle.</p></article>
 <article class="card wide"><h3>Bu yıl kendime sözüm</h3><textarea data-save="promise" placeholder="Kendime vermek istediğim söz..."></textarea></article></div></section>
+<section class="page" id="calendar"><div class="pagehead"><div><div class="eyebrow">Etkinliklerini tek yerde gör</div><h2>Takvimim</h2></div><span class="tag">Yerel ajanda takvimi</span></div>
+<div class="grid">
+<article class="card wide">
+ <div class="calendar-toolbar"><button class="btn soft" id="prevMonth" type="button">‹ Önceki</button><h3 id="calendarTitle">Ocak 2027</h3><button class="btn soft" id="nextMonth" type="button">Sonraki ›</button></div>
+ <div class="calendar-grid" id="calendarGrid" aria-label="Aylık takvim"></div>
+ <div class="calendar-legend"><span>İş</span><span>Aile</span><span>AI & Kariyer</span><span>Kişisel</span><span>Gezi</span></div>
+ <div class="field"><label>Seçilen gün</label><div id="selectedDateLabel" class="muted">Bir gün seçin.</div></div>
+ <div id="calendarEvents"></div>
+</article>
+<article class="card">
+ <h3>Etkinlik ekle</h3>
+ <div class="field"><label for="eventTitle">Etkinlik adı</label><input id="eventTitle" type="text" placeholder="Örn. Eylül ile müze gezisi"></div>
+ <div class="field"><label for="eventDate">Tarih</label><input id="eventDate" type="date"></div>
+ <div class="field"><label for="eventStart">Başlangıç</label><input id="eventStart" type="time" value="10:00"></div>
+ <div class="field"><label for="eventEnd">Bitiş</label><input id="eventEnd" type="time" value="11:00"></div>
+ <div class="field"><label for="eventCategory">Kategori</label><select id="eventCategory"><option value="personal">Kişisel</option><option value="work">İş</option><option value="family">Aile</option><option value="career">AI & Kariyer</option><option value="travel">Gezi</option></select></div>
+ <div class="field"><label for="eventNotes">Not</label><textarea id="eventNotes" placeholder="Yer, hazırlık veya hatırlatma notu"></textarea></div>
+ <button class="btn" id="addEvent" type="button">Etkinliği ajandaya ekle</button>
+</article>
+<article class="card wide">
+ <h3>Google Takvim bağlantısı</h3>
+ <p class="muted small">Bu sürümde etkinlikler önce bu tarayıcıdaki ajandaya kaydedilir. Tek etkinliği Google Takvim'de açabilir veya tüm ajanda etkinliklerini .ics dosyası olarak dışa aktarabilirsin. Otomatik çift yönlü senkronizasyon henüz kurulmuş değildir.</p>
+ <div class="row calendar-actions"><button class="btn soft" id="exportIcs" type="button">Etkinlikleri .ics olarak dışa aktar</button><button class="btn soft" id="openGoogleCalendar" type="button">Google Takvim'i aç</button></div>
+</article>
+</div></section>
 <section class="page" id="daily"><div class="pagehead"><div><div class="eyebrow">Küçük ve sürdürülebilir adımlar</div><h2>Günlük Planım</h2></div><input style="max-width:170px" type="date" id="dailyDate"></div>
 <div class="grid"><article class="card"><h3>Günlük alışkanlıklarım</h3><p class="muted small">Kendimi zorlamak için değil, iyi oluşumu desteklemek için.</p><div class="list" id="habits"></div><div class="progress"><span id="habitProgress"></span></div><p class="muted small" id="habitCount"></p></article>
 <article class="card"><h3>Bugünün üç önceliği</h3><div id="priorities"></div><div class="field"><label for="newPriority">Yeni öncelik</label><input id="newPriority" type="text" placeholder="Bugün neye odaklanacağım?"></div><button class="btn soft" id="addPriority">Öncelik ekle</button></article>
-<article class="card wide"><h3>Günün notu</h3><textarea data-save="dailyNote" placeholder="Aklımda kalanlar, iyi gidenler, yarına bırakacaklarım..."></textarea></article></div></section>
+<article class="card wide"><h3>Günün notu</h3><textarea data-save="dailyNote" placeholder="Aklımda kalan fikirler ve notlar..."></textarea></article><article class="card"><h3>Bugün ne iyi gitti?</h3><textarea data-save="dailyGood" placeholder="Küçük de olsa iyi giden bir şey..."></textarea></article><article class="card"><h3>Neyi yarına bırakıyorum?</h3><textarea data-save="dailyTomorrow" placeholder="Yarın ele alacağım işler..."></textarea></article></div></section>
 <section class="page" id="weekly"><div class="pagehead"><div><div class="eyebrow">Gerçekçi bir hafta tasarla</div><h2>Haftalık Planım</h2></div><span class="tag">Esnek plan</span></div>
 <div class="grid"><article class="card wide"><h3>Haftalık öğrenme bloklarım</h3><div class="list" id="learningChecks"></div><p class="muted small">Her oturum 45–60 dakika. Hafta sonu zorunlu öğrenme yok.</p></article>
-<article class="card wide"><h3>Haftanın akışı</h3><p class="muted small">Günlere iş, aile, kişisel zaman veya randevularını yaz. Bu alanlar cihazında saklanır.</p><div class="weekgrid" id="weekGrid"></div></article>
+<article class="card wide"><h3>Haftalık sabit rutinlerim</h3><div class="routine-grid"><div><b>Pazartesi</b><span>AI öğrenme · 21.30 sonrası</span></div><div><b>Çarşamba</b><span>AI / SAP öğrenme · 21.30 sonrası</span></div><div><b>Perşembe</b><span>Öğrenme · Eylül hafta sonu planı</span></div><div><b>Cuma</b><span>Seyahat fırsatlarını değerlendirme</span></div><div><b>Pazar</b><span>Haftalık değerlendirme ve yeni hafta planı</span></div><div><b>Hafta sonu</b><span>Aile, keşif ve dinlenme için esnek zaman</span></div></div><p class="muted small">Google Takvim etkinlikleri ayrıca bağlandığında burada birlikte görüntülenecek; mevcut tekrar eden etkinlikler yeniden oluşturulmayacak.</p></article><article class="card wide"><h3>Haftanın akışı</h3><p class="muted small">Günlere iş, aile, kişisel zaman veya randevularını yaz. Bu alanlar cihazında saklanır.</p><div class="weekgrid" id="weekGrid"></div></article>
 <article class="card wide"><h3>Haftalık değerlendirme</h3><div class="field"><label>Bu hafta ne iyi gitti?</label><textarea data-save="weekGood"></textarea></div><div class="field"><label>Neyi sadeleştirebilirim?</label><textarea data-save="weekSimplify"></textarea></div></article></div></section>
 <section class="page" id="career"><div class="pagehead"><div><div class="eyebrow">Öğren · dene · değer üret</div><h2>AI & Kariyer</h2></div></div>
 <div class="grid"><article class="card wide"><h3>Gelişim odağım</h3><div class="tags"><span class="tag">AI Agent Development</span><span class="tag">Enterprise AI Governance</span><span class="tag">SAP Joule & BTP</span><span class="tag">Agentic AI</span><span class="tag">MCP / A2A</span><span class="tag">Business Automation</span><span class="tag">Enterprise Architecture</span></div></article>
@@ -149,7 +176,7 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 <article class="card wide"><h3>Gezi planlama notları</h3><p class="muted small">Instagram'da kaydettiğin Gezi ve Keşif Arşivi'ni ilham kaynağı olarak kullan. Karar vermeden önce güncel saat, fiyat, ulaşım, yaş uygunluğu, evcil hayvan kabulü ve mevsimselliği doğrula.</p><textarea data-save="tripNotes" placeholder="Gitmek istediğimiz yerler, uygun tarihler, araştırılacak detaylar..."></textarea></article>
 <article class="card wide"><h3>Bu ay Eylül ile deneyeceğimiz yeni şey</h3><textarea data-save="eylulExperience" placeholder="Birlikte keşfedeceğimiz etkinlik veya deneyim..."></textarea></article></div></section>
 <section class="page" id="food"><div class="pagehead"><div><div class="eyebrow">Ailece kolay ve keyifli</div><h2>Yemek Planım</h2></div><span class="tag pink">Pazar hazırlığı: 1–2 saat</span></div>
-<div class="grid"><article class="card wide"><h3>Haftalık menü</h3><p class="muted small">Balık içermeyen, ailece sevilen ve pratik seçeneklerle doldur.</p><div id="meals"></div></article>
+<div class="grid"><article class="card wide"><div class="calendar-toolbar"><h3>Haftalık menü</h3><button class="btn" id="suggestMeals" type="button">Haftalık menü öner</button></div><p class="muted small">Menü önerisi oluşturabilir, beğenmediğin günün yemeğini tek başına değiştirebilirsin. Öneriler balık içermez; son kararı sen verirsin.</p><div id="meals"></div><p class="muted small" id="mealSuggestionNote">Menü henüz oluşturulmadı.</p></article>
 <article class="card"><h3>Alışveriş listem</h3><div id="shopping"></div><div class="field"><label for="shopInput">Listeye ekle</label><input id="shopInput" type="text" placeholder="Alınacak ürün"></div><button class="btn soft" id="addShop">Ürün ekle</button></article>
 <article class="card"><h3>Pazar hazırlığı</h3><div class="list" id="prep"></div></article>
 <article class="card wide"><h3>Buzdolabı / dondurucu notları</h3><textarea data-save="fridge" placeholder="Evde olanlar, dondurulacak porsiyonlar, tüketilecek ürünler..."></textarea></article>
@@ -167,7 +194,7 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 <script>
 (()=>{'use strict';
 const KEY='denge-donusum-ajanda-2027-v1';
-const defaults={habits:{},priorities:{},weekly:{},learning:{},fields:{},courses:['Google AI Professional Certificate','Building Effective Human-Agent Teams (Beta)','AI Agents with MongoDB'],projects:['AI Agent Development ve Governance yol haritası','Agent Impact & Regression Guardian'],discoveries:[],shopping:[],meals:{},prep:{},family:{},monthly:{}};
+const defaults={habits:{},priorities:{},weekly:{},learning:{},fields:{},events:[],courses:['Google AI Professional Certificate','Building Effective Human-Agent Teams (Beta)','AI Agents with MongoDB'],projects:['AI Agent Development ve Governance yol haritası','Agent Impact & Regression Guardian'],discoveries:[],shopping:[],meals:{},prep:{},family:{},monthly:{}};
 let data;try{data=Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){data={...defaults};}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const $=s=>document.querySelector(s);
@@ -184,14 +211,54 @@ function renderPriorities(){const arr=data.priorities[today()]||[];$('#prioritie
 $('#addPriority').onclick=()=>{const v=$('#newPriority').value.trim();if(!v)return;(data.priorities[today()]||(data.priorities[today()]=[])).push({text:v,done:false});$('#newPriority').value='';save();renderPriorities();};
 $('#priorities').addEventListener('change',e=>{if(e.target.dataset.priority!==undefined){data.priorities[today()][+e.target.dataset.priority].done=e.target.checked;save();renderPriorities();}});
 $('#priorities').addEventListener('click',e=>{if(e.target.dataset.delpriority!==undefined){data.priorities[today()].splice(+e.target.dataset.delpriority,1);save();renderPriorities();}});
+const localDate=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+const categoryNames={work:'İş',family:'Aile',career:'AI & Kariyer',personal:'Kişisel',travel:'Gezi'};
+const categoryColors={work:'#a5b4fc',family:'#f9a8d4',career:'#86efac',personal:'#fde68a',travel:'#fdba74'};
+let calendarCursor=new Date(2027,0,1),selectedCalendarDate=localDate(new Date());
+const monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+function renderCalendar(){
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();$('#calendarTitle').textContent=monthNames[m]+' '+y;
+ const first=new Date(y,m,1),offset=(first.getDay()+6)%7,start=new Date(y,m,1-offset);
+ const labels=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+ let out=labels.map(t=>'<div class="calendar-cell weekday">'+t+'</div>').join('');
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=localDate(d),inside=d.getMonth()===m,events=(data.events||[]).filter(e=>e.date===k);
+ out+='<button type="button" class="calendar-cell '+(!inside?'outside ':'')+(k===selectedCalendarDate?'selected ':'')+(k===localDate(new Date())?'today':'')+'" data-caldate="'+k+'"><span class="day-number">'+d.getDate()+'</span><br>'+events.slice(0,4).map(e=>'<i class="event-dot" style="background:'+categoryColors[e.category]+'"></i>').join('')+'</button>';}
+ $('#calendarGrid').innerHTML=out;renderCalendarEvents();
+}
+function renderCalendarEvents(){
+ const d=new Date(selectedCalendarDate+'T12:00:00');$('#selectedDateLabel').textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const events=(data.events||[]).filter(e=>e.date===selectedCalendarDate).sort((a,b)=>(a.start||'').localeCompare(b.start||''));
+ $('#calendarEvents').innerHTML=events.length?events.map(e=>'<div class="calendar-event"><div><b>'+esc(e.title)+'</b><small>'+esc(e.start||'')+(e.end?' – '+esc(e.end):'')+' · '+categoryNames[e.category]+'</small>'+(e.notes?'<small>'+esc(e.notes)+'</small>':'')+'</div><div><button class="btn soft" data-google-event="'+e.id+'" type="button">Google Takvim</button><button class="btn pink" data-delete-event="'+e.id+'" type="button">Sil</button></div></div>').join(''):'<p class="muted small">Bu gün için ajandaya eklenmiş etkinlik yok.</p>';
+}
+$('#calendarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-caldate]');if(!b)return;selectedCalendarDate=b.dataset.caldate;$('#eventDate').value=selectedCalendarDate;renderCalendar();});
+$('#prevMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar();};
+$('#nextMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar();};
+$('#eventDate').value=selectedCalendarDate;
+$('#eventDate').addEventListener('change',()=>{if($('#eventDate').value){selectedCalendarDate=$('#eventDate').value;const d=new Date(selectedCalendarDate+'T12:00:00');calendarCursor=new Date(d.getFullYear(),d.getMonth(),1);renderCalendar();}});
+$('#addEvent').onclick=()=>{const title=$('#eventTitle').value.trim(),date=$('#eventDate').value,start=$('#eventStart').value,end=$('#eventEnd').value;if(!title||!date||!start||!end){alert('Etkinlik adı, tarih ve saatleri doldur.');return;}if(end<=start){alert('Bitiş saati başlangıçtan sonra olmalı.');return;}const ev={id:'ev-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,date,start,end,category:$('#eventCategory').value,notes:$('#eventNotes').value.trim()};(data.events||(data.events=[])).push(ev);save();$('#eventTitle').value='';$('#eventNotes').value='';selectedCalendarDate=date;calendarCursor=new Date(date+'T12:00:00');renderCalendar();};
+function googleEventUrl(ev){const stamp=t=>ev.date.replace(/-/g,'')+'T'+t.replace(':','')+'00';const p=new URLSearchParams({action:'TEMPLATE',text:ev.title,dates:stamp(ev.start)+'/'+stamp(ev.end),details:ev.notes||'',ctz:'Europe/Istanbul'});return 'https://calendar.google.com/calendar/render?'+p.toString();}
+document.body.addEventListener('click',e=>{const g=e.target.closest('[data-google-event]');if(g){const ev=data.events.find(x=>x.id===g.dataset.googleEvent);if(ev)window.open(googleEventUrl(ev),'_blank','noopener');}const del=e.target.closest('[data-delete-event]');if(del){data.events=data.events.filter(x=>x.id!==del.dataset.deleteEvent);save();renderCalendar();}});
+$('#openGoogleCalendar').onclick=()=>window.open('https://calendar.google.com/calendar/u/0/r/month','_blank','noopener');
+$('#exportIcs').onclick=()=>{const escIcs=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//2027 Ajanda//TR'];(data.events||[]).forEach(e=>{lines.push('BEGIN:VEVENT','UID:'+e.id+'@2027-ajanda','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART;TZID=Europe/Istanbul:'+e.date.replace(/-/g,'')+'T'+e.start.replace(':','')+'00','DTEND;TZID=Europe/Istanbul:'+e.date.replace(/-/g,'')+'T'+e.end.replace(':','')+'00','SUMMARY:'+escIcs(e.title));if(e.notes)lines.push('DESCRIPTION:'+escIcs(e.notes));lines.push('END:VEVENT');});lines.push('END:VCALENDAR');const blob=new Blob([lines.join('\\r\\n')],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='2027-ajanda-etkinlikleri.ics';a.click();URL.revokeObjectURL(url);};
 const days=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
 function renderLearning(){const items=[['mon','Pazartesi','AI temelleri ve güncel gelişmeler'],['wed','Çarşamba','SAP Joule, BTP ve Agent Development'],['thu','Perşembe','Uygulama, proje ve öğrenme günlüğü']];$('#learningChecks').innerHTML=items.map(([k,d,t])=>'<div class="checkrow '+(data.learning[k]?'done':'')+'"><input type="checkbox" data-learn="'+k+'" '+(data.learning[k]?'checked':'')+'><label><b>'+d+'</b> · '+t+' <span class="muted small">(45–60 dk)</span></label></div>').join('');}
 $('#learningChecks').addEventListener('change',e=>{if(e.target.dataset.learn){data.learning[e.target.dataset.learn]=e.target.checked;save();renderLearning();}});
 function weekKey(){const d=new Date(today()+'T12:00:00');const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10);}
 function renderWeek(){const key=weekKey();const w=data.weekly[key]||(data.weekly[key]={});const start=new Date(key+'T12:00:00');$('#weekGrid').innerHTML=days.map((name,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);const k=d.toISOString().slice(0,10);return '<div class="daybox"><b>'+name+' · '+d.getDate()+'.'+(d.getMonth()+1)+'.</b><textarea data-week="'+k+'" placeholder="Plan, aile, iş, kendime zaman...">'+esc(w[k]||'')+'</textarea></div>';}).join('');}
 $('#weekGrid').addEventListener('input',e=>{if(e.target.dataset.week){const key=weekKey();(data.weekly[key]||(data.weekly[key]={}))[e.target.dataset.week]=e.target.value;save();}});
-const mealTypes=['Kahvaltı','Öğle','Akşam'];function renderMeals(){const names=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];$('#meals').innerHTML=names.map((d,i)=>'<div class="mealday"><strong>'+d+'</strong><div class="row">'+mealTypes.map((m,j)=>'<div class="field"><label>'+m+'</label><input type="text" data-meal="'+i+'-'+j+'" value="'+esc((data.meals[i+'-'+j])||'')+'" placeholder="Yemek fikri"></div>').join('')+'</div></div>').join('');}
-$('#meals').addEventListener('input',e=>{if(e.target.dataset.meal){data.meals[e.target.dataset.meal]=e.target.value;save();}});
+const mealTypes=['Kahvaltı','Öğle','Akşam'];function renderMeals(){const names=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];$('#meals').innerHTML=names.map((d,i)=>'<div class="mealday"><strong>'+d+'</strong><div class="row">'+mealTypes.map((m,j)=>'<div class="field"><label>'+m+'</label><input type="text" data-meal="'+i+'-'+j+'" value="'+esc((data.meals[i+'-'+j])||'')+'" placeholder="'+m+' önerisi"></div>').join('')+'</div><div class="meal-actions"><button class="btn soft" type="button" data-replace-meal="'+i+'">Bu günü değiştir</button></div></div>').join('');}
+$('#meals').addEventListener('input',e=>{if(e.target.dataset.meal){data.meals[e.target.dataset.meal]=e.target.value;save();}});\n$('#meals').addEventListener('click',e=>{const b=e.target.closest('[data-replace-meal]');if(!b)return;const i=+b.dataset.replaceMeal,options=dinnerIdeas.map(x=>x[i]),current=data.meals[i+'-2'];let next=options.find(x=>x!==current)||options[0];data.meals[i+'-2']=next;save();renderMeals();});
+const dinnerIdeas=[
+ ['Fırında tavuk, bulgur pilavı ve salata','Sebzeli köfte ve yoğurt','Zeytinyağlı taze fasulye ve pirinç pilavı','Tavuklu sebze sote','Fırın makarna ve mevsim salatası','Etli nohut ve bulgur pilavı','Ev yapımı pizza'],
+ ['Izgara köfte, fırın patates','Mercimek köftesi ve ayran','Tavuklu mantarlı makarna','Kıymalı kabak yemeği ve yoğurt','Sebzeli omlet ve çorba','Fırında sebzeli tavuk','Kuru fasulye ve pilav'],
+ ['Etli türlü ve cacık','Tavuk şiş ve bulgur','Peynirli sebzeli börek ve çorba','Kıymalı ıspanak ve yoğurt','Ev yapımı hamburger','Nohutlu sebze yemeği','Fırın köfte ve sebze']];
+function suggestWeeklyMeals(){
+ const choice=dinnerIdeas[Math.floor(Math.random()*dinnerIdeas.length)];
+ const names=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+ names.forEach((_,i)=>{data.meals[i+'-2']=choice[i];});
+ save();renderMeals();$('#mealSuggestionNote').textContent='Menü önerisi oluşturuldu. Beğenmediğin günü tek başına değiştirebilirsin.';
+}
+$('#suggestMeals').onclick=suggestWeeklyMeals;
 const prepItems=['Haftalık menüyü ve evdeki malzemeleri kontrol et','Eksikleri alışveriş listesine ekle','Sebzeleri yıka ve uygun şekilde doğra','Bir çorba veya bakliyat hazırlığı yap','Ana yemek için ön hazırlık yap','Kahvaltılık ve ara öğünleri planla','Porsiyonları soğutup uygun şekilde buzdolabına / dondurucuya kaldır'];
 $('#prep').innerHTML=prepItems.map((t,i)=>'<div class="checkrow '+(data.prep[i]?'done':'')+'"><input type="checkbox" data-prep="'+i+'" '+(data.prep[i]?'checked':'')+'><label>'+t+'</label></div>').join('');
 $('#prep').addEventListener('change',e=>{if(e.target.dataset.prep!==undefined){data.prep[e.target.dataset.prep]=e.target.checked;save();$('#prep').innerHTML=prepItems.map((t,i)=>'<div class="checkrow '+(data.prep[i]?'done':'')+'"><input type="checkbox" data-prep="'+i+'" '+(data.prep[i]?'checked':'')+'><label>'+t+'</label></div>').join('');}});
@@ -199,15 +266,15 @@ function renderList(id,key,placeholder){const arr=data[key]||[];$(id).innerHTML=
 function addList(input,key,id){const v=$(input).value.trim();if(!v)return;(data[key]||(data[key]=[])).push(v);$(input).value='';save();renderList(id,key);}
 $('#addCourse').onclick=()=>addList('#courseInput','courses','#courses');$('#addProject').onclick=()=>addList('#projectInput','projects','#projects');$('#addDiscover').onclick=()=>addList('#discoverInput','discoveries','#discoveries');$('#addShop').onclick=()=>addList('#shopInput','shopping','#shopping');
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;const [key,i]=b.dataset.remove.split('-');data[key].splice(+i,1);save();renderList('#'+({courses:'courses',projects:'projects',discoveries:'discoveries',shopping:'shopping'}[key]),key);});
-function loadFields(){document.querySelectorAll('[data-save]').forEach(el=>{const key=el.dataset.save;el.value=(data.fields[key]??'');});['income','expense'].forEach(k=>{$('#'+k).value=data.fields[k]??'';});updateBalance();}
-document.querySelectorAll('[data-save]').forEach(el=>el.addEventListener('input',()=>{data.fields[el.dataset.save]=el.value;save();}));
+function loadFields(){document.querySelectorAll('[data-save]').forEach(el=>{if(el.closest('#monthly'))return;const key=el.dataset.save;el.value=(data.fields[key]??'');});['income','expense'].forEach(k=>{$('#'+k).value=data.fields[k]??'';});updateBalance();}
+document.querySelectorAll('[data-save]').forEach(el=>{if(el.closest('#monthly'))return;el.addEventListener('input',()=>{data.fields[el.dataset.save]=el.value;save();});});
 function updateBalance(){const a=Number(data.fields.income),b=Number(data.fields.expense);$('#balance').textContent=(data.fields.income!==undefined&&data.fields.expense!==undefined)?(a-b).toLocaleString('tr-TR',{maximumFractionDigits:2})+' ₺':'—';}
 ['income','expense'].forEach(k=>$('#'+k).addEventListener('input',()=>{data.fields[k]=$('#'+k).value;save();updateBalance();}));
 function renderFamily(){const arr=['Emirhan ile LEGO zamanı','Eylül ile ayda bir yeni deneyim','Ailece gezi / keşif zamanı','Birlikte sakin ve telefonsuz zaman'];$('#familyHabits').innerHTML=arr.map((x,i)=>'<div class="checkrow '+(data.family[i]?'done':'')+'"><input type="checkbox" data-family="'+i+'" '+(data.family[i]?'checked':'')+'><label>'+x+'</label></div>').join('');}
 $('#familyHabits').addEventListener('change',e=>{if(e.target.dataset.family!==undefined){data.family[e.target.dataset.family]=e.target.checked;save();renderFamily();}});
 function renderMonthly(){const m=$('#monthSelect').value;document.querySelectorAll('#monthly [data-save]').forEach(el=>{const k=el.dataset.save;el.value=data.monthly[m]?.[k]||'';el.oninput=()=>{(data.monthly[m]||(data.monthly[m]={}))[k]=el.value;save();};});}
 $('#monthSelect').addEventListener('change',renderMonthly);
-renderHabits();renderPriorities();renderLearning();renderWeek();renderMeals();renderList('#courses','courses');renderList('#projects','projects');renderList('#discoveries','discoveries');renderList('#shopping','shopping');renderFamily();loadFields();renderMonthly();
+renderHabits();renderPriorities();renderLearning();renderWeek();renderCalendar();renderMeals();renderList('#courses','courses');renderList('#projects','projects');renderList('#discoveries','discoveries');renderList('#shopping','shopping');renderFamily();loadFields();renderMonthly();
 })();
 </script>
 </body></html>
