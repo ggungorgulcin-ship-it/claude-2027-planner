@@ -528,14 +528,14 @@ input::placeholder,textarea::placeholder{color:var(--iv3)}
     <div class="glass takeoff">
       <div><div class="row" style="justify-content:space-between;gap:10px"><div class="kick" id="cdLabel" style="margin:0">Countdown</div><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Here we go</span></div>
         <div class="count" style="margin-top:10px"><span class="num dot" id="cdNum">–</span><span id="cdTx">days to 2027</span></div></div>
-      <div class="word"><div><small>2026 was</small><b>Busy</b></div><div class="now"><small>2027 is</small><b>Bloom</b></div></div>
-      <p class="quote">“In 2027 I feel calm, strong and proud of my work.”</p>
-      <div><div class="kick" style="margin-bottom:10px">Chapter 1 · Jan – Mar</div><div class="grid" style="gap:8px" id="ch1"></div></div>
+      <div class="word"><div><small>2026'nın kelimesi</small><b>Dönüşüm</b></div><div class="now"><small>2027'nin mottosu</small><b>Denge & Dönüşüm</b></div></div>
+      <p class="quote">“2027'de dengeli bir tempoyla öğreniyor, üretiyor ve sevdiklerime zaman ayırıyorum.”</p>
+      <div><div class="kick" style="margin-bottom:10px">Dönem 1 · Ocak – Mart</div><div class="grid" style="gap:8px" id="ch1"></div></div>
       <div style="margin-top:auto"><div class="row" style="justify-content:space-between"><b style="font-weight:500">Year progress</b><span id="yrPct" class="dot" style="font-size:22px">0%</span></div><div class="bar"><i id="yrBar"></i></div></div>
     </div>
   </div>
   <div class="big4" id="big4"></div>
-  <div class="glass yp tc" style="--c:var(--t2)"><div class="row" style="justify-content:space-between;gap:10px"><div><h3>My year in pixels</h3><p class="sub" style="font-size:15px;margin-top:4px">Every day lights up as I tick off my habits.</p></div><span class="chip" id="ypN"></span></div><div class="ypm" id="ypm"></div><div class="ypg" id="ypg"></div><div class="yleg">Quiet <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> All 7</div></div>
+  <div class="glass yp tc" style="--c:var(--t2)"><div class="row" style="justify-content:space-between;gap:10px"><div><h3>Yılımın günlük izleri</h3><p class="sub" style="font-size:15px;margin-top:4px">Her gün küçük alışkanlıklarımı işaretledikçe ilerlememi görüyorum.</p></div><span class="chip" id="ypN"></span></div><div class="ypm" id="ypm"></div><div class="ypg" id="ypg"></div><div class="yleg">Quiet <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> All 7</div></div>
 </section>
 <section class="view" id="v-today">
   <div class="head"><div><div class="kick" id="todayDate">Today</div><h1>Today + this week</h1></div><div class="medals" id="medals" aria-label="Medals this week"></div></div>
@@ -712,7 +712,7 @@ const day=()=>S.days[TODAY]||(S.days[TODAY]={water:0,sleep:null,steps:0,read:0,s
 const wk=()=>S.weeks[WEEK]||(S.weeks[WEEK]={gym:0,off:null,date:false,focus:null});
 function ensure(){S.blocks=S.blocks||{};S.rec=S.rec||[];S.recDone=S.recDone||{};S.later=S.later||[];S.meals=S.meals||{};S.groc=S.groc||{};S.diet=S.diet||'veg';S.kg=S.kg||{};S.wdone=S.wdone||{}}
 function seed(){ensure();if(!day().three)day().three=[{t:'',d:false},{t:'',d:false},{t:'',d:false}];
- if(!wk().focus)wk().focus=[{t:'Gym 4 times',d:false,auto:'gym'},{t:'',d:false},{t:'',d:false}]}
+ if(!wk().focus)wk().focus=[{t:'Hareket için zaman ayır',d:false},{t:'AI öğrenme bloğu',d:false},{t:'Aile / kendime zaman',d:false}]}
 seed();
 function applyWorld(){const w=WORLDS.includes(S.wv)?S.wv:'violet';if(w==='violet')delete document.documentElement.dataset.w;else document.documentElement.dataset.w=w}
 applyWorld();
@@ -1128,7 +1128,7 @@ function fillSample(){
  const m0=mon(now);
  for(let w=6;w>=0;w--){const ms=addDays(m0,-7*w),wk_=dk(ms),cur=w===0;
   weeks[wk_]={gym:cur?2:rint(3,4),off:cur?6:pick([5,6,6]),date:cur?false:rnd()<.85,
-   focus:cur?[{t:'Finish the proposal',d:true},{t:'Course module 2',d:true},{t:'Film content',d:false},{t:'Gym 4 times',d:false,auto:'gym'}]:[{t:'Gym 4 times',d:false,auto:'gym'},{t:'Ship one work update',d:true},{t:'Batch-film reels',d:rnd()<.7}]};
+   focus:cur?[{t:'Haftanın öncelikli işini tamamla',d:true},{t:'AI öğrenme bloğu',d:true},{t:'Aile zamanı',d:false}]:[{t:'Hareket için zaman ayır',d:false},{t:'İş / AI projesinde ilerle',d:true},{t:'Kendime zaman ayır',d:rnd()<.7}]};
   const ids=['A','B','C','D'].slice(0,weeks[wk_].gym),dd=cur?[0,2]:[0,2,4,5];wdone[wk_]={};ids.forEach((s,j)=>{const dt=dk(addDays(ms,dd[j]));wdone[wk_][s]=dt;
    const plan0=PLAN0.find(p=>p.id===s);plan0.ex.forEach((e,ei)=>{if(/squat|deadlift|press|row|pulldown|thrust|curls|pushdown|swings/i.test(e[0])){const key=s+':'+ei;(kg[key]||(kg[key]={}))[dt]=String(({A:[12,14,0,40,0,0],B:[8,30,25,7,6,15],C:[40,8,0,0,5,0],D:[30,0,12,0,0]})[s][ei]+(6-w)*(s==='A'&&ei===3?2.5:.5))}});
    const dy=days[dt];if(dy){dy.sets={};dy.sets[s]={};plan0.ex.forEach((e,ei)=>dy.sets[s][ei]=Array(nSets(e[1])).fill(true))}})}
