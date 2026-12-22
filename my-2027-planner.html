@@ -214,7 +214,7 @@ $('#priorities').addEventListener('click',e=>{if(e.target.dataset.delpriority!==
 const localDate=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
 const categoryNames={work:'İş',family:'Aile',career:'AI & Kariyer',personal:'Kişisel',travel:'Gezi'};
 const categoryColors={work:'#a5b4fc',family:'#f9a8d4',career:'#86efac',personal:'#fde68a',travel:'#fdba74'};
-let calendarCursor=new Date(2027,0,1),selectedCalendarDate=localDate(new Date());
+let calendarCursor=new Date(2027,0,1),selectedCalendarDate='2027-01-01';
 const monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 function renderCalendar(){
  const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();$('#calendarTitle').textContent=monthNames[m]+' '+y;
