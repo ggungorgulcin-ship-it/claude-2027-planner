@@ -201,7 +201,12 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 </article>
 <article class="card wide">
  <h3>Google Takvim bağlantısı</h3>
- <p class="muted small">Bu sürümde etkinlikler önce bu tarayıcıdaki ajandaya kaydedilir. Tek etkinliği Google Takvim'de açabilir veya tüm ajanda etkinliklerini .ics dosyası olarak dışa aktarabilirsin. Otomatik çift yönlü senkronizasyon henüz kurulmuş değildir.</p>
+ <p class="muted small">Google hesabını bağlayarak 2027 etkinliklerini ajandaya alabilir ve ajandadaki yeni etkinlikleri Google Takvim'e gönderebilirsin. İşlem yapmadan önce onay istenir.</p>
+ <div class="field"><label for="googleClientId">Google OAuth Client ID</label><input id="googleClientId" type="text" autocomplete="off" placeholder="...apps.googleusercontent.com"></div>
+ <div class="row calendar-actions"><button class="btn" id="saveGoogleClientId" type="button">Client ID'yi kaydet</button><button class="btn soft" id="connectGoogle" type="button">Google hesabına bağlan</button></div>
+ <div class="row calendar-actions"><button class="btn soft" id="importGoogleEvents" type="button" disabled>Google'dan 2027 etkinliklerini al</button><button class="btn soft" id="syncGoogleEvents" type="button" disabled>Yeni ajanda etkinliklerini Google'a gönder</button></div>
+ <p class="muted small" id="googleStatus" role="status">Bağlantı henüz kurulmadı. Client ID'yi kaydedip Google hesabına bağlan.</p>
+ <p class="muted small">Erişim anahtarı yalnızca açık oturum süresince bellekte tutulur; sayfa yenilenince yeniden bağlanman gerekir. Client Secret girme. Google'dan alınan etkinlikleri ajandadan silmek, Google Takvim'deki asıl etkinliği silmez.</p>
  <div class="row calendar-actions"><button class="btn soft" id="exportIcs" type="button">Etkinlikleri .ics olarak dışa aktar</button><button class="btn soft" id="openGoogleCalendar" type="button">Google Takvim'i aç</button></div>
 </article>
 </div></section>
@@ -244,12 +249,81 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 <div class="grid"><article class="card"><h3>Bu ayın kazanımları</h3><textarea data-save="monthlyWins" placeholder="Küçük veya büyük, neleri başardım?"></textarea></article><article class="card"><h3>Bana iyi gelenler</h3><textarea data-save="monthlyGood" placeholder="Hangi alışkanlıklar ve anlar iyi geldi?"></textarea></article><article class="card"><h3>Zorlandığım noktalar</h3><textarea data-save="monthlyHard" placeholder="Neyi daha kolay hale getirebilirim?"></textarea></article><article class="card"><h3>Gelecek ayın üç odağı</h3><textarea data-save="monthlyNext" placeholder="En fazla üç gerçekçi öncelik..."></textarea></article></div></section>
 </main></div>
 <div class="footer">Verilerin bu tarayıcıdaki yerel depolama alanında saklanır. Başka cihazlara otomatik aktarılmaz. Düzenli olarak yedek almak istersen verilerini dışa aktarabilirsin.</div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (()=>{'use strict';
 const KEY='denge-donusum-ajanda-2027-v1';
 const defaults={habits:{},priorities:{},weekly:{},learning:{},learningSessions:[],learningTargets:{},courseProgress:{},linkedinPosts:[],linkedinTargets:{},fields:{},events:[],courses:['Google AI Professional Certificate','Building Effective Human-Agent Teams (Beta)','AI Agents with MongoDB'],projects:['AI Agent Development ve Governance yol haritası','Agent Impact & Regression Guardian'],discoveries:[],shopping:[],meals:{},prep:{},family:{},monthly:{}};
 let data;try{data=Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){data={...defaults};}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+let googleAccessToken=null,googleTokenClient=null;
+const GOOGLE_SCOPE='https://www.googleapis.com/auth/calendar.events.owned';
+function googleStatus(message){const el=$('#googleStatus');if(el)el.textContent=message;}
+function updateGoogleButtons(){const ready=!!googleAccessToken;$('#importGoogleEvents').disabled=!ready;$('#syncGoogleEvents').disabled=!ready;}
+$('#googleClientId').value=localStorage.getItem('denge-ajanda-google-client-id')||'';
+$('#saveGoogleClientId').onclick=()=>{const id=$('#googleClientId').value.trim();if(!/^[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/.test(id)){googleStatus('Client ID biçimi geçerli görünmüyor. Google Cloud Console’daki Client ID değerini kontrol et.');return;}localStorage.setItem('denge-ajanda-google-client-id',id);googleTokenClient=null;googleStatus('Client ID bu tarayıcıya kaydedildi. Şimdi Google hesabına bağlanabilirsin.');};
+function connectGoogleCalendar(){
+ const id=localStorage.getItem('denge-ajanda-google-client-id');
+ if(!id){googleStatus('Önce Client ID alanını doldurup kaydet.');return;}
+ if(!window.google?.accounts?.oauth2){googleStatus('Google bağlantı bileşeni henüz yüklenmedi. Birkaç saniye sonra tekrar dene.');return;}
+ googleTokenClient=google.accounts.oauth2.initTokenClient({client_id:id,scope:GOOGLE_SCOPE,callback:async response=>{
+  if(response.error){googleStatus('Google bağlantısı kurulamadı: '+response.error);return;}
+  googleAccessToken=response.access_token;updateGoogleButtons();googleStatus('Google hesabı bağlandı. İstersen 2027 etkinliklerini ajandaya alabilirsin.');
+ }});
+ googleTokenClient.requestAccessToken({prompt:''});
+}
+$('#connectGoogle').onclick=connectGoogleCalendar;
+async function googleApi(path,options={}){
+ if(!googleAccessToken)throw new Error('Google hesabı bağlı değil.');
+ const response=await fetch('https://www.googleapis.com/calendar/v3/'+path,{...options,headers:{'Authorization':'Bearer '+googleAccessToken,'Content-Type':'application/json',...(options.headers||{})}});
+ const payload=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(payload.error?.message||('Google Calendar API hatası: '+response.status));
+ return payload;
+}
+function googleDateTime(item){
+ const value=item.start?.dateTime||item.start?.date;
+ if(!value)return null;
+ if(item.start?.date)return {date:value,start:'09:00',end:'10:00'};
+ const d=new Date(value);if(Number.isNaN(d.getTime()))return null;
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);
+ const get=t=>parts.find(p=>p.type===t)?.value;
+ return {date:get('year')+'-'+get('month')+'-'+get('day'),start:get('hour')+':'+get('minute')};
+}
+$('#importGoogleEvents').onclick=async()=>{
+ try{
+  googleStatus('Google Takvim etkinlikleri okunuyor…');
+  const timeMin='2027-01-01T00:00:00+03:00',timeMax='2028-01-01T00:00:00+03:00';
+  let pageToken='',items=[];
+  do{const q=new URLSearchParams({timeMin,timeMax,singleEvents:'true',orderBy:'startTime',maxResults:'2500'});if(pageToken)q.set('pageToken',pageToken);const result=await googleApi('calendars/primary/events?'+q.toString());items=items.concat(result.items||[]);pageToken=result.nextPageToken||'';}while(pageToken);
+  let added=0;
+  items.forEach(item=>{
+   if(item.status==='cancelled'||!item.start)return;
+   const dt=googleDateTime(item);if(!dt)return;
+   const endValue=item.end?.dateTime||item.end?.date;let end='10:00';
+   if(item.end?.dateTime){const ed=new Date(endValue),p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(ed),g=t=>p.find(x=>x.type===t)?.value;end=g('hour')+':'+g('minute');}
+   else if(item.end?.date){end='10:00';}
+   if((data.events||[]).some(e=>e.googleEventId===item.id))return;
+   data.events.push({id:'gcal-'+item.id,googleEventId:item.id,title:item.summary||'(Başlıksız etkinlik)',date:dt.date,start:dt.start,end,category:'personal',notes:item.description||''});added++;
+  });
+  save();renderCalendar();googleStatus(added+' yeni etkinlik ajandaya alındı. Mevcut eşleşen etkinlikler tekrar eklenmedi.');
+ }catch(error){googleStatus('Etkinlikler alınamadı: '+error.message);}
+};
+$('#syncGoogleEvents').onclick=async()=>{
+ const pending=(data.events||[]).filter(e=>!e.googleEventId);
+ if(!pending.length){googleStatus('Google Takvim’e gönderilecek yeni etkinlik yok.');return;}
+ if(!confirm(pending.length+' yeni etkinlik Google Takvim’e eklenecek. Devam edilsin mi?'))return;
+ let added=0,failed=0;
+ for(const ev of pending){
+  try{
+   const body={summary:ev.title,description:ev.notes||'',start:{dateTime:ev.date+'T'+ev.start+':00',timeZone:'Europe/Istanbul'},end:{dateTime:ev.date+'T'+ev.end+':00',timeZone:'Europe/Istanbul'}};
+   const result=await googleApi('calendars/primary/events',{method:'POST',body:JSON.stringify(body)});
+   ev.googleEventId=result.id;added++;
+  }catch(error){failed++;googleStatus('Bazı etkinlikler gönderilemedi: '+error.message);}
+ }
+ save();renderCalendar();googleStatus(added+' etkinlik Google Takvim’e gönderildi.'+(failed?' '+failed+' etkinlik gönderilemedi.':''));
+};
+updateGoogleButtons();
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>$('#dailyDate').value||new Date().toISOString().slice(0,10);
