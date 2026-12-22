@@ -253,6 +253,20 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
+window.addEventListener('error',event=>{
+ try{
+  let box=document.getElementById('plannerRuntimeError');
+  if(!box){box=document.createElement('div');box.id='plannerRuntimeError';box.style.cssText='position:fixed;z-index:99999;left:10px;right:10px;bottom:10px;padding:14px;background:#fff0f0;color:#651b1b;border:2px solid #b42318;border-radius:12px;font:14px/1.4 system-ui;white-space:pre-wrap';document.body.appendChild(box);}
+  box.textContent='Ajanda teknik hata: '+(event.message||'Bilinmeyen JavaScript hatası')+' | Satır: '+(event.lineno||'?');
+ }catch(ignore){}
+});
+window.addEventListener('unhandledrejection',event=>{
+ try{
+  let box=document.getElementById('plannerRuntimeError');
+  if(!box){box=document.createElement('div');box.id='plannerRuntimeError';box.style.cssText='position:fixed;z-index:99999;left:10px;right:10px;bottom:10px;padding:14px;background:#fff0f0;color:#651b1b;border:2px solid #b42318;border-radius:12px;font:14px/1.4 system-ui;white-space:pre-wrap';document.body.appendChild(box);}
+  box.textContent='Ajanda işlem hatası: '+String(event.reason?.message||event.reason||'Bilinmeyen hata');
+ }catch(ignore){}
+});
 const KEY='denge-donusum-ajanda-2027-v1';
 const defaults={habits:{},priorities:{},weekly:{},learning:{},learningSessions:[],learningTargets:{},courseProgress:{},linkedinPosts:[],linkedinTargets:{},fields:{},events:[],courses:['Google AI Professional Certificate','Building Effective Human-Agent Teams (Beta)','AI Agents with MongoDB'],projects:['AI Agent Development ve Governance yol haritası','Agent Impact & Regression Guardian'],discoveries:[],shopping:[],meals:{},prep:{},family:{},monthly:{}};
 let data;try{data=Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){data={...defaults};}
