@@ -184,9 +184,9 @@ main{min-width:0}
 .dumbs button svg{width:56px;height:40px;opacity:.4;transition:all .4s cubic-bezier(.34,1.56,.64,1);overflow:visible}
 .dumbs button.on{background:linear-gradient(170deg,rgba(255,255,255,.55),rgba(255,255,255,.18));border-color:#fff;box-shadow:0 0 24px rgba(255,255,255,.45)}
 .dumbs button.on svg{opacity:1;transform:scale(1.12) rotate(-8deg)}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.days button{min-height:48px;border-radius:16px;background:var(--glass);border:1px solid rgba(255,255,255,.22);font-weight:500;font-size:14px;transition:all .35s cubic-bezier(.34,1.56,.64,1)}
-.days button.on{background:linear-gradient(180deg,#fff,var(--hi));color:var(--deep);box-shadow:0 0 20px rgba(255,255,255,.6)}
+.gün{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.gün button{min-height:48px;border-radius:16px;background:var(--glass);border:1px solid rgba(255,255,255,.22);font-weight:500;font-size:14px;transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+.gün button.on{background:linear-gradient(180deg,#fff,var(--hi));color:var(--deep);box-shadow:0 0 20px rgba(255,255,255,.6)}
 .medals{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .medals>span{color:var(--iv2);font-weight:500;font-size:15px;margin-right:4px}
 .medal{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:600 15px Outfit;border:1.5px dashed rgba(255,255,255,.45);color:var(--iv2);transition:all .5s cubic-bezier(.34,1.56,.64,1)}
@@ -281,7 +281,7 @@ main{min-width:0}
 .tc .chk.done .box{background:var(--c);border-color:#fff;color:var(--deep);box-shadow:0 0 16px var(--c)}
 .tc .pillc.on{box-shadow:inset 0 1px 0 #fff,0 0 26px var(--c)}
 .tc .dumbs button.on{box-shadow:0 0 24px var(--c);background:linear-gradient(170deg,rgba(255,255,255,.55),color-mix(in srgb,var(--c) 35%,transparent))}
-.tc .days button.on{background:linear-gradient(180deg,#fff,var(--c))}
+.tc .gün button.on{background:linear-gradient(180deg,#fff,var(--c))}
 .pix div s.on{background:var(--c,#fff);box-shadow:0 0 10px var(--c,#fff)}
 .pix div.td s{background:rgba(255,255,255,.24)}
 .pix div.td s.on{background:var(--c);filter:brightness(1.12)}
@@ -506,161 +506,161 @@ input::placeholder,textarea::placeholder{color:var(--iv3)}
 </svg>
 <div class="app">
 <nav class="glass" id="nav">
-  <div class="me"><span class="ini dot">27</span><div><b>My 2027</b><span>Your year, one tab</span></div></div>
+  <div class="me"><span class="ini dot">27</span><div><b>My 2027</b><span>2027 Ajandan, tek yerde</span></div></div>
   <a href="#home" data-v="home" style="--c:var(--t4)"><span class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.7 6 6.5.7-4.9 4.4 1.4 6.4L12 16.7 6.3 20l1.4-6.4L2.8 9.2l6.5-.7z"/></svg></span>My 2027</a>
-  <a href="#today" data-v="today" style="--c:var(--t1)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.5M19.5 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg></span>Today</a>
-  <a href="#week" data-v="week" style="--c:var(--t2)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M9 4v17M15 4v17M3 10h18"/></svg></span>My week</a>
-  <a href="#food" data-v="food" style="--c:var(--t7)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 11h18a9 9 0 01-18 0zM9 7.5c0-2 2-2 2-4M14 7.5c0-2 2-2 2-4"/></svg></span>Food</a>
-  <a href="#work" data-v="work" style="--c:var(--t6)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span>Workouts</a>
-  <a href="#goals" data-v="goals" style="--c:var(--t5)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg></span>Goals</a>
-  <a href="#chapters" data-v="chapters" style="--c:var(--t3)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Chapters</a>
-  <a href="#wheel" data-v="wheel" style="--c:var(--t2)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span>Life wheel</a>
-  <a href="#story" data-v="story" style="--c:var(--t7)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19V5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zm0 0a2 2 0 002 2h12"/><path d="M8 7h6"/></svg></span>My story</a>
-  <div class="navfoot"><b class="dot" id="navDays">–</b><p id="navDaysTx">days to 2027</p>
-    <button class="snd" id="snd" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7"/></svg><span>Tap sounds on</span></button>
-    <button class="snd" id="sampleBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.8L17 19l-5-3.1L7 19l1.5-5.7L4 9.5l5.8-.9z"/></svg><span>Show sample data</span></button></div>
+  <a href="#today" data-v="today" style="--c:var(--t1)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.5M19.5 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg></span>Bugün</a>
+  <a href="#week" data-v="week" style="--c:var(--t2)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M9 4v17M15 4v17M3 10h18"/></svg></span>Haftam</a>
+  <a href="#food" data-v="food" style="--c:var(--t7)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 11h18a9 9 0 01-18 0zM9 7.5c0-2 2-2 2-4M14 7.5c0-2 2-2 2-4"/></svg></span>Yemek Planı</a>
+  <a href="#work" data-v="work" style="--c:var(--t6)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span>Hareket</a>
+  <a href="#goals" data-v="goals" style="--c:var(--t5)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg></span>Hedefler</a>
+  <a href="#chapters" data-v="chapters" style="--c:var(--t3)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Yılın Dönemleri</a>
+  <a href="#wheel" data-v="wheel" style="--c:var(--t2)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span>Yaşam Dengem</a>
+  <a href="#story" data-v="story" style="--c:var(--t7)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19V5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zm0 0a2 2 0 002 2h12"/><path d="M8 7h6"/></svg></span>2027 Hikâyem</a>
+  <div class="navfoot"><b class="dot" id="navDays">–</b><p id="navDaysTx">2027'ye kalan gün</p>
+    <button class="snd" id="snd" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7"/></svg><span>Dokunma sesleri açık</span></button>
+    <button class="snd" id="sampleBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.8L17 19l-5-3.1L7 19l1.5-5.7L4 9.5l5.8-.9z"/></svg><span>Örnek verileri göster</span></button></div>
 </nav>
 <main>
 <section class="view" id="v-home">
-  <div class="head"><div><div class="kick">Plan your 2027</div><h1>My best year yet</h1><p class="sub">Everything I want from 2027, in one place.</p></div><div class="topright"><div class="pill" id="saveState">Saved on this device</div><button class="pal tap" data-pal="1" aria-label="Change colour world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 100 18c1.3 0 2-.9 2-2 0-.6-.3-1-.6-1.4-.3-.4-.6-.8-.6-1.4 0-1.1.9-2 2-2H17a4 4 0 004-4c0-4.4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/></svg></button></div></div>
+  <div class="head"><div><div class="kick">2027'ni planla</div><h1>Denge ve dönüşüm yılı</h1><p class="sub">2027 hedeflerim, tek bir yerde.</p></div><div class="topright"><div class="pill" id="saveState">Bu cihazda kaydedildi</div><button class="pal tap" data-pal="1" aria-label="Change colour world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 100 18c1.3 0 2-.9 2-2 0-.6-.3-1-.6-1.4-.3-.4-.6-.8-.6-1.4 0-1.1.9-2 2-2H17a4 4 0 004-4c0-4.4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/></svg></button></div></div>
   <div class="hero">
-    <div class="glass collage" id="collage"><div class="big dot">2027</div><button class="btn replay tap" id="replay"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play my 2027</button></div>
+    <div class="glass collage" id="collage"><div class="big dot">2027</div><button class="btn replay tap" id="replay"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>2027 yolculuğumu başlat</button></div>
     <div class="glass takeoff">
-      <div><div class="row" style="justify-content:space-between;gap:10px"><div class="kick" id="cdLabel" style="margin:0">Countdown</div><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Here we go</span></div>
-        <div class="count" style="margin-top:10px"><span class="num dot" id="cdNum">–</span><span id="cdTx">days to 2027</span></div></div>
+      <div><div class="row" style="justify-content:space-between;gap:10px"><div class="kick" id="cdLabel" style="margin:0">Geri sayım</div><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Başlıyoruz</span></div>
+        <div class="count" style="margin-top:10px"><span class="num dot" id="cdNum">–</span><span id="cdTx">2027'ye kalan gün</span></div></div>
       <div class="word"><div><small>2026'nın kelimesi</small><b>Dönüşüm</b></div><div class="now"><small>2027'nin mottosu</small><b>Denge & Dönüşüm</b></div></div>
       <p class="quote">“2027'de dengeli bir tempoyla öğreniyor, üretiyor ve sevdiklerime zaman ayırıyorum.”</p>
       <div><div class="kick" style="margin-bottom:10px">Dönem 1 · Ocak – Mart</div><div class="grid" style="gap:8px" id="ch1"></div></div>
-      <div style="margin-top:auto"><div class="row" style="justify-content:space-between"><b style="font-weight:500">Year progress</b><span id="yrPct" class="dot" style="font-size:22px">0%</span></div><div class="bar"><i id="yrBar"></i></div></div>
+      <div style="margin-top:auto"><div class="row" style="justify-content:space-between"><b style="font-weight:500">Yılın ilerleyişi</b><span id="yrPct" class="dot" style="font-size:22px">0%</span></div><div class="bar"><i id="yrBar"></i></div></div>
     </div>
   </div>
   <div class="big4" id="big4"></div>
-  <div class="glass yp tc" style="--c:var(--t2)"><div class="row" style="justify-content:space-between;gap:10px"><div><h3>Yılımın günlük izleri</h3><p class="sub" style="font-size:15px;margin-top:4px">Her gün küçük alışkanlıklarımı işaretledikçe ilerlememi görüyorum.</p></div><span class="chip" id="ypN"></span></div><div class="ypm" id="ypm"></div><div class="ypg" id="ypg"></div><div class="yleg">Quiet <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> All 7</div></div>
+  <div class="glass yp tc" style="--c:var(--t2)"><div class="row" style="justify-content:space-between;gap:10px"><div><h3>Günlük ilerlemem</h3><p class="sub" style="font-size:15px;margin-top:4px">Küçük ve sürdürülebilir adımlarla ilerliyorum.</p></div><span class="chip" id="ypN"></span></div><div class="ypm" id="ypm"></div><div class="ypg" id="ypg"></div><div class="yleg">Sakinlik <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> 7 günün tamamı</div></div>
 </section>
 <section class="view" id="v-today">
-  <div class="head"><div><div class="kick" id="todayDate">Today</div><h1>Today + this week</h1></div><div class="medals" id="medals" aria-label="Medals this week"></div></div>
+  <div class="head"><div><div class="kick" id="todayDate">Bugün</div><h1>Bugün + this week</h1></div><div class="medals" id="medals" aria-label="Bu haftanın ilerleme işaretleri"></div></div>
   <div class="tgrid">
     <div class="glass card c12 mind">
-      <div><h3>My day today</h3><p class="lbl">Each glowing block is a habit done. 7 a day.</p><div class="pix" id="pix"></div><div class="pixd" id="pixd"></div><div class="pixleg"><span style="--c:var(--t1)">Water</span><span style="--c:var(--t2)">Sleep</span><span style="--c:var(--t3)">Steps</span><span style="--c:var(--t4)">Reading</span><span style="--c:var(--t5)">Pills</span><span style="--c:var(--t6)">No phone</span><span style="--c:var(--t7)">Journal</span></div></div>
-      <div><p class="lbl">Today's glow</p><div class="big dot" id="glowPct">0<small>%</small></div><svg class="wave" id="glowWave" viewBox="0 0 200 34" preserveAspectRatio="none"></svg></div>
-      <div><p class="lbl">This week</p><div class="big dot" id="weekMed">0<small>of 7 medals</small></div><div class="segs" id="weekSegs"></div></div>
+      <div><h3>Bugünüm</h3><p class="lbl">Her kutu tamamladığım bir alışkanlığı gösterir.</p><div class="pix" id="pix"></div><div class="pixd" id="pixd"></div><div class="pixleg"><span style="--c:var(--t1)">Su</span><span style="--c:var(--t2)">Uyku</span><span style="--c:var(--t3)">Hareket</span><span style="--c:var(--t4)">Okuma</span><span style="--c:var(--t5)">Rutinler</span><span style="--c:var(--t6)">Telefonsuz zaman</span><span style="--c:var(--t7)">Günlük not</span></div></div>
+      <div><p class="lbl">Bugün's glow</p><div class="big dot" id="glowPct">0<small>%</small></div><svg class="wave" id="glowWave" viewBox="0 0 200 34" preserveAspectRatio="none"></svg></div>
+      <div><p class="lbl">Bu hafta</p><div class="big dot" id="weekMed">0<small>7 göstergeden</small></div><div class="segs" id="weekSegs"></div></div>
     </div>
-    <div class="glass card c7 tc dump" style="--c:var(--t2)"><div class="ttl"><svg class="i3"><use href="#i-think"/></svg><h3>Clear your head</h3><em>One thought per line</em></div>
-      <textarea id="dump" placeholder="dentist tue 4pm&#10;gym every mon wed fri 7am&#10;buy flowers" aria-label="Clear your head, one thought per line"></textarea>
-      <div class="exrow"><button class="ex tap" data-ex="call Mum sat 10am">call Mum sat 10am</button><button class="ex tap" data-ex="gym every mon wed fri 7am">gym every mon wed fri 7am</button><button class="ex tap" data-ex="dentist tomorrow 9am">dentist tomorrow 9am</button><button class="btn tap" id="sortBtn">Sort it ✦</button></div>
-      <p class="out" id="dumpOut">Anything with a day goes to my week. The rest fills My 3, then Later.</p></div>
-    <div class="glass card c5 tc" style="--c:var(--t5)"><div class="ttl"><svg class="i3"><use href="#i-smile"/></svg><h3>Check-in</h3><span class="chip" id="ciChip"></span></div>
-      <p class="cilbl">Mood</p><div class="ci" id="moodRow"></div><p class="cilbl" style="margin-top:12px">Energy</p><div class="ci" id="enRow"></div></div>
-    <div class="glass card c5 tc" style="--c:var(--t1)"><div class="ttl"><svg class="i3"><use href="#i-drop"/></svg><h3>Water</h3><span class="chip" id="wChip"></span></div>
-      <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px">Goal 8 glasses</em></div>
-      <div class="water"><button class="bigglass tap" id="bigGlass" aria-label="Add a glass of water"><svg viewBox="0 0 120 150" style="overflow:visible"><defs><clipPath id="gc"><path d="M14 8h92l-10 130a8 8 0 01-8 7H32a8 8 0 01-8-7z"/></clipPath><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#fff"/><stop offset=".35" style="stop-color:color-mix(in srgb,var(--c) 45%,#fff)"/><stop offset="1" style="stop-color:var(--c)"/></linearGradient></defs><g clip-path="url(#gc)"><rect x="0" y="0" width="120" height="150" fill="rgba(255,255,255,.14)"/><g id="wfill" style="transform:translateY(150px);transition:transform .8s cubic-bezier(.16,1,.3,1)"><path id="wwave" d="M-120 6 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V160 H-120z" fill="url(#wg)"/><circle class="bub" cx="40" cy="60" r="3" fill="#fff" opacity=".7"/><circle class="bub" cx="72" cy="90" r="2.4" fill="#fff" opacity=".6"/><circle class="bub" cx="58" cy="40" r="2" fill="#fff" opacity=".7"/></g></g><path d="M14 8h92l-10 130a8 8 0 01-8 7H32a8 8 0 01-8-7z" fill="none" stroke="#fff" stroke-width="3" filter="url(#glowS)"/><ellipse cx="60" cy="8" rx="46" ry="4" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"/><path d="M26 22l6 100" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-linecap="round"/></svg></button>
-        <div style="flex:1"><div class="stat dot"><span id="wNum">0</span><small>of 8 glasses</small></div><p class="sub" id="wL" style="font-size:15px;margin-top:6px"></p><div class="segs" id="glasses"></div><div class="wbtns"><button class="ghost tap" id="wAdd">+ glass</button><button class="ghost tap" id="wUndo">Undo</button></div></div></div></div>
-    <div class="glass card c4 tc" style="--c:var(--t2)"><div class="ttl"><svg class="i3"><use href="#i-moon"/></svg><h3>Sleep</h3><span class="chip" id="slChip"></span></div>
-      <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px">Goal 7.5 h · drag the dial</em></div>
+    <div class="glass card c7 tc dump" style="--c:var(--t2)"><div class="ttl"><svg class="i3"><use href="#i-think"/></svg><h3>Aklındakileri boşalt</h3><em>Her satıra bir düşünce yaz</em></div>
+      <textarea id="dump" placeholder="dentist tue 4pm&#10;Hareket zamanı pazartesi, çarşamba, cuma&#10;buy flowers" aria-label="Aklındakileri boşalt, one thought per line"></textarea>
+      <div class="exrow"><button class="ex tap" data-ex="Ailemi ara cumartesi 10.00">Ailemi ara cumartesi 10.00</button><button class="ex tap" data-ex="Hareket zamanı pazartesi, çarşamba, cuma">Hareket zamanı pazartesi, çarşamba, cuma</button><button class="ex tap" data-ex="Yarın 09.00 randevu">Yarın 09.00 randevu</button><button class="btn tap" id="sortBtn">Düzenle ✦</button></div>
+      <p class="out" id="dumpOut">Tarih verdiğin işler haftana, diğerleri bugünün önceliklerine veya sonraya eklenir.</p></div>
+    <div class="glass card c5 tc" style="--c:var(--t5)"><div class="ttl"><svg class="i3"><use href="#i-smile"/></svg><h3>Günlük değerlendirme</h3><span class="chip" id="ciChip"></span></div>
+      <p class="cilbl">Ruh hâli</p><div class="ci" id="moodRow"></div><p class="cilbl" style="margin-top:12px">Enerji</p><div class="ci" id="enRow"></div></div>
+    <div class="glass card c5 tc" style="--c:var(--t1)"><div class="ttl"><svg class="i3"><use href="#i-drop"/></svg><h3>Su</h3><span class="chip" id="wChip"></span></div>
+      <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px">Günlük su hedefi: 8 bardak</em></div>
+      <div class="water"><button class="bigglass tap" id="bigGlass" aria-label="Ekle a glass of water"><svg viewBox="0 0 120 150" style="overflow:visible"><defs><clipPath id="gc"><path d="M14 8h92l-10 130a8 8 0 01-8 7H32a8 8 0 01-8-7z"/></clipPath><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#fff"/><stop offset=".35" style="stop-color:color-mix(in srgb,var(--c) 45%,#fff)"/><stop offset="1" style="stop-color:var(--c)"/></linearGradient></defs><g clip-path="url(#gc)"><rect x="0" y="0" width="120" height="150" fill="rgba(255,255,255,.14)"/><g id="wfill" style="transform:translateY(150px);transition:transform .8s cubic-bezier(.16,1,.3,1)"><path id="wwave" d="M-120 6 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V160 H-120z" fill="url(#wg)"/><circle class="bub" cx="40" cy="60" r="3" fill="#fff" opacity=".7"/><circle class="bub" cx="72" cy="90" r="2.4" fill="#fff" opacity=".6"/><circle class="bub" cx="58" cy="40" r="2" fill="#fff" opacity=".7"/></g></g><path d="M14 8h92l-10 130a8 8 0 01-8 7H32a8 8 0 01-8-7z" fill="none" stroke="#fff" stroke-width="3" filter="url(#glowS)"/><ellipse cx="60" cy="8" rx="46" ry="4" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"/><path d="M26 22l6 100" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-linecap="round"/></svg></button>
+        <div style="flex:1"><div class="stat dot"><span id="wNum">0</span><small>8 bardaktan</small></div><p class="sub" id="wL" style="font-size:15px;margin-top:6px"></p><div class="segs" id="glasses"></div><div class="wbtns"><button class="ghost tap" id="wEkle">+ 1 bardak</button><button class="ghost tap" id="wGeri al">Geri al</button></div></div></div></div>
+    <div class="glass card c4 tc" style="--c:var(--t2)"><div class="ttl"><svg class="i3"><use href="#i-moon"/></svg><h3>Uyku</h3><span class="chip" id="slChip"></span></div>
+      <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px">Uyku süresi · kadranı ayarla</em></div>
       <svg class="dial" id="dial" viewBox="0 0 300 190" aria-label="Drag to log last night's sleep"></svg>
-      <div class="dialread"><div class="stat dot" id="slNum">–</div><p class="sub" id="slTx" style="margin-top:2px;font-size:15px">Drag the dial to log last night</p></div><div class="sbars" id="sbars"></div><div class="sbl" id="sbl"></div><p class="savg" id="sAvg"></p></div>
-    <div class="glass card c3 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-flame"/></svg><h3>Posting streak</h3></div>
-      <div class="row" style="gap:10px"><svg class="flame" id="flame" viewBox="0 0 48 48"><use href="#i-flame"/></svg><div class="stat dot" style="font-size:60px"><span id="stNum">0</span><small id="stUnit">days</small></div></div>
+      <div class="dialread"><div class="stat dot" id="slNum">–</div><p class="sub" id="slTx" style="margin-top:2px;font-size:15px">Dünkü uyku süreni işaretlemek için kadranı ayarla</p></div><div class="sbars" id="sbars"></div><div class="sbl" id="sbl"></div><p class="savg" id="sAvg"></p></div>
+    <div class="glass card c3 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-flame"/></svg><h3>Paylaşım serisi</h3></div>
+      <div class="row" style="gap:10px"><svg class="flame" id="flame" viewBox="0 0 48 48"><use href="#i-flame"/></svg><div class="stat dot" style="font-size:60px"><span id="stNum">0</span><small id="stUnit">gün</small></div></div>
       <p class="sub" id="stNext" style="font-size:14px;margin-top:4px"></p><div class="segs" id="stSegs"></div><div class="mstones"><span>1d</span><span>3d</span><span>7d</span><span>14d</span><span>30d</span></div>
-      <button class="btn tap" id="postBtn" style="margin-top:14px;width:100%;justify-content:center">I posted today</button></div>
-    <div class="glass card c5 tc" style="--c:var(--t5)"><div class="ttl"><svg class="i3" viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="4" y="15" width="40" height="18" rx="9" fill="url(#gP)"/><path d="M24 15h11a9 9 0 010 18H24z" fill="url(#gR)"/><rect x="9" y="18" width="11" height="3.4" rx="1.7" fill="#fff" opacity=".9"/></g></svg><h3>Supplements</h3><span class="chip" id="suppChip"></span></div>
-      <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px" id="suppTx">0 of 3 today</em></div>
+      <button class="btn tap" id="postBtn" style="margin-top:14px;width:100%;justify-content:center">Bugün paylaşım yaptım</button></div>
+    <div class="glass card c5 tc" style="--c:var(--t5)"><div class="ttl"><svg class="i3" viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="4" y="15" width="40" height="18" rx="9" fill="url(#gP)"/><path d="M24 15h11a9 9 0 010 18H24z" fill="url(#gR)"/><rect x="9" y="18" width="11" height="3.4" rx="1.7" fill="#fff" opacity=".9"/></g></svg><h3>Günlük rutinler</h3><span class="chip" id="suppChip"></span></div>
+      <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px" id="suppTx">Bugün 0/3 tamamlandı</em></div>
       <div class="pills" id="pills"></div></div>
-    <div class="glass card c4 tc" style="--c:var(--t3)"><div class="ttl"><svg class="i3"><use href="#i-shoe"/></svg><h3>Steps</h3><span class="chip" id="stepChip"></span></div>
-      <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px">Goal 10,000 · tap + for 1,000</em></div>
-      <div class="row"><svg class="ring" id="stepRing" viewBox="0 0 150 150"></svg><div><div class="stat dot" id="stepNum" style="font-size:40px">0</div><p class="sub" style="margin:4px 0 12px;font-size:15px">steps today</p><div class="pm"><button id="stepMinus" aria-label="Remove 1,000 steps">−</button><button class="plus" id="stepPlus" aria-label="Add 1,000 steps">+</button></div></div></div></div>
-    <div class="glass card c3 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-book"/></svg><h3>Reading</h3><span class="chip" id="rdChip"></span></div>
-      <div class="reader"><div class="pm"><button id="rdMinus" aria-label="One page less">−</button></div><div class="mid"><div class="stat dot" id="rdNum">0</div><p class="sub" style="margin-top:2px;font-size:14px">pages today</p></div><div class="pm"><button class="plus" id="rdPlus" aria-label="One more page">+</button></div></div>
+    <div class="glass card c4 tc" style="--c:var(--t3)"><div class="ttl"><svg class="i3"><use href="#i-shoe"/></svg><h3>Hareket</h3><span class="chip" id="stepChip"></span></div>
+      <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px">Hareket hedefi · + ile artır</em></div>
+      <div class="row"><svg class="ring" id="stepRing" viewBox="0 0 150 150"></svg><div><div class="stat dot" id="stepNum" style="font-size:40px">0</div><p class="sub" style="margin:4px 0 12px;font-size:15px">bugünkü hareket</p><div class="pm"><button id="stepMinus" aria-label="Remove 1,000 steps">−</button><button class="plus" id="stepPlus" aria-label="Ekle 1,000 steps">+</button></div></div></div></div>
+    <div class="glass card c3 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-book"/></svg><h3>Okuma</h3><span class="chip" id="rdChip"></span></div>
+      <div class="reader"><div class="pm"><button id="rdMinus" aria-label="One page less">−</button></div><div class="mid"><div class="stat dot" id="rdNum">0</div><p class="sub" style="margin-top:2px;font-size:14px">bugünkü sayfa</p></div><div class="pm"><button class="plus" id="rdPlus" aria-label="One more page">+</button></div></div>
       <div class="slider"><i id="rdBar"></i><b id="rdKnob"></b></div>
-      <div class="row" style="justify-content:space-between;gap:8px"><span class="sub" style="margin:0;font-size:14px">Goal 20 pages</span><button class="ghost tap" id="rdPlus5" aria-label="Five more pages">+5 pages</button></div></div>
-    <div class="glass card c6 tc" style="--c:var(--t6)"><div class="ttl"><svg class="i3" viewBox="0 0 56 40"><use href="#i-dumb"/></svg><h3>Gym this week</h3><span class="chip" id="gymChip"></span></div>
+      <div class="row" style="justify-content:space-between;gap:8px"><span class="sub" style="margin:0;font-size:14px">Okuma hedefi: 20 sayfa</span><button class="ghost tap" id="rdPlus5" aria-label="Five more pages">+5 sayfa</button></div></div>
+    <div class="glass card c6 tc" style="--c:var(--t6)"><div class="ttl"><svg class="i3" viewBox="0 0 56 40"><use href="#i-dumb"/></svg><h3>Bu haftaki hareket</h3><span class="chip" id="gymChip"></span></div>
       <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px" id="gymTx">0 of 4</em></div>
       <div class="dumbs" id="dumbs"></div>
-      <div class="ttl" style="margin:20px 0 10px"><svg class="i3"><use href="#i-sun"/></svg><h3>My day off</h3><em>One full day, no laptop</em></div>
-      <div class="days" id="days"></div></div>
-    <div class="glass card c6 tc" style="--c:var(--t3)"><div class="ttl"><svg class="i3"><use href="#i-lotus"/></svg><h3>Calm habits</h3><span class="chip" id="calmChip"></span></div>
+      <div class="ttl" style="margin:20px 0 10px"><svg class="i3"><use href="#i-sun"/></svg><h3>Dinlenme günüm</h3><em>Bir gün işten uzaklaş</em></div>
+      <div class="gün" id="gün"></div></div>
+    <div class="glass card c6 tc" style="--c:var(--t3)"><div class="ttl"><svg class="i3"><use href="#i-lotus"/></svg><h3>Denge alışkanlıkları</h3><span class="chip" id="calmChip"></span></div>
       <div class="grid" style="gap:10px" id="calm"></div></div>
-    <div class="glass card c6 three tc" style="--c:var(--t7)"><div class="ttl"><svg class="i3"><use href="#i-check"/></svg><h3>My 3 for today</h3></div>
+    <div class="glass card c6 three tc" style="--c:var(--t7)"><div class="ttl"><svg class="i3"><use href="#i-check"/></svg><h3>Bugünün 3 önceliği</h3></div>
       <div class="grid" style="gap:10px" id="three"></div></div>
-    <div class="glass card c6 three tc" style="--c:var(--t1)"><div class="ttl"><svg class="i3"><use href="#i-cal"/></svg><h3>This week</h3><span class="chip" id="weekTx"></span></div>
+    <div class="glass card c6 three tc" style="--c:var(--t1)"><div class="ttl"><svg class="i3"><use href="#i-cal"/></svg><h3>Bu hafta</h3><span class="chip" id="weekTx"></span></div>
       <div class="grid" style="gap:10px" id="week"></div></div>
-    <div class="glass card c4 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-flame"/></svg><h3>Habit streaks</h3><em>Last 7 days</em></div><div class="hs" id="hs"></div></div>
-    <div class="glass card c4 tc line" style="--c:var(--t2)"><div class="ttl"><svg class="i3"><use href="#i-book"/></svg><h3>One line a day</h3></div><input id="line" placeholder="What's worth remembering about today?" aria-label="One line about today" style="width:100%"><div class="lines" id="lines"></div></div>
-    <div class="glass card c4 tc" style="--c:var(--t6)"><div class="ttl"><svg class="i3"><use href="#i-cal"/></svg><h3>On my calendar today</h3></div><div class="tcal" id="tcal"></div><a class="ghost tap" href="#week" style="margin-top:12px;text-decoration:none;color:inherit">Open my week →</a></div>
+    <div class="glass card c4 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-flame"/></svg><h3>Alışkanlık takibi</h3><em>Last 7 gün</em></div><div class="hs" id="hs"></div></div>
+    <div class="glass card c4 tc line" style="--c:var(--t2)"><div class="ttl"><svg class="i3"><use href="#i-book"/></svg><h3>Günde bir satır</h3></div><input id="line" placeholder="What's worth remembering about today?" aria-label="One line about today" style="width:100%"><div class="lines" id="lines"></div></div>
+    <div class="glass card c4 tc" style="--c:var(--t6)"><div class="ttl"><svg class="i3"><use href="#i-cal"/></svg><h3>Bugünkü takvimim</h3></div><div class="tcal" id="tcal"></div><a class="ghost tap" href="#week" style="margin-top:12px;text-decoration:none;color:inherit">Haftamı aç →</a></div>
   </div>
-  <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="ghost tap" id="clearDay" style="font-size:14px;opacity:.8">Reset this page (for a new take)</button></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="ghost tap" id="clearDay" style="font-size:14px;opacity:.8">Bu sayfayı sıfırla</button></div>
 </section>
 <section class="view" id="v-week">
-  <div class="head"><div><div class="kick" id="wkRange">This week</div><h1>My week</h1></div><div class="wknav"><button class="pm1 tap" id="wkPrev" aria-label="Previous week">‹</button><span class="pill" id="wkLbl">This week</span><button class="pm1 tap" id="wkNext" aria-label="Next week">›</button></div></div>
-  <div class="glass qa tc"><svg class="i3"><use href="#i-think"/></svg><input id="qa" placeholder="Type it like I'd say it · gym every mon wed fri 7am" autocomplete="off" aria-label="Add to my week"><button class="btn tap" id="qaBtn">Add ✦</button></div>
+  <div class="head"><div><div class="kick" id="wkRange">Bu hafta</div><h1>Haftam</h1></div><div class="wknav"><button class="pm1 tap" id="wkPrev" aria-label="Previous week">‹</button><span class="pill" id="wkLbl">Bu hafta</span><button class="pm1 tap" id="wkNext" aria-label="Next week">›</button></div></div>
+  <div class="glass qa tc"><svg class="i3"><use href="#i-think"/></svg><input id="qa" placeholder="Type it like I'd say it · Hareket zamanı pazartesi, çarşamba, cuma" autocomplete="off" aria-label="Ekle to my week"><button class="btn tap" id="qaBtn">Ekle ✦</button></div>
   <div class="glass calw"><div class="cal" id="cal"></div></div>
-  <p class="calhint">Tap a block to tick it off · drag it to move it · ↻ repeats every week</p>
+  <p class="calhint">Tamamlamak için dokun · taşımak için sürükle · ↻ her hafta tekrar eder</p>
   <div class="tgrid" style="margin-top:18px">
-    <div class="glass card c8 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-star"/></svg><h3>The week in numbers</h3><em>All from my own taps</em></div><div class="nums" id="nums"></div></div>
-    <div class="glass card c4 tc" style="--c:var(--t2)"><div class="ttl"><svg class="i3"><use href="#i-check"/></svg><h3>Later</h3><span class="chip" id="laterChip"></span></div><div class="grid" style="gap:8px" id="later"></div><div class="addrow"><input id="laterIn" placeholder="Add for later" aria-label="Add something for later"><button class="ghost tap" id="laterAdd">Add</button></div></div>
+    <div class="glass card c8 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-star"/></svg><h3>Haftanın özeti</h3><em>Kendi kayıtlarıma göre</em></div><div class="nums" id="nums"></div></div>
+    <div class="glass card c4 tc" style="--c:var(--t2)"><div class="ttl"><svg class="i3"><use href="#i-check"/></svg><h3>Daha sonra</h3><span class="chip" id="laterChip"></span></div><div class="grid" style="gap:8px" id="later"></div><div class="addrow"><input id="laterIn" placeholder="Ekle for later" aria-label="Ekle something for later"><button class="ghost tap" id="laterEkle">Ekle</button></div></div>
   </div>
-  <div class="resetrow"><button class="ghost tap" id="clearWeek">Clear my week (for a new take)</button></div>
+  <div class="resetrow"><button class="ghost tap" id="clearWeek">Haftamı temizle</button></div>
 </section>
 <section class="view" id="v-food">
-  <div class="head"><div><div class="kick">Iron-rich, simple, planned once a week</div><h1>Food this week</h1></div><div class="topright"><div class="filters" id="diet"></div><button class="btn tap" id="planWeek">✦ Plan my week for me</button></div></div>
+  <div class="head"><div><div class="kick">Haftalık, dengeli ve pratik yemek planı</div><h1>Yemek Planı this week</h1></div><div class="topright"><div class="filters" id="diet"></div><button class="btn tap" id="planWeek">✦ Haftamı planla</button></div></div>
   <div class="tgrid">
-    <div class="glass card c8 tc" style="--c:var(--t7)"><div class="ttl"><span class="emo">🍽️</span><h3>Today's plate</h3><span class="chip" id="plateChip"></span></div><div class="plate" id="plate"></div></div>
-    <div class="glass card c4 tc iron" style="--c:var(--t5)"><div class="ttl"><span class="emo">🥬</span><h3>Iron boost</h3></div><div class="big dot" id="ironN">0</div><p class="sub" id="ironTx" style="font-size:15px;margin-top:4px"></p><p class="tip">Pair iron with vitamin C: lemon on dal, an orange or amla on the side. Keep tea and coffee away from iron-rich meals.</p></div>
-    <div class="glass card c12 tc" style="--c:var(--t3)"><div class="ttl"><span class="emo">🗓️</span><h3>My meal plan</h3><em id="mealCount"></em></div><div class="mwrap"><div class="mgrid" id="mgrid"></div></div></div>
-    <div class="glass card c12 tc" style="--c:var(--t1)"><div class="ttl"><span class="emo">🛒</span><h3>Shopping list</h3><span class="chip" id="groChip"></span><em>Builds itself from my plan</em></div><div class="gro" id="gro"></div><div class="addrow"><input id="groIn" placeholder="Add an item" aria-label="Add a shopping item"><button class="ghost tap" id="groAdd">Add</button></div></div>
+    <div class="glass card c8 tc" style="--c:var(--t7)"><div class="ttl"><span class="emo">🍽️</span><h3>Bugün's plate</h3><span class="chip" id="plateChip"></span></div><div class="plate" id="plate"></div></div>
+    <div class="glass card c4 tc iron" style="--c:var(--t5)"><div class="ttl"><span class="emo">🥬</span><h3>Besleyici dokunuş</h3></div><div class="big dot" id="ironN">0</div><p class="sub" id="ironTx" style="font-size:15px;margin-top:4px"></p><p class="tip">Pair iron with vitamin C: lemon on dal, an orange or amla on the side. Keep tea and coffee away from iron-rich meals.</p></div>
+    <div class="glass card c12 tc" style="--c:var(--t3)"><div class="ttl"><span class="emo">🗓️</span><h3>Yemek planım</h3><em id="mealCount"></em></div><div class="mwrap"><div class="mgrid" id="mgrid"></div></div></div>
+    <div class="glass card c12 tc" style="--c:var(--t1)"><div class="ttl"><span class="emo">🛒</span><h3>Alışveriş listesi</h3><span class="chip" id="groChip"></span><em>Menüme göre otomatik oluşur</em></div><div class="gro" id="gro"></div><div class="addrow"><input id="groIn" placeholder="Ekle an item" aria-label="Ekle a shopping item"><button class="ghost tap" id="groEkle">Ekle</button></div></div>
   </div>
-  <div class="resetrow"><button class="ghost tap" id="clearFood">Clear the meal plan (for a new take)</button></div>
+  <div class="resetrow"><button class="ghost tap" id="clearYemek Planı">Yemek planını temizle</button></div>
 </section>
 <section class="view" id="v-work">
-  <div class="head"><div><div class="kick">Starter plan · tap any name or rep count to change it</div><h1>Workouts</h1></div><div class="topright"><div class="wdots" id="wdots"></div><span class="pill" id="wPill"></span></div></div>
+  <div class="head"><div><div class="kick">Başlangıç planı · hareketi veya tekrar sayısını değiştirmek için dokun</div><h1>Hareket</h1></div><div class="topright"><div class="wdots" id="wdots"></div><span class="pill" id="wPill"></span></div></div>
   <div class="sess" id="sess"></div>
   <div class="tgrid" style="margin-top:18px">
     <div class="glass card c8 tc" id="exCard" style="--c:var(--t6)"><div class="ttl"><svg class="i3" viewBox="0 0 56 40"><use href="#i-dumb"/></svg><h3 id="exT"></h3><span class="chip" id="exChip"></span></div><div class="meta"><em id="exSub" style="font-style:normal;color:var(--iv2);font-size:14px"></em></div><div class="exs" id="exs"></div>
-      <button class="btn tap" id="finishW" style="margin-top:16px;width:100%;justify-content:center">Finish workout ✦</button><p class="sub" style="font-size:13px;margin-top:8px;text-align:center">Finishing adds a session to Today's gym card.</p></div>
+      <button class="btn tap" id="finishW" style="margin-top:16px;width:100%;justify-content:center">Hareketi tamamla ✦</button><p class="sub" style="font-size:13px;margin-top:8px;text-align:center">Finishing adds a session to Bugün's gym card.</p></div>
     <div class="c4 stack">
-      <div class="glass card tc" style="--c:var(--t3)"><div class="ttl"><svg class="i3"><use href="#i-timer"/></svg><h3>Rest timer</h3></div><svg class="restring" id="restRing" viewBox="0 0 180 180"></svg><p class="sub" id="restTx" style="text-align:center;font-size:14px;margin-top:6px"></p><div class="rests" id="rests"></div><div style="margin-top:12px" id="autoWrap"></div></div>
-      <div class="glass card tc" style="--c:var(--t5)"><div class="ttl"><svg class="i3"><use href="#i-sun"/></svg><h3>Warm up first</h3></div><div class="grid" style="gap:8px" id="wu"></div></div>
+      <div class="glass card tc" style="--c:var(--t3)"><div class="ttl"><svg class="i3"><use href="#i-timer"/></svg><h3>Mola sayacı</h3></div><svg class="restring" id="restRing" viewBox="0 0 180 180"></svg><p class="sub" id="restTx" style="text-align:center;font-size:14px;margin-top:6px"></p><div class="rests" id="rests"></div><div style="margin-top:12px" id="autoWrap"></div></div>
+      <div class="glass card tc" style="--c:var(--t5)"><div class="ttl"><svg class="i3"><use href="#i-sun"/></svg><h3>Önce hafifçe ısın</h3></div><div class="grid" style="gap:8px" id="wu"></div></div>
     </div>
   </div>
-  <div class="resetrow"><button class="ghost tap" id="clearWork">Reset today's workout (for a new take)</button></div>
+  <div class="resetrow"><button class="ghost tap" id="clearWork">Bugünkü hareket kaydını sıfırla</button></div>
 </section>
 <section class="view" id="v-goals">
-  <div class="head"><div><div class="kick">Give every goal a picture</div><h1>My 2027 goals</h1></div><div class="filters" id="filters"></div></div>
+  <div class="head"><div><div class="kick">Her hedefe bir görsel ekle</div><h1>2027 hedeflerim</h1></div><div class="filters" id="filters"></div></div>
   <div class="ggrid" id="ggrid"></div>
 </section>
 <section class="view" id="v-chapters">
-  <div class="head"><div><div class="kick">Reverse-engineered, chapter by chapter</div><h1>2027 at a glance</h1></div><div class="pill" id="chapPill"></div></div>
-  <div class="glass year"><div class="row" style="justify-content:space-between"><h3>The year</h3><span class="sub" style="margin:0" id="yrTx"></span></div><div class="months" id="months"></div><div class="qrow"><div>Chapter 1 · Jan–Mar</div><div>Chapter 2 · Apr–Jun</div><div>Chapter 3 · Jul–Sep</div><div>Chapter 4 · Oct–Dec</div></div></div>
+  <div class="head"><div><div class="kick">Dönemlere bölünmüş yıllık hedeflerim</div><h1>2027'ye genel bakış</h1></div><div class="pill" id="chapPill"></div></div>
+  <div class="glass year"><div class="row" style="justify-content:space-between"><h3>Yılın tamamı</h3><span class="sub" style="margin:0" id="yrTx"></span></div><div class="months" id="months"></div><div class="qrow"><div>1. Dönem · Oca–Mar</div><div>2. Dönem · Nis–Haz</div><div>3. Dönem · Tem–Eyl</div><div>4. Dönem · Eki–Ara</div></div></div>
   <div class="chaps" id="chaps"></div>
 </section>
 <section class="view" id="v-wheel">
-  <div class="head"><div><div class="kick">Tap a slice to rate it, 1 to 10</div><h1>My life wheel</h1></div><button class="ghost tap" id="wheelReset">Clear my ratings</button></div>
-  <div class="wheelwrap"><div class="glass wheel"><svg id="wheelSvg" viewBox="0 0 600 600" aria-label="Life wheel"></svg></div><div class="glass areas" id="areas"></div></div>
+  <div class="head"><div><div class="kick">Her alanı 1–10 arasında değerlendirmek için dokun</div><h1>Yaşam dengem</h1></div><button class="ghost tap" id="wheelReset">Değerlendirmelerimi temizle</button></div>
+  <div class="wheelwrap"><div class="glass wheel"><svg id="wheelSvg" viewBox="0 0 600 600" aria-label="Yaşam Dengem"></svg></div><div class="glass areas" id="areas"></div></div>
 </section>
 <section class="view" id="v-story">
-  <div class="head"><div><div class="kick">2026 → 2027</div><h1>My story</h1></div></div>
+  <div class="head"><div><div class="kick">2026 → 2027</div><h1>2027 Hikâyem</h1></div></div>
   <div class="story">
-    <div class="glass card"><div class="yr dot" style="opacity:.75">2026</div><div class="word"><div><small>One word</small><b>Busy</b></div></div>
-      <h3>Proud of</h3><div class="lst"><div>Something I built</div><div>A brave thing I did</div><div>A habit I kept</div></div>
-      <h3>What drained me</h3><div class="lst"><div>Too much at once</div><div>The posting treadmill</div><div>Not enough rest</div></div></div>
+    <div class="glass card"><div class="yr dot" style="opacity:.75">2026</div><div class="word"><div><small>Tek kelime</small><b>Yoğun</b></div></div>
+      <h3>Gurur duyduğum</h3><div class="lst"><div>Ortaya çıkardığım bir şey</div><div>Cesaret ettiğim bir şey</div><div>Sürdürdüğüm bir alışkanlık</div></div>
+      <h3>Beni zorlayanlar</h3><div class="lst"><div>Aynı anda çok fazla şey</div><div>Sürekli paylaşım baskısı</div><div>Yeterince dinlenememek</div></div></div>
     <div class="arrow"><svg viewBox="0 0 70 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h58M46 6l16 14-16 14"/></svg></div>
-    <div class="glass card"><div class="yr dot">2027</div><div class="word"><div class="now"><small>One word</small><b>Bloom</b></div></div>
-      <h3>Who I'm becoming</h3><p class="quote">“In 2027 I feel calm, strong and proud of my work.”</p>
-      <h3>What I'm doing differently</h3>
+    <div class="glass card"><div class="yr dot">2027</div><div class="word"><div class="now"><small>Tek kelime</small><b>Dönüşüm</b></div></div>
+      <h3>Nasıl birine dönüşüyorum</h3><p class="quote">“2027'de dengeli hissediyor, gelişiyor ve yaptıklarımla gurur duyuyorum.”</p>
+      <h3>Bu yıl farklı yapacaklarım</h3>
       <div class="lst">
-        <div class="swap"><span class="x">Too much at once</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>One full day off a week</span></div>
-        <div class="swap"><span class="x">Posting treadmill</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>Fewer things, done properly</span></div>
-        <div class="swap"><span class="x">Not enough rest</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>7.5 h sleep + no-phone mornings</span></div>
+        <div class="swap"><span class="x">Aynı anda çok fazla şey</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>Haftada bir günü dinlenmeye ayırmak</span></div>
+        <div class="swap"><span class="x">Sürekli paylaşım baskısı</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>Daha az işe odaklanıp iyi tamamlamak</span></div>
+        <div class="swap"><span class="x">Yeterince dinlenememek</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>Düzenli uyku ve telefonsuz sabahlar</span></div>
       </div></div>
   </div>
 </section>
-<p class="foot">Made with Claude. Ask Claude to swap in your own goals, photos and colours.</p>
+<p class="foot">2027 Ajanda · Denge & Dönüşüm</p>
 </main>
 </div>
-<div class="sheet" id="sheet" hidden><div class="glass sheetin tc" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><div class="kick" id="shK" style="margin-bottom:4px"></div><h3 id="shT">Pick a meal</h3></div><button class="pal tap" id="shClose" aria-label="Close" style="font-size:24px;flex:none">×</button></div>
-  <div class="addrow"><input id="mIn" placeholder="Type my own meal" aria-label="My own meal"><button class="btn tap" id="mSave">Save</button></div>
-  <div class="kick" style="margin:16px 0 8px">Ideas</div><div class="ideas" id="ideas"></div>
-  <div class="row" style="margin-top:14px;gap:8px"><button class="ghost tap" id="mSurp">🎲 Surprise me</button><button class="ghost tap" id="mClr">Clear this meal</button></div></div></div>
+<div class="sheet" id="sheet" hidden><div class="glass sheetin tc" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><div class="kick" id="shK" style="margin-bottom:4px"></div><h3 id="shT">Yemek seç</h3></div><button class="pal tap" id="shClose" aria-label="Close" style="font-size:24px;flex:none">×</button></div>
+  <div class="addrow"><input id="mIn" placeholder="Type my own meal" aria-label="My own meal"><button class="btn tap" id="mKaydet">Kaydet</button></div>
+  <div class="kick" style="margin:16px 0 8px">Öneriler</div><div class="ideas" id="ideas"></div>
+  <div class="row" style="margin-top:14px;gap:8px"><button class="ghost tap" id="mSurp">🎲 Benim için seç</button><button class="ghost tap" id="mClr">Bu öğünü temizle</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
@@ -706,9 +706,9 @@ const WORLDS=['violet','midnight','sky','stone','rose'];
 
 /* state: this browser first, then her account (db) */
 const KEY='my-2027-planner-v1';
-let S={v:3,days:{},weeks:{},ms:{},cnt:{},wheel:{},posted:[],sound:true,wv:'violet',t:0};
+let S={v:3,gün:{},weeks:{},ms:{},cnt:{},wheel:{},posted:[],sound:true,wv:'violet',t:0};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
-const day=()=>S.days[TODAY]||(S.days[TODAY]={water:0,sleep:null,steps:0,read:0,supp:{},nophone:false,journal:false,three:null});
+const day=()=>S.gün[TODAY]||(S.gün[TODAY]={water:0,sleep:null,steps:0,read:0,supp:{},nophone:false,journal:false,three:null});
 const wk=()=>S.weeks[WEEK]||(S.weeks[WEEK]={gym:0,off:null,date:false,focus:null});
 function ensure(){S.blocks=S.blocks||{};S.rec=S.rec||[];S.recDone=S.recDone||{};S.later=S.later||[];S.meals=S.meals||{};S.groc=S.groc||{};S.diet=S.diet||'veg';S.kg=S.kg||{};S.wdone=S.wdone||{}}
 function seed(){ensure();if(!day().three)day().three=[{t:'',d:false},{t:'',d:false},{t:'',d:false}];
@@ -745,14 +745,14 @@ function goalProg(g){
 /* time */
 function renderTime(){const y0=new Date(2027,0,1),y1=new Date(2028,0,1),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  let pct=0,d;
- if(mid<y0){d=Math.round((y0-mid)/864e5);$('#cdNum').textContent=d;$('#cdTx').textContent=d===1?'day to 2027':'days to 2027';$('#cdLabel').textContent='Countdown to 1 January';$('#navDays').textContent=d;$('#navDaysTx').textContent='days to 2027'}
- else{d=Math.floor((mid-y0)/864e5)+1;pct=Math.min(100,Math.round((mid-y0)/(y1-y0)*100));$('#cdNum').textContent=d;$('#cdTx').textContent='of 365 days';$('#cdLabel').textContent='Day of 2027';$('#navDays').textContent='Day '+d;$('#navDaysTx').textContent='of my take-off year'}
+ if(mid<y0){d=Math.round((y0-mid)/864e5);$('#cdNum').textContent=d;$('#cdTx').textContent=d===1?'day to 2027':'2027'ye kalan gün';$('#cdLabel').textContent='Geri sayım to 1 January';$('#navDays').textContent=d;$('#navDaysTx').textContent='2027'ye kalan gün'}
+ else{d=Math.floor((mid-y0)/864e5)+1;pct=Math.min(100,Math.round((mid-y0)/(y1-y0)*100));$('#cdNum').textContent=d;$('#cdTx').textContent='of 365 gün';$('#cdLabel').textContent='Day of 2027';$('#navDays').textContent='Day '+d;$('#navDaysTx').textContent='of my take-off year'}
  $('#yrPct').textContent=pct+'%';setTimeout(()=>$('#yrBar').style.width=Math.max(pct,1)+'%',300);
  $('#todayDate').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  const m=now.getFullYear()===2027?now.getMonth():-1;
  $('#months').innerHTML=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map((x,i)=>`<div class="${i<m?'past':i===m?'now':''}">${x}</div>`).join('');
  $('#chapPill').textContent=m<0?'Chapter 1 starts on 1 January':'Now in chapter '+(Math.floor(m/3)+1);
- $('#yrTx').textContent=m<0?'Starts in '+d+(d===1?' day':' days'):pct+'% of the year done';
+ $('#yrTx').textContent=m<0?'Starts in '+d+(d===1?' day':' gün'):pct+'% of the year done';
  return m<0?1:Math.floor(m/3)+1}
 
 /* home */
@@ -772,7 +772,7 @@ function renderBig4(){renderCh1();const items=[['🤖','AI ile kariyer dönüş�
  setTimeout(()=>$$('#big4 [data-g]').forEach(b=>b.style.width=Math.max(goalProg(GOALS.find(g=>g.id===b.dataset.g))*100,2)+'%'),500)}
 
 /* today */
-function renderWater(){const n=day().water;$('#wfill').style.transform=`translateY(${8+142*(1-n/8)-(n?4:0)}px)`;countUp($('#wNum'),n);
+function renderSu(){const n=day().water;$('#wfill').style.transform=`translateY(${8+142*(1-n/8)-(n?4:0)}px)`;countUp($('#wNum'),n);
  $('#wL').textContent=String(+(n*0.25).toFixed(2))+' of 2 L';
  $('#glasses').innerHTML=Array.from({length:8},(_,i)=>`<i class="${i<n?'on':''}" data-gl="${i}"></i>`).join('');chip($('#wChip'),n/8)}
 function drawDial(){const v=day().sleep,cx=150,cy=165,R=122,ang=h=>Math.PI*(1-h/12);let t='';
@@ -782,61 +782,61 @@ function drawDial(){const v=day().sleep,cx=150,cy=165,R=122,ang=h=>Math.PI*(1-h/
  [['Poor',1.6],['Fair',4.6],['Good',7.6],['Great',10.6]].forEach(([l,h])=>{const a=ang(h),x=cx+Math.cos(a)*(R+26),y=cy-Math.sin(a)*(R+26);t+=`<text x="${x}" y="${y+5}" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="14" font-weight="500" font-family="Outfit" transform="rotate(${90-a*180/Math.PI} ${x} ${y})">${l}</text>`});
  if(v!=null){const a=ang(v),hx=cx+Math.cos(a)*(R-34),hy=cy-Math.sin(a)*(R-34);t+=`<circle cx="${hx}" cy="${hy}" r="17" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2.5" filter="url(#glowS)"/><path d="M${hx-5} ${hy+3}l5-7 5 7z" fill="#fff" transform="rotate(${90-a*180/Math.PI} ${hx} ${hy})"/>`}
  $('#dial').innerHTML=t;
- const lbl=v==null?'Drag the dial to log last night':v<5?'Poor · be gentle tonight':v<6.5?'Fair · getting there':v<7.5?'Good · almost at goal':'Great · goal hit';
+ const lbl=v==null?'Dünkü uyku süreni işaretlemek için kadranı ayarla':v<5?'Poor · be gentle tonight':v<6.5?'Fair · getting there':v<7.5?'Good · almost at goal':'Great · goal hit';
  $('#slNum').innerHTML=v==null?'–':Math.floor(v)+':'+pad(Math.round((v%1)*60))+'<small>h</small>';$('#slTx').textContent=lbl;chip($('#slChip'),v==null?0:v/7.5)}
 function dialAt(e){const r=$('#dial').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*300-150,y=165-(e.clientY-r.top)/r.height*190;const a=Math.atan2(Math.max(y,0),x);let h=12*(1-a/Math.PI);h=Math.round(Math.min(12,Math.max(0,h))*4)/4;if(h!==day().sleep){day().sleep=h;drawDial();blip(300+h*40,.04)}}
 function capsule(k,a,b){return `<svg viewBox="0 0 70 70"><defs><radialGradient id="cp${k}" cx=".3" cy=".3" r=".9"><stop offset="0" style="stop-color:#fff"/><stop offset=".4" style="stop-color:${a}"/><stop offset="1" style="stop-color:${b}"/></radialGradient></defs><g transform="rotate(-35 35 35)"><rect x="7" y="23" width="56" height="24" rx="12" fill="url(#gP)"/><path d="M35 23h16a12 12 0 010 24H35z" fill="url(#cp${k})"/><rect x="13" y="27" width="16" height="4.4" rx="2.2" fill="#fff" opacity=".9"/><rect x="40" y="27" width="12" height="3.4" rx="1.7" fill="#fff" opacity=".7"/></g></svg>`}
 function renderSupp(){const L=[['iron','Iron','var(--k1)','var(--k1b)'],['c','Vitamin C','var(--k2)','var(--k2b)'],['pro','Probiotics','var(--k3)','var(--k3b)']];
  $('#pills').innerHTML=L.map(([k,n,a,b])=>`<button class="pillc tap ${day().supp[k]?'on':''}" data-sp="${k}"><span class="tick">${CHECK}</span>${capsule(k,a,b)}<b>${n}</b><small>${day().supp[k]?'Taken ✓':'Tap when taken'}</small></button>`).join('');
  const c=Object.values(day().supp).filter(Boolean).length;$('#suppTx').textContent=c+' of 3 today';chip($('#suppChip'),c/3,'All taken')}
-function renderSteps(){const v=day().steps,p=Math.min(1,v/10000),R=60,C=2*Math.PI*R;let ticks='';
+function renderHareket(){const v=day().steps,p=Math.min(1,v/10000),R=60,C=2*Math.PI*R;let ticks='';
  for(let i=0;i<40;i++){const a=i/40*Math.PI*2-Math.PI/2,on=i/40<p;ticks+=`<line x1="${75+Math.cos(a)*70}" y1="${75+Math.sin(a)*70}" x2="${75+Math.cos(a)*74}" y2="${75+Math.sin(a)*74}" style="stroke:${on?'var(--c)':'rgba(255,255,255,.3)'}" stroke-width="2.4" stroke-linecap="round"/>`}
  $('#stepRing').innerHTML=`<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#fff"/><stop offset="1" style="stop-color:var(--c)"/></linearGradient></defs>${ticks}<circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="13"/><circle id="stepArc" cx="75" cy="75" r="${R}" fill="none" stroke="url(#sg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-(+($('#stepRing').dataset.p||0)))}" transform="rotate(-90 75 75)" filter="url(#glowS)" style="transition:stroke-dashoffset .8s cubic-bezier(.16,1,.3,1)"/><text x="75" y="84" text-anchor="middle" fill="#fff" font-family="Doto,Outfit" font-weight="900" font-size="28" filter="url(#glowS)">${Math.round(p*100)}%</text>`;
  $('#stepRing').dataset.p=p;requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=$('#stepArc');if(a)a.style.strokeDashoffset=C*(1-p)}));
  countUp($('#stepNum'),v);chip($('#stepChip'),p)}
 function renderRead(){const v=day().read,p=Math.min(1,v/20);countUp($('#rdNum'),v);$('#rdBar').style.width=p*100+'%';$('#rdKnob').style.left=p*100+'%';chip($('#rdChip'),p)}
-function renderStreak(){const n=streak();countUp($('#stNum'),n);$('#stUnit').textContent=n===1?'day':'days';$('#postBtn').textContent=S.posted.includes(TODAY)?'Posted today ✓':'I posted today';
- const M=[1,3,7,14,30],nx=M.find(m=>m>n);$('#stNext').textContent=nx?'Next medal at '+nx+(nx===1?' day':' days'):'30-day medal unlocked ✦';
+function renderStreak(){const n=streak();countUp($('#stNum'),n);$('#stUnit').textContent=n===1?'day':'gün';$('#postBtn').textContent=S.posted.includes(TODAY)?'Posted today ✓':'Bugün paylaşım yaptım';
+ const M=[1,3,7,14,30],nx=M.find(m=>m>n);$('#stNext').textContent=nx?'Next medal at '+nx+(nx===1?' day':' gün'):'30-day medal unlocked ✦';
  $('#stSegs').innerHTML=M.map(m=>`<i class="${n>=m?'on':''}"></i>`).join('')}
 function renderGym(){const w=wk();$('#dumbs').innerHTML=[0,1,2,3].map(i=>`<button class="tap ${i<w.gym?'on':''}" data-gy="${i}" aria-label="Gym session ${i+1}"><svg viewBox="0 0 56 40"><use href="#i-dumb"/></svg></button>`).join('');
  $('#gymTx').textContent=w.gym+' of 4 sessions';chip($('#gymChip'),w.gym/4,'4 of 4');
- $('#days').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<button class="${w.off===i?'on':''}" data-off="${i}">${d}</button>`).join('')}
+ $('#gün').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<button class="${w.off===i?'on':''}" data-off="${i}">${d}</button>`).join('')}
 function chk(id,label,done,sub=''){return `<button class="chk tap ${done?'done':''}" data-c="${id}"><span class="box">${CHECK}</span><span class="t">${esc(label)}${sub?`<small style="display:block;color:var(--iv3);font-size:13px">${esc(sub)}</small>`:''}</span></button>`}
-function renderCalm(){$('#calm').innerHTML=chk('nophone','No-phone morning',day().nophone,'First hour without Instagram')+chk('journal','Journaled today',day().journal)+chk('date','Date night this week',wk().date,'Just the two of us');
+function renderCalm(){$('#calm').innerHTML=chk('nophone','No-phone morning',day().nophone,'First hour without Instagram')+chk('journal','Günlük noted today',day().journal)+chk('date','Aile zamanı this week',wk().date,'Just the two of us');
  chip($('#calmChip'),[day().nophone,day().journal,wk().date].filter(Boolean).length/3,'All calm')}
-function listHTML(arr,kind){return arr.map((x,i)=>{const done=x.auto==='gym'?wk().gym>=4:x.d;return `<div class="chk ${done?'done':''}"><span class="box" data-k="${kind}" data-i="${i}" role="checkbox" tabindex="0" aria-checked="${!!done}">${CHECK}</span><input id="${kind}-${i}" value="${esc(x.t)}" placeholder="Add something" data-k="${kind}" data-i="${i}" ${x.auto?'readonly':''}></div>`}).join('')}
+function listHTML(arr,kind){return arr.map((x,i)=>{const done=x.auto==='gym'?wk().gym>=4:x.d;return `<div class="chk ${done?'done':''}"><span class="box" data-k="${kind}" data-i="${i}" role="checkbox" tabindex="0" aria-checked="${!!done}">${CHECK}</span><input id="${kind}-${i}" value="${esc(x.t)}" placeholder="Ekle something" data-k="${kind}" data-i="${i}" ${x.auto?'readonly':''}></div>`}).join('')}
 function renderLists(){$('#three').innerHTML=listHTML(day().three,'three');$('#week').innerHTML=listHTML(wk().focus,'week');
  const a=mon(now),b=new Date(a);b.setDate(a.getDate()+6);$('#weekTx').textContent=a.getDate()+'–'+b.getDate()+' '+b.toLocaleDateString('en-GB',{month:'short'})}
 function dayScore(d){if(!d)return 0;return [d.water>=8,d.sleep>=7.5,d.steps>=10000,d.read>=20,d.supp&&d.supp.iron&&d.supp.c&&d.supp.pro,d.nophone,d.journal].filter(Boolean).length}
 function renderMind(){const a=mon(now),L=['M','T','W','T','F','S','S'];let cols='',lbl='',med=0;
- for(let i=0;i<7;i++){const x=new Date(a);x.setDate(a.getDate()+i);const k=dk(x),sc=dayScore(S.days[k]),fl=dayFlags(S.days[k]),td=k===TODAY;if(sc>=5)med++;
+ for(let i=0;i<7;i++){const x=new Date(a);x.setDate(a.getDate()+i);const k=dk(x),sc=dayScore(S.gün[k]),fl=dayFlags(S.gün[k]),td=k===TODAY;if(sc>=5)med++;
   cols+=`<div class="${td?'td':''}">${Array.from({length:7},(_,j)=>`<s class="${fl[j]?'on':''}" style="--c:var(--t${j+1})"></s>`).join('')}</div>`;lbl+=`<span class="${td?'td':''}">${L[i]}</span>`}
  $('#pix').innerHTML=cols;$('#pixd').innerHTML=lbl;
  const p=Math.round(dayScore(day())/7*100);$('#glowPct').innerHTML=p+'<small>%</small>';
  let w='';for(let x=0;x<=200;x+=4){w+=(x?'L':'M')+x+' '+(17+Math.sin(x/9)*6*(.3+p/100)+Math.sin(x/4.3)*3*(p/100))}
  $('#glowWave').innerHTML=`<path d="${w}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" filter="url(#glowS)"/>`;
- $('#weekMed').innerHTML=med+'<small>of 7 medals</small>';$('#weekSegs').innerHTML=Array.from({length:7},(_,i)=>`<i class="${i<med?'on':''}"></i>`).join('')}
-function renderMedals(){const a=mon(now);$('#medals').innerHTML='<span>Medals this week</span>'+['M','T','W','T','F','S','S'].map((l,i)=>{const x=new Date(a);x.setDate(a.getDate()+i);return `<div class="medal ${dayScore(S.days[dk(x)])>=5?'on':''}" title="5 of 7 daily habits = a medal">${l}</div>`}).join('');renderMind();renderHStreaks()}
-function renderToday(){renderWater();drawDial();renderSupp();renderSteps();renderRead();renderStreak();renderGym();renderCalm();renderLists();renderMedals();renderDump();renderCheck();renderSleepBars();renderLine();renderTodayCal()}
+ $('#weekMed').innerHTML=med+'<small>7 göstergeden</small>';$('#weekSegs').innerHTML=Array.from({length:7},(_,i)=>`<i class="${i<med?'on':''}"></i>`).join('')}
+function renderMedals(){const a=mon(now);$('#medals').innerHTML='<span>Bu haftanın ilerleme işaretleri</span>'+['M','T','W','T','F','S','S'].map((l,i)=>{const x=new Date(a);x.setDate(a.getDate()+i);return `<div class="medal ${dayScore(S.gün[dk(x)])>=5?'on':''}" title="5 of 7 daily habits = a medal">${l}</div>`}).join('');renderMind();renderHStreaks()}
+function renderBugün(){renderSu();drawDial();renderSupp();renderHareket();renderRead();renderStreak();renderGym();renderCalm();renderLists();renderMedals();renderDump();renderCheck();renderUykuBars();renderLine();renderBugünCal()}
 
 /* goals */
 let filt='all';
-function renderGoals(){const fs=[['all','All'],...AREAS.map(a=>[a.id,a.name])].filter(([id])=>id==='all'||GOALS.some(g=>g.area===id&&!g.secret));
+function renderHedefler(){const fs=[['all','All'],...AREAS.map(a=>[a.id,a.name])].filter(([id])=>id==='all'||GOALS.some(g=>g.area===id&&!g.secret));
  $('#filters').innerHTML=fs.map(([id,n])=>`<button class="${filt===id?'on':''}" data-f="${id}">${n}</button>`).join('');
  $('#ggrid').innerHTML=GOALS.filter(g=>filt==='all'||g.area===filt).map(g=>{const ar=AREAS.find(a=>a.id===g.area),p=goalProg(g);
   const pic=g.secret?`<div class="lock"><svg viewBox="0 0 70 70"><use href="#i-lock"/></svg></div>`:g.img?`<img src="img/${g.img}" alt="" style="object-position:${g.pos||'50% 50%'}">`:artHTML(g.art);
   let act='';
   if(g.ms)act=`<div class="ms">${g.ms.map((m,i)=>`<button data-ms="${g.id}:${i}" ${m?'':'disabled'} class="${S.ms[g.id+':'+i]?'on':''}" title="${m?esc(g.secret?'Secret':m):'No milestone this chapter'}">Ch ${i+1}</button>`).join('')}</div>`;
-  else if(g.jar)act=`<div class="cnt"><div style="flex:1"><div class="stat dot" style="font-size:36px">${S.cnt.save||0}K<small>of 10K</small></div><div class="bar"><i style="width:${p*100}%"></i></div></div><div class="pm"><button data-jar="-1" aria-label="Remove 1K">−</button><button class="plus" data-jar="1" aria-label="Add 1K">+</button></div></div>`;
-  else if(g.n)act=`<div class="cnt"><div class="dots">${Array.from({length:g.n},(_,i)=>`<i class="${i<(S.cnt[g.id]||0)?'on':''}"></i>`).join('')}</div><span style="font-weight:500">${S.cnt[g.id]||0} of ${g.n} ${g.unit}</span><div class="pm"><button class="plus" data-cn="${g.id}" aria-label="Add one">+</button></div></div>`;
-  else if(g.auto){const v=g.auto==='gym'?wsum(w=>w.gym||0):g.auto==='off'?wsum(w=>w.off!=null?1:0):wsum(w=>w.date?1:0),of=g.auto==='gym'?208:52,u=g.auto==='gym'?'gym sessions':g.auto==='off'?'days off':'date nights';act=`<div style="margin-top:auto"><div class="row" style="justify-content:space-between;gap:8px"><b style="font-weight:500">${v} of ${of} ${u}</b><span class="chip">from Today</span></div><div class="bar"><i style="width:${Math.max(p*100,1)}%"></i></div></div>`}
-  return `<article class="glass goal tc ${g.secret?'secret':''}" style="--c:var(--${({hop:'t1',content:'t4',mba:'t2',body:'t3',mind:'t6',money:'t7',love:'t5',travel:'t1'})[g.area]})"><div class="pic">${pic}<span class="tag">${g.secret?'Private':ar.name}</span></div><div class="body"><div class="row" style="gap:10px;flex-wrap:nowrap">${ico(ar.i)}<h3>${esc(g.title)}</h3></div><p>${g.secret?'Locked until it happens · December 2027':esc(g.how)}</p>${act}</div></article>`}).join('')}
+  else if(g.jar)act=`<div class="cnt"><div style="flex:1"><div class="stat dot" style="font-size:36px">${S.cnt.save||0}K<small>of 10K</small></div><div class="bar"><i style="width:${p*100}%"></i></div></div><div class="pm"><button data-jar="-1" aria-label="Remove 1K">−</button><button class="plus" data-jar="1" aria-label="Ekle 1K">+</button></div></div>`;
+  else if(g.n)act=`<div class="cnt"><div class="dots">${Array.from({length:g.n},(_,i)=>`<i class="${i<(S.cnt[g.id]||0)?'on':''}"></i>`).join('')}</div><span style="font-weight:500">${S.cnt[g.id]||0} of ${g.n} ${g.unit}</span><div class="pm"><button class="plus" data-cn="${g.id}" aria-label="Ekle one">+</button></div></div>`;
+  else if(g.auto){const v=g.auto==='gym'?wsum(w=>w.gym||0):g.auto==='off'?wsum(w=>w.off!=null?1:0):wsum(w=>w.date?1:0),of=g.auto==='gym'?208:52,u=g.auto==='gym'?'gym sessions':g.auto==='off'?'gün off':'date nights';act=`<div style="margin-top:auto"><div class="row" style="justify-content:space-between;gap:8px"><b style="font-weight:500">${v} of ${of} ${u}</b><span class="chip">from Bugün</span></div><div class="bar"><i style="width:${Math.max(p*100,1)}%"></i></div></div>`}
+  return `<article class="glass goal tc ${g.secret?'secret':''}" style="--c:var(--${({hop:'t1',content:'t4',mba:'t2',body:'t3',mind:'t6',money:'t7',love:'t5',travel:'t1'})[g.area]})"><div class="pic">${pic}<span class="tag">${g.secret?'Özel':ar.name}</span></div><div class="body"><div class="row" style="gap:10px;flex-wrap:nowrap">${ico(ar.i)}<h3>${esc(g.title)}</h3></div><p>${g.secret?'Aralık 2027'ye kadar gizli':esc(g.how)}</p>${act}</div></article>`}).join('')}
 
 /* chapters */
 function renderChaps(cur){const C=2*Math.PI*25;
  $('#chaps').innerHTML=[0,1,2,3].map(q=>{const items=GOALS.flatMap(g=>g.ms&&g.ms[q]?[{g,k:g.id+':'+q,t:g.ms[q]}]:[]);const done=items.filter(x=>S.ms[x.k]).length,p=items.length?done/items.length:0;
   return `<div class="glass chap ${cur===q+1?'cur':''}"><header><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.22)" stroke-width="8"/><circle cx="32" cy="32" r="25" fill="none" style="stroke:var(--t${[1,3,4,5][q]})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 32 32)" filter="url(#glowS)"/><text x="32" y="40" text-anchor="middle" fill="#fff" font-family="Doto,Outfit" font-weight="900" font-size="24">${q+1}</text></svg><div><b>Dönem ${q+1}</b><span>${['Oca – Mar','Nis – Haz','Tem – Eyl','Eki – Ara'][q]} · ${done} of ${items.length}</span></div></header>
-   ${items.map(x=>`<button class="chk tap ${S.ms[x.k]?'done':''}" data-ms="${x.k}"><span class="box">${CHECK}</span><span class="t">${esc(x.g.secret?'Secret goal':x.t)}<small>${esc(x.g.secret?'Locked':x.g.title)}</small></span></button>`).join('')}
+   ${items.map(x=>`<button class="chk tap ${S.ms[x.k]?'done':''}" data-ms="${x.k}"><span class="box">${CHECK}</span><span class="t">${esc(x.g.secret?'Özel hedef':x.t)}<small>${esc(x.g.secret?'Gizli':x.g.title)}</small></span></button>`).join('')}
    ${q===0?`<div class="chk" style="cursor:default;opacity:.85"><span class="t">Öncelik: değer üretmek<small>Öğrenileni paylaş</small></span></div>`:''}</div>`}).join('')}
 
 /* wheel: a glass orb */
@@ -853,11 +853,11 @@ function renderWheel(){const cx=300,cy=300,r0=66,R=200,n=AREAS.length;let t=`<de
   t+=`<g pointer-events="none"><circle cx="${ix}" cy="${iy}" r="26" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.5)"/><use href="#i-${a.i}" x="${ix-17}" y="${iy-17}" width="34" height="34"/></g>`});
  t+=`<ellipse cx="${cx-70}" cy="${cy-150}" rx="90" ry="26" fill="#fff" opacity=".13" transform="rotate(-28 ${cx-70} ${cy-150})" pointer-events="none"/>`;
  const vals=AREAS.map(a=>S.wheel[a.id]||0).filter(Boolean),avg=vals.length?(vals.reduce((x,y)=>x+y,0)/vals.length).toFixed(1):'–';
- t+=`<circle cx="${cx}" cy="${cy}" r="${r0-6}" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="2" filter="url(#glowS)"/><text x="${cx}" y="${cy+6}" text-anchor="middle" fill="#fff" font-family="Doto,Outfit" font-weight="900" font-size="34" filter="url(#glowS)">${avg}</text><text x="${cx}" y="${cy+28}" text-anchor="middle" fill="rgba(255,255,255,.85)" font-family="Outfit" font-weight="500" font-size="13">my balance</text>`;
+ t+=`<circle cx="${cx}" cy="${cy}" r="${r0-6}" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="2" filter="url(#glowS)"/><text x="${cx}" y="${cy+6}" text-anchor="middle" fill="#fff" font-family="Doto,Outfit" font-weight="900" font-size="34" filter="url(#glowS)">${avg}</text><text x="${cx}" y="${cy+28}" text-anchor="middle" fill="rgba(255,255,255,.85)" font-family="Outfit" font-weight="500" font-size="13">denge puanım</text>`;
  $('#wheelSvg').innerHTML=t;
  if(selA&&!RM){const el=$(`#wheelSvg [data-a="${selA}"]`);const seg=el&&el.previousElementSibling;if(seg&&seg.classList.contains('seg'))seg.animate([{opacity:.2,transform:'scale(.97)'},{opacity:1,transform:'scale(1)'}],{duration:450,easing:'cubic-bezier(.34,1.56,.64,1)'})}
  $('#areas').innerHTML=AREAS.map(a=>{const gs=GOALS.filter(g=>g.area===a.id&&!g.secret).map(g=>g.title);return `<button class="area ${selA===a.id?'sel':''}" data-a="${a.id}">${ico(a.i)}<b>${a.name}<small style="display:block;color:var(--iv3);font-weight:400;font-size:13px">${esc(gs[0]||'')}</small></b><span class="dot">${S.wheel[a.id]||'–'}</span></button>`}).join('');
- const rt=AREAS.filter(a=>S.wheel[a.id]),lo=rt.slice().sort((p,q)=>S.wheel[p.id]-S.wheel[q.id])[0];$('#areas').insertAdjacentHTML('beforeend',`<p class="low">${lo?`Lowest right now: <b>${esc(lo.name)}</b>. Start there.`:'Rate each slice and the lowest one shows here.'}</p>`)}
+ const rt=AREAS.filter(a=>S.wheel[a.id]),lo=rt.slice().sort((p,q)=>S.wheel[p.id]-S.wheel[q.id])[0];$('#areas').insertAdjacentHTML('beforeend',`<p class="low">${lo?`Şu an en az odaklandığım alan: <b>${esc(lo.name)}</b>. Start there.`:'Alanları puanladığında en düşük puan burada görünür.'}</p>`)}
 
 /* ===== v6: brain dump, check-in, streaks, week planner, food, workouts ===== */
 const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -873,35 +873,35 @@ const CATS=[[/gym|workout|\brun\b|yoga|pilates|walk|swim|lift|training|spin/,'t6
 const catOf=t=>{const l=t.toLowerCase();const c=CATS.find(([r])=>r.test(l));return c?c[1]:'t2'};
 const DW='monday|mon|tuesday|tues|tue|wednesday|wed|thursday|thurs|thur|thu|friday|fri|saturday|sat|sunday|sun';
 function parseLine(raw){
- const low=' '+raw.toLowerCase()+' ';let days=[],rec=false,h=null,dur=60,wkOff=0;
+ const low=' '+raw.toLowerCase()+' ';let gün=[],rec=false,h=null,dur=60,wkOff=0;
  const map={mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6};
- (low.match(new RegExp('\\b('+DW+')s?\\b','g'))||[]).forEach(w=>{const i=map[w.slice(0,3)];if(!days.includes(i))days.push(i)});
- if(/\b(every ?day|daily)\b/.test(low)){days=[0,1,2,3,4,5,6];rec=true}
- if(/\bweekdays\b/.test(low)){days=[0,1,2,3,4];rec=true}
- if(/\bweekends?\b/.test(low)){days=[5,6];rec=true}
- if(/\bevery\b/.test(low)&&days.length)rec=true;
- if(/\b(today|tonight)\b/.test(low)&&!days.length)days=[todayIdx];
- if(/\btomorrow\b/.test(low)&&!days.length){if(todayIdx===6){days=[0];wkOff=1}else days=[todayIdx+1]}
+ (low.match(new RegExp('\\b('+DW+')s?\\b','g'))||[]).forEach(w=>{const i=map[w.slice(0,3)];if(!gün.includes(i))gün.push(i)});
+ if(/\b(every ?day|daily)\b/.test(low)){gün=[0,1,2,3,4,5,6];rec=true}
+ if(/\bweekgün\b/.test(low)){gün=[0,1,2,3,4];rec=true}
+ if(/\bweekends?\b/.test(low)){gün=[5,6];rec=true}
+ if(/\bevery\b/.test(low)&&gün.length)rec=true;
+ if(/\b(today|tonight)\b/.test(low)&&!gün.length)gün=[todayIdx];
+ if(/\btomorrow\b/.test(low)&&!gün.length){if(todayIdx===6){gün=[0];wkOff=1}else gün=[todayIdx+1]}
  const tm=low.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/)||low.match(/\b(\d{1,2}):(\d{2})\b/);
  if(tm){let hh=+tm[1];const mm=+(tm[2]||0);if(tm[3]==='pm'&&hh<12)hh+=12;if(tm[3]==='am'&&hh===12)hh=0;if(hh<=23&&mm<60)h=hh+mm/60}
  else if(/\bnoon\b/.test(low))h=12;
  const dm=low.match(/\bfor (\d+(?:\.\d+)?)\s*(min|mins|minutes|h|hr|hrs|hour|hours)\b/);if(dm)dur=/^m/.test(dm[2])?+dm[1]:Math.round(+dm[1]*60);
  let t=raw.replace(/\bfor \d+(?:\.\d+)?\s*(min|mins|minutes|h|hr|hrs|hour|hours)\b/ig,'').replace(/\b\d{1,2}(?:[:.]\d{2})?\s*(am|pm)\b/ig,'').replace(/\b\d{1,2}:\d{2}\b/g,'')
-  .replace(/\b(every ?day|daily|weekdays|weekends?|every|today|tonight|tomorrow|noon)\b/ig,'').replace(new RegExp('\\b('+DW+')s?\\b','ig'),'');
+  .replace(/\b(every ?day|daily|weekgün|weekends?|every|today|tonight|tomorrow|noon)\b/ig,'').replace(new RegExp('\\b('+DW+')s?\\b','ig'),'');
  t=t.replace(/\s*,\s*/g,', ').replace(/(,\s*)+/g,', ').replace(/\s{2,}/g,' ');
  for(let k=0;k<4;k++)t=t.replace(/(?:[\s,&]|\b(?:on|at|and|from|in)\b)+$/i,'').replace(/^(?:[\s,&]|\b(?:on|at|and)\b)+/i,'');
  t=t.trim();t=t?t[0].toUpperCase()+t.slice(1):raw.trim();
- return {t,days,rec,h,dur,wkOff}}
+ return {t,gün,rec,h,dur,wkOff}}
 
 /* week planner */
 let vw=0;const H0=6,H1=23,PH=36;
 const wkKey=()=>dk(addDays(mon(now),7*vw));
 const blocksOf=k=>S.blocks[k]||(S.blocks[k]=[]);
-function blocksFor(k){const out=(S.blocks[k]||[]).map(b=>Object.assign({},b));const rd=S.recDone||{};S.rec.forEach(r=>r.days.forEach(d=>out.push({id:r.id+':'+d,rid:r.id,t:r.t,d,h:r.h,dur:r.dur,c:r.c,rec:1,done:!!rd[k+':'+r.id+':'+d]})));return out}
+function blocksFor(k){const out=(S.blocks[k]||[]).map(b=>Object.assign({},b));const rd=S.recDone||{};S.rec.forEach(r=>r.gün.forEach(d=>out.push({id:r.id+':'+d,rid:r.id,t:r.t,d,h:r.h,dur:r.dur,c:r.c,rec:1,done:!!rd[k+':'+r.id+':'+d]})));return out}
 const fmtT=h=>{if(h==null)return '';const hh=Math.floor(h),mm=Math.round((h-hh)*60),h12=hh%12||12;return h12+(mm?':'+pad(mm):'')+(hh>=12?'pm':'am')};
 const fmtD=x=>x.getDate()+' '+x.toLocaleDateString('en-GB',{month:'short'});
 function renderWeek(){const k=wkKey(),a=addDays(mon(now),7*vw),B=blocksFor(k),cur=vw===0;
- $('#wkLbl').textContent=cur?'This week':vw===1?'Next week':vw===-1?'Last week':vw>0?'In '+vw+' weeks':(-vw)+' weeks ago';
+ $('#wkLbl').textContent=cur?'Bu hafta':vw===1?'Next week':vw===-1?'Last week':vw>0?'In '+vw+' weeks':(-vw)+' weeks ago';
  $('#wkRange').textContent=fmtD(a)+' – '+fmtD(addDays(a,6));
  let h='<div></div>';for(let i=0;i<7;i++){const x=addDays(a,i),td=dk(x)===TODAY;h+=`<div class="dh ${td?'td':''}"><small>${DN[i]}</small><b class="dot">${x.getDate()}</b></div>`}
  h+='<div class="gut" style="padding-top:6px"><small>Any time</small></div>';
@@ -915,28 +915,28 @@ function renderWeek(){const k=wkKey(),a=addDays(mon(now),7*vw),B=blocksFor(k),cu
    col+=`<div class="blk ${x.done?'done':''}" data-b="${x.id}" tabindex="0" role="button" aria-label="${esc(x.t)}, ${fmtT(x.h)}" style="--c:var(--${x.c});top:${top}px;height:${ht}px;left:calc(${x._l/nL*100}% + 3px);width:calc(${100/nL}% - 6px);animation-delay:${j*50}ms"><b>${x.rec?'↻ ':''}${esc(x.t)}</b><small>${fmtT(x.h)}${x.dur!==60?' · '+(x.dur<60?x.dur+' min':(x.dur/60)+' h'):''}</small><button class="x" data-bx="${x.id}" aria-label="Remove ${esc(x.t)}">×</button></div>`});
   if(td){const hn=new Date().getHours()+new Date().getMinutes()/60;if(hn>=H0&&hn<=H1)col+=`<div class="nowl" style="top:${(hn-H0)*PH}px"></div>`}
   h+=col+'</div>'}
- $('#cal').innerHTML=h;renderNums(k,a);renderLater()}
+ $('#cal').innerHTML=h;renderNums(k,a);renderDaha sonra()}
 const findOwn=(k,id)=>(S.blocks[k]||[]).find(b=>b.id===id);
 function toggleBlock(id){const k=wkKey();let on;if(id.includes(':')){const [rid,d]=id.split(':'),key=k+':'+rid+':'+d;S.recDone[key]=!S.recDone[key];on=S.recDone[key]}else{const b=findOwn(k,id);if(!b)return;b.done=!b.done;on=b.done}
  save();renderWeek();const el=$(`[data-b="${id}"]`)||$(`[data-bt="${id}"]`);if(on){blip(760,.08);burst(el,12)}else blip(420,.05)}
-function moveBlock(id,d,h){const k=wkKey();if(id.includes(':')){const [rid,od]=id.split(':'),r=S.rec.find(x=>x.id===rid);if(!r)return;if(+od===d&&r.h===h){renderWeek();return}r.days=r.days.filter(x=>x!==+od);if(!r.days.length)S.rec=S.rec.filter(x=>x!==r);blocksOf(k).push({id:uid(),t:r.t,d,h,dur:r.dur,c:r.c})}else{const b=findOwn(k,id);if(b){b.d=d;b.h=h}}
+function moveBlock(id,d,h){const k=wkKey();if(id.includes(':')){const [rid,od]=id.split(':'),r=S.rec.find(x=>x.id===rid);if(!r)return;if(+od===d&&r.h===h){renderWeek();return}r.gün=r.gün.filter(x=>x!==+od);if(!r.gün.length)S.rec=S.rec.filter(x=>x!==r);blocksOf(k).push({id:uid(),t:r.t,d,h,dur:r.dur,c:r.c})}else{const b=findOwn(k,id);if(b){b.d=d;b.h=h}}
  save();renderWeek();blip(560,.06)}
-function removeBlock(id){const k=wkKey();if(id.includes(':')){const [rid,od]=id.split(':'),r=S.rec.find(x=>x.id===rid);if(r){r.days=r.days.filter(x=>x!==+od);if(!r.days.length)S.rec=S.rec.filter(x=>x!==r)}}else S.blocks[k]=(S.blocks[k]||[]).filter(b=>b.id!==id);
+function removeBlock(id){const k=wkKey();if(id.includes(':')){const [rid,od]=id.split(':'),r=S.rec.find(x=>x.id===rid);if(r){r.gün=r.gün.filter(x=>x!==+od);if(!r.gün.length)S.rec=S.rec.filter(x=>x!==r)}}else S.blocks[k]=(S.blocks[k]||[]).filter(b=>b.id!==id);
  save();renderWeek();blip(330,.06)}
-function addParsed(p,base){if(p.rec)S.rec.push({id:uid(),t:p.t,days:p.days,h:p.h,dur:p.dur,c:catOf(p.t)});else{const kk=p.wkOff?dk(addDays(mon(now),7*(base+1))):dk(addDays(mon(now),7*base));p.days.forEach(d=>blocksOf(kk).push({id:uid(),t:p.t,d,h:p.h,dur:p.dur,c:catOf(p.t)}))}}
-function quickAdd(){const inp=$('#qa'),v=inp.value.trim();if(!v){inp.focus();return}const p=parseLine(v);if(!p.days.length)p.days=[vw===0?todayIdx:0];
- addParsed(p,vw);inp.value='';save();renderWeek();blip(880,.1);burst($('#qaBtn'),16);toast('Added ✦ '+p.t+(p.days.length>1?' · '+p.days.length+' days':'')+(p.h!=null?' · '+fmtT(p.h):''))}
-function renderNums(k,a){let gl=0,sl=[],st=0,pg=0,md=0,ps=0;for(let i=0;i<7;i++){const x=dk(addDays(a,i)),d=S.days[x];if(d){gl+=d.water||0;if(d.sleep!=null)sl.push(d.sleep);st+=d.steps||0;pg+=d.read||0;if(dayScore(d)>=5)md++}if(S.posted.includes(x))ps++}
+function addParsed(p,base){if(p.rec)S.rec.push({id:uid(),t:p.t,gün:p.gün,h:p.h,dur:p.dur,c:catOf(p.t)});else{const kk=p.wkOff?dk(addDays(mon(now),7*(base+1))):dk(addDays(mon(now),7*base));p.gün.forEach(d=>blocksOf(kk).push({id:uid(),t:p.t,d,h:p.h,dur:p.dur,c:catOf(p.t)}))}}
+function quickEkle(){const inp=$('#qa'),v=inp.value.trim();if(!v){inp.focus();return}const p=parseLine(v);if(!p.gün.length)p.gün=[vw===0?todayIdx:0];
+ addParsed(p,vw);inp.value='';save();renderWeek();blip(880,.1);burst($('#qaBtn'),16);toast('Ekleed ✦ '+p.t+(p.gün.length>1?' · '+p.gün.length+' gün':'')+(p.h!=null?' · '+fmtT(p.h):''))}
+function renderNums(k,a){let gl=0,sl=[],st=0,pg=0,md=0,ps=0;for(let i=0;i<7;i++){const x=dk(addDays(a,i)),d=S.gün[x];if(d){gl+=d.water||0;if(d.sleep!=null)sl.push(d.sleep);st+=d.steps||0;pg+=d.read||0;if(dayScore(d)>=5)md++}if(S.posted.includes(x))ps++}
  const me=Object.values(S.meals[k]||{}).filter(c=>c.ate).length,gy=(S.weeks[k]&&S.weeks[k].gym)||0,av=sl.length?sl.reduce((p,q)=>p+q,0)/sl.length:null;
- const T=[[gl,'glasses of water','t1'],[av==null?'–':av.toFixed(1)+'h','average sleep','t2'],[st>=1000?(Math.round(st/100)/10)+'K':st,'steps','t3'],[pg,'pages read','t4'],[gy,'gym sessions','t6'],[me,'planned meals eaten','t7'],[ps,'days I posted','t5'],[md,'daily medals','t4']];
+ const T=[[gl,'glasses of water','t1'],[av==null?'–':av.toFixed(1)+'h','average sleep','t2'],[st>=1000?(Math.round(st/100)/10)+'K':st,'steps','t3'],[pg,'pages read','t4'],[gy,'gym sessions','t6'],[me,'planned meals eaten','t7'],[ps,'gün I posted','t5'],[md,'daily medals','t4']];
  $('#nums').innerHTML=T.map(([n,l,c])=>`<div style="--c:var(--${c})"><b class="dot">${n}</b><small>${l}</small></div>`).join('')}
-function renderLater(){const L=S.later;$('#later').innerHTML=L.length?L.map(x=>`<div class="chk ${x.d?'done':''}"><button class="box" data-lt="${x.id}" aria-label="Tick off ${esc(x.t)}">${CHECK}</button><span class="t">${esc(x.t)}</span><button class="rm" data-lx="${x.id}" aria-label="Remove ${esc(x.t)}">×</button></div>`).join(''):'<p class="empty">Thoughts with no day land here.</p>';
+function renderDaha sonra(){const L=S.later;$('#later').innerHTML=L.length?L.map(x=>`<div class="chk ${x.d?'done':''}"><button class="box" data-lt="${x.id}" aria-label="Tick off ${esc(x.t)}">${CHECK}</button><span class="t">${esc(x.t)}</span><button class="rm" data-lx="${x.id}" aria-label="Remove ${esc(x.t)}">×</button></div>`).join(''):'<p class="empty">Tarih belirlemediğin notlar burada kalır.</p>';
  const dn=L.filter(x=>x.d).length;chip($('#laterChip'),L.length?dn/L.length:0,'All done');if(!L.length)$('#laterChip').textContent='Empty'}
-function addLater(){const i=$('#laterIn'),v=i.value.trim();if(!v)return;S.later.push({id:uid(),t:v,d:false});i.value='';save();renderLater();blip(700,.06)}
+function addDaha sonra(){const i=$('#laterIn'),v=i.value.trim();if(!v)return;S.later.push({id:uid(),t:v,d:false});i.value='';save();renderDaha sonra();blip(700,.06)}
 function sortDump(){const ta=$('#dump'),lines=ta.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length){toast('Write a few thoughts first, one per line');ta.focus();return}
- let w=0,th=0,lt=0;lines.forEach(l=>{const p=parseLine(l);if(p.days.length){addParsed(p,0);w++}else{const T=day().three,i=T.findIndex(x=>!x.t.trim());if(i>=0){T[i]={t:p.t,d:false};th++}else{S.later.push({id:uid(),t:p.t,d:false});lt++}}});
- ta.value='';S.dump='';save();renderLists();renderTodayCal();
- const parts=[];if(w)parts.push(`<b>${w}</b> to my week`);if(th)parts.push(`<b>${th}</b> to My 3`);if(lt)parts.push(`<b>${lt}</b> to Later`);
+ let w=0,th=0,lt=0;lines.forEach(l=>{const p=parseLine(l);if(p.gün.length){addParsed(p,0);w++}else{const T=day().three,i=T.findIndex(x=>!x.t.trim());if(i>=0){T[i]={t:p.t,d:false};th++}else{S.later.push({id:uid(),t:p.t,d:false});lt++}}});
+ ta.value='';S.dump='';save();renderLists();renderBugünCal();
+ const parts=[];if(w)parts.push(`<b>${w}</b> to my week`);if(th)parts.push(`<b>${th}</b> to My 3`);if(lt)parts.push(`<b>${lt}</b> to Daha sonra`);
  $('#dumpOut').innerHTML='Sorted ✦ '+parts.join(' · ');burst($('#sortBtn'),20);blip(880,.12);setTimeout(()=>blip(1175,.14),120);if(th)burst($('#three'),10)}
 
 /* today extras */
@@ -946,23 +946,23 @@ function renderCheck(){const d=day(),ML=['Rough','Low','Okay','Good','Great'],EL
  $('#moodRow').innerHTML=ML.map((l,i)=>`<button class="tap ${d.mood===i+1?'on':''}" data-mood="${i+1}" aria-pressed="${d.mood===i+1}">${face(i+1)}${l}</button>`).join('');
  $('#enRow').innerHTML=EL.map((l,i)=>`<button class="tap ${d.energy===i+1?'on':''}" data-en="${i+1}" aria-pressed="${d.energy===i+1}">${batt(i+1)}${l}</button>`).join('');
  chip($('#ciChip'),((d.mood?1:0)+(d.energy?1:0))/2,'Checked in')}
-function renderSleepBars(){const a=new Date(now.getFullYear(),now.getMonth(),now.getDate());let h='',l='',v=[];
- for(let i=6;i>=0;i--){const x=addDays(a,-i),d=S.days[dk(x)],s=d&&d.sleep!=null?d.sleep:null;if(s!=null)v.push(s);h+=`<i class="${s!=null?'on':''}" style="height:${s!=null?Math.max(6,s/12*44):5}px"></i>`;l+=`<span>${'MTWTFSS'[(x.getDay()+6)%7]}</span>`}
+function renderUykuBars(){const a=new Date(now.getFullYear(),now.getMonth(),now.getDate());let h='',l='',v=[];
+ for(let i=6;i>=0;i--){const x=addDays(a,-i),d=S.gün[dk(x)],s=d&&d.sleep!=null?d.sleep:null;if(s!=null)v.push(s);h+=`<i class="${s!=null?'on':''}" style="height:${s!=null?Math.max(6,s/12*44):5}px"></i>`;l+=`<span>${'MTWTFSS'[(x.getDay()+6)%7]}</span>`}
  $('#sbars').innerHTML=h;$('#sbl').innerHTML=l;$('#sAvg').textContent=v.length?(v.length===1?'1 night logged':v.length+'-night average '+(v.reduce((p,q)=>p+q,0)/v.length).toFixed(1)+' h'):'Your last 7 nights show here'}
 const HAB=[['Su',d=>d.water>0],['Uyku',d=>d.sleep>=7.5],['Hareket',d=>d.steps>0],['Kendime zaman',d=>d.journal]];
-function hStreak(f){const ok=x=>{const v=S.days[dk(x)];return !!(v&&f(v))};let d=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(!ok(d))d=addDays(d,-1);let n=0;while(ok(d)&&n<1000){n++;d=addDays(d,-1)}return n}
+function hStreak(f){const ok=x=>{const v=S.gün[dk(x)];return !!(v&&f(v))};let d=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(!ok(d))d=addDays(d,-1);let n=0;while(ok(d)&&n<1000){n++;d=addDays(d,-1)}return n}
 function renderHStreaks(){const el=$('#hs');if(!el)return;const a=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- el.innerHTML=HAB.map(([n,f],j)=>{let dots='';for(let i=6;i>=0;i--){const v=S.days[dk(addDays(a,-i))];dots+=`<s class="${v&&f(v)?'on':''}"></s>`}return `<div style="--c:var(--t${j+1})"><span>${n}</span><i>${dots}</i><b class="dot">${hStreak(f)}<small style="font:500 12px Outfit;text-shadow:none;margin-left:2px">d</small></b></div>`}).join('')}
+ el.innerHTML=HAB.map(([n,f],j)=>{let dots='';for(let i=6;i>=0;i--){const v=S.gün[dk(addDays(a,-i))];dots+=`<s class="${v&&f(v)?'on':''}"></s>`}return `<div style="--c:var(--t${j+1})"><span>${n}</span><i>${dots}</i><b class="dot">${hStreak(f)}<small style="font:500 12px Outfit;text-shadow:none;margin-left:2px">d</small></b></div>`}).join('')}
 function renderLine(){const inp=$('#line');if(document.activeElement!==inp)inp.value=day().line||'';
- const past=Object.keys(S.days).filter(k=>k<TODAY&&S.days[k].line&&S.days[k].line.trim()).sort().reverse().slice(0,3);
- $('#lines').innerHTML=past.map(k=>`<div><b>${new Date(k+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})}</b>${esc(S.days[k].line)}</div>`).join('')||'<p class="empty">My past lines show up here.</p>'}
-function renderTodayCal(){const B=blocksFor(WEEK).filter(b=>b.d===todayIdx).sort((p,q)=>(p.h==null?-1:p.h)-(q.h==null?-1:q.h));
- $('#tcal').innerHTML=B.length?B.map(b=>`<div style="--c:var(--${b.c})" class="${b.done?'dn':''}"><small>${b.h==null?'Any time':fmtT(b.h)}</small>${b.rec?'↻ ':''}${esc(b.t)}</div>`).join(''):'<p class="empty">Nothing yet. Clear your head above, or open my week.</p>'}
+ const past=Object.keys(S.gün).filter(k=>k<TODAY&&S.gün[k].line&&S.gün[k].line.trim()).sort().reverse().slice(0,3);
+ $('#lines').innerHTML=past.map(k=>`<div><b>${new Date(k+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})}</b>${esc(S.gün[k].line)}</div>`).join('')||'<p class="empty">My past lines show up here.</p>'}
+function renderBugünCal(){const B=blocksFor(WEEK).filter(b=>b.d===todayIdx).sort((p,q)=>(p.h==null?-1:p.h)-(q.h==null?-1:q.h));
+ $('#tcal').innerHTML=B.length?B.map(b=>`<div style="--c:var(--${b.c})" class="${b.done?'dn':''}"><small>${b.h==null?'Any time':fmtT(b.h)}</small>${b.rec?'↻ ':''}${esc(b.t)}</div>`).join(''):'<p class="empty">Nothing yet. Aklındakileri boşalt above, or open my week.</p>'}
 function renderDump(){const ta=$('#dump');if(document.activeElement!==ta)ta.value=S.dump||''}
-function renderPixels(){const fk=Object.keys(S.days).filter(k=>dayScore(S.days[k])).sort()[0],st0=new Date(2026,11,14),st=fk&&fk<dk(st0)?mon(new Date(fk+'T12:00')):st0,en=new Date(2027,11,31),cols=Math.ceil((Math.round((en-st)/864e5)+1)/7),MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let cells='',lab='',logged=0,lastM=-1;
- for(let c=0;c<cols;c++){const ws=addDays(st,c*7);for(let r=0;r<7;r++){const x=addDays(ws,r);if(x>en){cells+='<i style="visibility:hidden"></i>';continue}const k=dk(x),sc=dayScore(S.days[k]);if(sc)logged++;const l=!sc?0:sc<=2?1:sc<=4?2:sc<=6?3:4;cells+=`<i class="l${l} ${k===TODAY?'td':''}" title="${fmtD(x)} · ${sc} of 7"></i>`}
+function renderPixels(){const fk=Object.keys(S.gün).filter(k=>dayScore(S.gün[k])).sort()[0],st0=new Date(2026,11,14),st=fk&&fk<dk(st0)?mon(new Date(fk+'T12:00')):st0,en=new Date(2027,11,31),cols=Math.ceil((Math.round((en-st)/864e5)+1)/7),MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let cells='',lab='',logged=0,lastM=-1;
+ for(let c=0;c<cols;c++){const ws=addDays(st,c*7);for(let r=0;r<7;r++){const x=addDays(ws,r);if(x>en){cells+='<i style="visibility:hidden"></i>';continue}const k=dk(x),sc=dayScore(S.gün[k]);if(sc)logged++;const l=!sc?0:sc<=2?1:sc<=4?2:sc<=6?3:4;cells+=`<i class="l${l} ${k===TODAY?'td':''}" title="${fmtD(x)} · ${sc} of 7"></i>`}
   const e=addDays(ws,6),m=e.getMonth();if(m!==lastM&&c<cols-2){lastM=m;lab+=`<span style="grid-column:${c+1}/span 3">${MO[m]}${e.getFullYear()===2026?' ’26':''}</span>`}}
- const gt=`repeat(${cols},minmax(8px,1fr))`;$('#ypg').style.gridTemplateColumns=gt;$('#ypm').style.gridTemplateColumns=gt;$('#ypg').innerHTML=cells;$('#ypm').innerHTML=lab;$('#ypN').textContent=logged+(logged===1?' day':' days')+' lit up'}
+ const gt=`repeat(${cols},minmax(8px,1fr))`;$('#ypg').style.gridTemplateColumns=gt;$('#ypm').style.gridTemplateColumns=gt;$('#ypg').innerHTML=cells;$('#ypm').innerHTML=lab;$('#ypN').textContent=logged+(logged===1?' day':' gün')+' lit up'}
 
 /* food */
 const SLOTS=[['b','Breakfast'],['l','Lunch'],['s','Snack'],['d','Dinner']];
@@ -988,13 +988,13 @@ const pool=slot=>FOOD.map((f,i)=>Object.assign({i},f)).filter(f=>f.s===slot&&(S.
 const mealsOf=k=>S.meals[k]||(S.meals[k]={});
 const groOf=k=>S.groc[k]||(S.groc[k]={got:{},extra:[]});
 const tagsHTML=tg=>tg&&tg.length?`<span class="tags">${tg.map(x=>`<i class="${x}">${TAGN[x]}</i>`).join('')}</span>`:'';
-function renderFood(){const M=mealsOf(WEEK),a=mon(now);
+function renderYemek Planı(){const M=mealsOf(WEEK),a=mon(now);
  $('#diet').innerHTML=[['veg','Veg'],['egg','+ Eggs'],['all','Everything']].map(([id,n])=>`<button class="${S.diet===id?'on':''}" data-diet="${id}">${n}</button>`).join('');
  let ate=0;$('#plate').innerHTML=SLOTS.map(([s,sn])=>{const k=todayIdx+s,c=M[k];if(c&&c.ate)ate++;return `<div class="meal ${c?'':'none'} ${c&&c.ate?'eaten':''}"><button class="mtop" data-meal="${k}"><span class="em">${c?c.e:'🍽️'}</span><small>${sn}</small><b>${c?esc(c.n):'Tap to pick'}</b>${c?tagsHTML(c.tg):''}</button>${c?`<button class="ate tap" data-ate="${k}">${c.ate?'Ate it ✓':'Ate it'}</button>`:''}</div>`}).join('');
  chip($('#plateChip'),ate/4,'All 4 eaten');
  let g='<div></div>'+DN.map((d,i)=>`<div class="mh ${i===todayIdx?'td':''}">${d} ${addDays(a,i).getDate()}</div>`).join(''),n=0,iron=0;
  SLOTS.forEach(([s,sn])=>{g+=`<div class="msl">${sn}</div>`;for(let i=0;i<7;i++){const k=i+s,c=M[k];if(c){n++;if((c.tg||[]).includes('iron'))iron++}
-  g+=c?`<button class="mc ${i===todayIdx?'td':''} ${c.ate?'eaten':''}" data-meal="${k}"><span class="em">${c.e}</span><span>${esc(c.n)}</span></button>`:`<button class="mc add ${i===todayIdx?'td':''}" data-meal="${k}" aria-label="Add ${sn} on ${DN[i]}">+</button>`}});
+  g+=c?`<button class="mc ${i===todayIdx?'td':''} ${c.ate?'eaten':''}" data-meal="${k}"><span class="em">${c.e}</span><span>${esc(c.n)}</span></button>`:`<button class="mc add ${i===todayIdx?'td':''}" data-meal="${k}" aria-label="Ekle ${sn} on ${DN[i]}">+</button>`}});
  $('#mgrid').innerHTML=g;$('#mealCount').textContent=n+' of 28 planned';
  countUp($('#ironN'),iron);$('#ironTx').textContent=iron===1?'iron-rich meal this week':'iron-rich meals this week';renderGro()}
 function renderGro(){const M=mealsOf(WEEK),G=groOf(WEEK),map=new Map();Object.values(M).forEach(c=>(c.ing||[]).forEach(x=>map.set(x,(map.get(x)||0)+1)));G.extra.forEach(x=>{if(!map.has(x))map.set(x,0)});
@@ -1003,15 +1003,15 @@ function renderGro(){const M=mealsOf(WEEK),G=groOf(WEEK),map=new Map();Object.va
  chip($('#groChip'),items.length?got/items.length:0,'All bought')}
 function planWeek(){const M=mealsOf(WEEK);let k=0;const used=new Set(Object.values(M).map(c=>c.n));
  SLOTS.forEach(([s])=>{const p=pool(s).sort(()=>Math.random()-.5);for(let i=0;i<7;i++){const key=i+s;if(M[key])continue;const f=p.find(x=>!used.has(x.n))||p[Math.floor(Math.random()*p.length)];used.add(f.n);M[key]={n:f.n,e:f.e,tg:f.tg,ing:f.ing,ate:false};k++}});
- if(!k){toast('My week is already planned ✦ tap any meal to swap it');return}
- save();renderFood();if(!RM)$$('#mgrid .mc:not(.add)').forEach((el,i)=>{el.classList.add('pop');el.style.animationDelay=(i*28)+'ms'});
+ if(!k){toast('Haftam is already planned ✦ tap any meal to swap it');return}
+ save();renderYemek Planı();if(!RM)$$('#mgrid .mc:not(.add)').forEach((el,i)=>{el.classList.add('pop');el.style.animationDelay=(i*28)+'ms'});
  blip(700,.1);setTimeout(()=>blip(940,.12),160);burst($('#planWeek'),24);toast(k+' meals planned ✦ tap any to swap')}
 let sheetKey=null;
-function openSheet(k){sheetKey=k;const d=+k[0],s=k.slice(1),c=mealsOf(WEEK)[k];$('#shK').textContent=DN[d]+' · '+SLOTS.find(x=>x[0]===s)[1];$('#shT').textContent=c?c.n:'Pick a meal';$('#mIn').value=c&&!(c.ing||[]).length?c.n:'';
+function openSheet(k){sheetKey=k;const d=+k[0],s=k.slice(1),c=mealsOf(WEEK)[k];$('#shK').textContent=DN[d]+' · '+SLOTS.find(x=>x[0]===s)[1];$('#shT').textContent=c?c.n:'Yemek seç';$('#mIn').value=c&&!(c.ing||[]).length?c.n:'';
  $('#ideas').innerHTML=pool(s).map(f=>`<button class="tap" data-pick="${f.i}"><span class="em">${f.e}</span><span>${esc(f.n)}${tagsHTML(f.tg)}</span></button>`).join('');
  $('#mClr').style.display=c?'':'none';$('#sheet').hidden=false;blip(600,.05);setTimeout(()=>$('#shClose').focus(),50)}
 function closeSheet(){$('#sheet').hidden=true;sheetKey=null}
-function setMeal(k,f){const M=mealsOf(WEEK),old=M[k];M[k]={n:f.n,e:f.e,tg:f.tg||[],ing:f.ing||[],ate:!!(old&&old.ate)};save();closeSheet();renderFood();blip(760,.08);const el=$(`#mgrid [data-meal="${k}"]`);if(el){el.classList.add('pop');burst(el,12)}}
+function setMeal(k,f){const M=mealsOf(WEEK),old=M[k];M[k]={n:f.n,e:f.e,tg:f.tg||[],ing:f.ing||[],ate:!!(old&&old.ate)};save();closeSheet();renderYemek Planı();blip(760,.08);const el=$(`#mgrid [data-meal="${k}"]`);if(el){el.classList.add('pop');burst(el,12)}}
 function saveCustom(){const v=$('#mIn').value.trim();if(!v||!sheetKey)return;setMeal(sheetKey,{n:v,e:'🍽️',tg:[],ing:[]})}
 function addGro(){const i=$('#groIn'),v=i.value.trim();if(!v)return;const G=groOf(WEEK);if(!G.extra.includes(v))G.extra.push(v);i.value='';save();renderGro();blip(700,.06)}
 
@@ -1035,24 +1035,24 @@ function renderWork(){const p=plan();if(!selS||!p.find(s=>s.id===selS))selS=next
  $('#exs').innerHTML=s.ex.map(([n,r],i)=>{const k=nSets(r),arr=st[i]||[];tot+=k;const c=arr.slice(0,k).filter(Boolean).length;dn+=c;const hist=S.kg[s.id+':'+i]||{},last=Object.keys(hist).filter(d=>d<TODAY&&hist[d]).sort().pop();
   return `<div class="exr ${c>=k?'full':''}"><span class="n dot">${i+1}</span><div><input class="nm" data-exn="${i}" value="${esc(n)}" aria-label="Exercise name"><input class="rp" data-exr="${i}" value="${esc(r)}" aria-label="Sets and reps"><div class="lt">${last?'Last time: '+esc(hist[last])+' kg':'Log the weight to track progress'}</div></div><div class="sets">${Array.from({length:k},(_,j)=>`<button class="${arr[j]?'on':''}" data-set="${i}:${j}" aria-label="Set ${j+1} of ${esc(n)}" aria-pressed="${!!arr[j]}">${CHECK}</button>`).join('')}</div><label class="kg"><input inputmode="decimal" data-kg="${i}" value="${esc(hist[TODAY]||'')}" placeholder="–" aria-label="Weight in kg for ${esc(n)}"><span>kg</span></label></div>`}).join('');
  chip($('#exChip'),tot?dn/tot:0,'All sets done');$('#exChip').insertAdjacentHTML('beforeend',` · ${dn}/${tot} sets`);
- const done=!!w[s.id];$('#finishW').textContent=done?'Done ✓ · tap to undo':'Finish workout ✦';$('#finishW').classList.toggle('isdone',done);
+ const done=!!w[s.id];$('#finishW').textContent=done?'Done ✓ · tap to undo':'Hareketi tamamla ✦';$('#finishW').classList.toggle('isdone',done);
  $('#wPill').textContent=wk().gym+' of 4 this week';
  const a=mon(now),ds=new Set(Object.values(w));$('#wdots').innerHTML=DN.map((l,i)=>`<i class="${ds.has(dk(addDays(a,i)))?'on':''}" title="${l}">${l[0]}</i>`).join('');
- renderRestBtns();drawRest();renderWu()}
+ renderMolaBtns();drawMola();renderWu()}
 function tickSet(v){const [i,j]=v.split(':').map(Number),st=setsOf(selS),arr=st[i]||(st[i]=[]);arr[j]=!arr[j];save();renderWork();
- if(arr[j]){blip(500+j*90,.07);burst($(`[data-set="${v}"]`),8);if(S.autoRest!==false)startRest(S.restDef||90)}else blip(380,.05)}
+ if(arr[j]){blip(500+j*90,.07);burst($(`[data-set="${v}"]`),8);if(S.autoMola!==false)startMola(S.restDef||90)}else blip(380,.05)}
 function finishW(){const w=wd(),s=selS;if(w[s]){delete w[s];wk().gym=Math.max(0,wk().gym-1);save();renderWork();blip(380,.08);return}
- w[s]=TODAY;if(wk().gym<4)wk().gym++;save();renderWork();burst($('#finishW'),28);blip(880,.14);setTimeout(()=>blip(1175,.16),140);toast('Workout done ✦ '+wk().gym+' of 4 this week');stopRest()}
+ w[s]=TODAY;if(wk().gym<4)wk().gym++;save();renderWork();burst($('#finishW'),28);blip(880,.14);setTimeout(()=>blip(1175,.16),140);toast('Workout done ✦ '+wk().gym+' of 4 this week');stopMola()}
 let rest={left:0,total:90,t:null};
-function startRest(sec){clearInterval(rest.t);rest.total=sec;rest.left=sec;rest.t=setInterval(()=>{rest.left--;drawRest();if(rest.left<=0){clearInterval(rest.t);rest.t=null;rest.left=0;drawRest();blip(988,.18);setTimeout(()=>blip(1318,.2),170);burst($('#restRing'),16);toast('Rest done · next set ✦')}},1000);drawRest()}
-function stopRest(){clearInterval(rest.t);rest.t=null;rest.left=0;drawRest()}
-function drawRest(){const el=$('#restRing');if(!el)return;const R=72,C=2*Math.PI*R,p=rest.t&&rest.total?rest.left/rest.total:0;let tk='';
+function startMola(sec){clearInterval(rest.t);rest.total=sec;rest.left=sec;rest.t=setInterval(()=>{rest.left--;drawMola();if(rest.left<=0){clearInterval(rest.t);rest.t=null;rest.left=0;drawMola();blip(988,.18);setTimeout(()=>blip(1318,.2),170);burst($('#restRing'),16);toast('Mola done · next set ✦')}},1000);drawMola()}
+function stopMola(){clearInterval(rest.t);rest.t=null;rest.left=0;drawMola()}
+function drawMola(){const el=$('#restRing');if(!el)return;const R=72,C=2*Math.PI*R,p=rest.t&&rest.total?rest.left/rest.total:0;let tk='';
  for(let i=0;i<60;i++){const a=i/60*Math.PI*2-Math.PI/2,on=rest.t&&i/60<p;tk+=`<line x1="${90+Math.cos(a)*83}" y1="${90+Math.sin(a)*83}" x2="${90+Math.cos(a)*88}" y2="${90+Math.sin(a)*88}" style="stroke:${on?'var(--c)':'rgba(255,255,255,.3)'}" stroke-width="2.4" stroke-linecap="round"/>`}
- el.innerHTML=`${tk}<circle cx="90" cy="90" r="${R}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="12"/><circle cx="90" cy="90" r="${R}" fill="none" style="stroke:var(--c);transition:stroke-dashoffset 1s linear" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 90 90)" filter="url(#glowS)"/><text x="90" y="${rest.t?102:99}" text-anchor="middle" fill="#fff" font-family="${rest.t?'Doto,Outfit':'Outfit'}" font-weight="${rest.t?900:600}" font-size="${rest.t?38:24}" filter="url(#glowS)">${rest.t?Math.floor(rest.left/60)+':'+pad(rest.left%60):'Rest'}</text>`;
- $('#restTx').textContent=rest.t?'Breathe. Next set soon.':(S.autoRest!==false?'Starts by itself after each set':'Tap a time to start')}
-function renderRestBtns(){const d=S.restDef||90;$('#rests').innerHTML=[60,90,120].map(s=>`<button class="ghost tap ${d===s?'on':''}" data-rest="${s}">${s<120?s+' s':'2 min'}</button>`).join('')+'<button class="ghost tap" id="restStop">Stop</button>';
- $('#autoWrap').innerHTML=`<button class="chk tap ${S.autoRest!==false?'done':''}" id="autoRest"><span class="box">${CHECK}</span><span class="t">Start the timer after each set</span></button>`}
-const WU=['Easy cardio to warm up','Hip + shoulder mobility','One light practice set'];
+ el.innerHTML=`${tk}<circle cx="90" cy="90" r="${R}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="12"/><circle cx="90" cy="90" r="${R}" fill="none" style="stroke:var(--c);transition:stroke-dashoffset 1s linear" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 90 90)" filter="url(#glowS)"/><text x="90" y="${rest.t?102:99}" text-anchor="middle" fill="#fff" font-family="${rest.t?'Doto,Outfit':'Outfit'}" font-weight="${rest.t?900:600}" font-size="${rest.t?38:24}" filter="url(#glowS)">${rest.t?Math.floor(rest.left/60)+':'+pad(rest.left%60):'Mola'}</text>`;
+ $('#restTx').textContent=rest.t?'Kısa bir mola, sonra devam.':(S.autoMola!==false?'Her setten sonra otomatik başlar':'Başlatmak için süre seç')}
+function renderMolaBtns(){const d=S.restDef||90;$('#rests').innerHTML=[60,90,120].map(s=>`<button class="ghost tap ${d===s?'on':''}" data-rest="${s}">${s<120?s+' s':'2 min'}</button>`).join('')+'<button class="ghost tap" id="restStop">Stop</button>';
+ $('#autoWrap').innerHTML=`<button class="chk tap ${S.autoMola!==false?'done':''}" id="autoMola"><span class="box">${CHECK}</span><span class="t">Start the timer after each set</span></button>`}
+const WU=['Hafif ısınma hareketleri','Esneme ve eklem hareketleri','Hafif hazırlık seti'];
 function renderWu(){const u=day().wu||{};$('#wu').innerHTML=WU.map((x,i)=>`<button class="chk tap ${u[i]?'done':''}" data-wu="${i}"><span class="box">${CHECK}</span><span class="t">${x}</span></button>`).join('')}
 
 /* calendar drag */
@@ -1066,42 +1066,42 @@ function renderWu(){const u=day().wu||{};$('#wu').innerHTML=WU.map((x,i)=>`<butt
 
 /* v6 taps */
 function tapV6(t,D,e){
- if(t.id==='sampleBtn'){if(S.sample){twoTap(t.querySelector('span'),'Clear sample data',clearSample)}else fillSample();return 1}
+ if(t.id==='sampleBtn'){if(S.sample){twoTap(t.querySelector('span'),'Örnek verileri temizle',clearSample)}else fillSample();return 1}
  if(D.ex){const ta=$('#dump');ta.value=(ta.value.trim()?ta.value.replace(/\s*$/,'')+'\n':'')+D.ex;S.dump=ta.value;save();blip(600,.05);return 1}
  if(t.id==='sortBtn'){sortDump();return 1}
  if(D.mood||D.en){const k=D.mood?'mood':'energy',v=+(D.mood||D.en);day()[k]=day()[k]===v?null:v;renderCheck();blip(400+v*80,.07);if(day()[k])burst($(`[data-${D.mood?'mood':'en'}="${v}"]`),10);save();return 1}
  if(t.id==='wkPrev'||t.id==='wkNext'){vw+=t.id==='wkNext'?1:-1;renderWeek();blip(500,.04);return 1}
- if(t.id==='qaBtn'){quickAdd();return 1}
+ if(t.id==='qaBtn'){quickEkle();return 1}
  if(D.bx){removeBlock(D.bx);return 1}
  if(D.bt){toggleBlock(D.bt);return 1}
- if(D.lt){const x=S.later.find(y=>y.id===D.lt);if(x){x.d=!x.d;save();renderLater();if(x.d){blip(720);burst($(`[data-lt="${D.lt}"]`),10)}}return 1}
- if(D.lx){S.later=S.later.filter(y=>y.id!==D.lx);save();renderLater();blip(330,.05);return 1}
- if(t.id==='laterAdd'){addLater();return 1}
- if(t.id==='clearWeek'){twoTap(t,'Clear my week (for a new take)',()=>{delete S.blocks[wkKey()];S.rec=[];S.recDone={};S.later=[];save();renderWeek();blip(400,.1)});return 1}
- if(D.diet){S.diet=D.diet;save();renderFood();blip(500,.04);return 1}
+ if(D.lt){const x=S.later.find(y=>y.id===D.lt);if(x){x.d=!x.d;save();renderDaha sonra();if(x.d){blip(720);burst($(`[data-lt="${D.lt}"]`),10)}}return 1}
+ if(D.lx){S.later=S.later.filter(y=>y.id!==D.lx);save();renderDaha sonra();blip(330,.05);return 1}
+ if(t.id==='laterEkle'){addDaha sonra();return 1}
+ if(t.id==='clearWeek'){twoTap(t,'Haftamı temizle',()=>{delete S.blocks[wkKey()];S.rec=[];S.recDone={};S.later=[];save();renderWeek();blip(400,.1)});return 1}
+ if(D.diet){S.diet=D.diet;save();renderYemek Planı();blip(500,.04);return 1}
  if(t.id==='planWeek'){planWeek();return 1}
  if(D.meal){openSheet(D.meal);return 1}
- if(D.ate){const c=mealsOf(WEEK)[D.ate];if(c){c.ate=!c.ate;save();renderFood();if(c.ate){blip(760);burst($(`[data-ate="${D.ate}"]`),14)}}return 1}
+ if(D.ate){const c=mealsOf(WEEK)[D.ate];if(c){c.ate=!c.ate;save();renderYemek Planı();if(c.ate){blip(760);burst($(`[data-ate="${D.ate}"]`),14)}}return 1}
  if(D.pick){setMeal(sheetKey,FOOD[+D.pick]);return 1}
  if(t.id==='mSurp'){const p=pool(sheetKey.slice(1));setMeal(sheetKey,p[Math.floor(Math.random()*p.length)]);return 1}
- if(t.id==='mClr'){delete mealsOf(WEEK)[sheetKey];save();closeSheet();renderFood();blip(330,.05);return 1}
- if(t.id==='mSave'){saveCustom();return 1}
+ if(t.id==='mClr'){delete mealsOf(WEEK)[sheetKey];save();closeSheet();renderYemek Planı();blip(330,.05);return 1}
+ if(t.id==='mKaydet'){saveCustom();return 1}
  if(t.id==='shClose'){closeSheet();return 1}
  if(D.gro!=null){const G=groOf(WEEK);G.got[D.gro]=!G.got[D.gro];save();renderGro();if(G.got[D.gro])blip(700,.06);return 1}
- if(t.id==='groAdd'){addGro();return 1}
- if(t.id==='clearFood'){twoTap(t,'Clear the meal plan (for a new take)',()=>{delete S.meals[WEEK];delete S.groc[WEEK];save();renderFood();blip(400,.1)});return 1}
+ if(t.id==='groEkle'){addGro();return 1}
+ if(t.id==='clearYemek Planı'){twoTap(t,'Yemek planını temizle',()=>{delete S.meals[WEEK];delete S.groc[WEEK];save();renderYemek Planı();blip(400,.1)});return 1}
  if(D.ses){selS=D.ses;renderWork();blip(520,.05);return 1}
  if(D.set){tickSet(D.set);return 1}
- if(D.rest){S.restDef=+D.rest;save();renderRestBtns();startRest(S.restDef);blip(640,.06);return 1}
- if(t.id==='restStop'){stopRest();return 1}
- if(t.id==='autoRest'){S.autoRest=S.autoRest===false;save();renderRestBtns();drawRest();blip(600,.05);return 1}
+ if(D.rest){S.restDef=+D.rest;save();renderMolaBtns();startMola(S.restDef);blip(640,.06);return 1}
+ if(t.id==='restStop'){stopMola();return 1}
+ if(t.id==='autoMola'){S.autoMola=S.autoMola===false;save();renderMolaBtns();drawMola();blip(600,.05);return 1}
  if(t.id==='finishW'){finishW();return 1}
  if(D.wu!=null){const u=day().wu||(day().wu={});u[D.wu]=!u[D.wu];save();renderWu();if(u[D.wu]){blip(700,.06);burst($(`[data-wu="${D.wu}"] .box`),8)}return 1}
- if(t.id==='clearWork'){twoTap(t,"Reset today's workout (for a new take)",()=>{const d=day();d.sets={};d.wu={};const w=wd();Object.keys(w).forEach(k=>{if(w[k]===TODAY){delete w[k];wk().gym=Math.max(0,wk().gym-1)}});stopRest();save();renderWork();blip(400,.1)});return 1}
+ if(t.id==='clearWork'){twoTap(t,"Bugünkü hareket kaydını sıfırla",()=>{const d=day();d.sets={};d.wu={};const w=wd();Object.keys(w).forEach(k=>{if(w[k]===TODAY){delete w[k];wk().gym=Math.max(0,wk().gym-1)}});stopMola();save();renderWork();blip(400,.1)});return 1}
  return 0}
 document.addEventListener('keydown',e=>{const t=e.target;
  if(e.key==='Escape'&&!$('#sheet').hidden){closeSheet();return}
- if(e.key==='Enter'){if(t.id==='qa'){e.preventDefault();quickAdd()}else if(t.id==='laterIn'){e.preventDefault();addLater()}else if(t.id==='groIn'){e.preventDefault();addGro()}else if(t.id==='mIn'){e.preventDefault();saveCustom()}else if(t.id==='dump'&&(e.metaKey||e.ctrlKey)){e.preventDefault();sortDump()}else if(t.classList&&t.classList.contains('blk')){e.preventDefault();toggleBlock(t.dataset.b)}}});
+ if(e.key==='Enter'){if(t.id==='qa'){e.preventDefault();quickEkle()}else if(t.id==='laterIn'){e.preventDefault();addDaha sonra()}else if(t.id==='groIn'){e.preventDefault();addGro()}else if(t.id==='mIn'){e.preventDefault();saveCustom()}else if(t.id==='dump'&&(e.metaKey||e.ctrlKey)){e.preventDefault();sortDump()}else if(t.classList&&t.classList.contains('blk')){e.preventDefault();toggleBlock(t.dataset.b)}}});
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset)return;
  if(t.id==='dump'){S.dump=t.value;save();return}
  if(t.id==='line'){day().line=t.value;if(t.value.trim()&&!day().journal){day().journal=true;renderCalm();renderMedals()}save();return}
@@ -1115,79 +1115,79 @@ function fillSample(){
  const keep=Object.assign({},S);delete keep._real;const real=JSON.stringify(keep);
  let sd=20271;const rnd=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};const pick=a=>a[Math.floor(rnd()*a.length)];const rint=(a,b)=>a+Math.floor(rnd()*(b-a+1));
  const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- const days={},posted=[],weeks={},wdone={},kg={};
- const LINES=['Slow morning, no phone. Felt calm all day.','Shot three reels before lunch.','Long work day, but the gym felt great.','Lake walk after dinner.','Early night, finally.','Big meeting went really well.','Cooked dal together, best evening this week.'];
- const TH=[['Finish the proposal','Reply to emails','Read 20 pages'],['Film 2 hooks','Gym','Reply to brand'],['Plan the week','Online course module','Call Mum']];
+ const gün={},posted=[],weeks={},wdone={},kg={};
+ const LINES=['Telefonsuz ve sakin bir sabaha zaman ayırdım.','Öğrendiklerimi paylaşmak için zaman ayırdım.','Yoğun bir iş gününün ardından hareket ettim.','Akşam yürüyüşü yaptım.','Dinlenmeye ve uykuya zaman ayırdım.','Önemli bir iş görüşmesi iyi geçti.','Ailece birlikte yemek hazırladık.'];
+ const TH=[['Öncelikli işimi tamamla','E-postalarımı yanıtla','20 sayfa oku'],['Öğrendiklerimi paylaş','Gym','İş bağlantılarımı takip et'],['Haftayı planla','AI öğrenme bloğu','Ailemi ara']];
  for(let i=42;i>=0;i--){const x=addDays(t0,-i),k=dk(x),td=i===0,good=rnd()<.74;
   const d={water:good?8:rint(4,7),sleep:Math.round((good?rint(74,83):rint(62,74))/10*2)/2,steps:good?rint(10000,13800):rint(5200,9600),read:good?rint(20,32):rint(6,18),
    supp:good?{iron:true,c:true,pro:true}:{iron:rnd()<.8,c:rnd()<.7,pro:rnd()<.6},nophone:rnd()<(good?.92:.5),journal:rnd()<(good?.88:.4),three:pick(TH).map(t=>({t,d:rnd()<.8})),mood:rint(3,5),energy:rint(2,5)};
   if(i>0&&i<=6)d.line=LINES[i];
   if(td){Object.assign(d,{water:5,sleep:7.5,steps:6420,read:12,supp:{iron:true,c:true,pro:false},nophone:true,journal:false,mood:4,energy:3,
-   three:[{t:'Finish the proposal',d:true},{t:'Online course module',d:false},{t:'Film content',d:false}]})}
-  days[k]=d;if(i<=11||rnd()<.75)posted.push(k)}
+   three:[{t:'Öncelikli işimi tamamla',d:true},{t:'AI öğrenme bloğu',d:false},{t:'İçerik üret',d:false}]})}
+  gün[k]=d;if(i<=11||rnd()<.75)posted.push(k)}
  const m0=mon(now);
  for(let w=6;w>=0;w--){const ms=addDays(m0,-7*w),wk_=dk(ms),cur=w===0;
   weeks[wk_]={gym:cur?2:rint(3,4),off:cur?6:pick([5,6,6]),date:cur?false:rnd()<.85,
    focus:cur?[{t:'Haftanın öncelikli işini tamamla',d:true},{t:'AI öğrenme bloğu',d:true},{t:'Aile zamanı',d:false}]:[{t:'Hareket için zaman ayır',d:false},{t:'İş / AI projesinde ilerle',d:true},{t:'Kendime zaman ayır',d:rnd()<.7}]};
   const ids=['A','B','C','D'].slice(0,weeks[wk_].gym),dd=cur?[0,2]:[0,2,4,5];wdone[wk_]={};ids.forEach((s,j)=>{const dt=dk(addDays(ms,dd[j]));wdone[wk_][s]=dt;
    const plan0=PLAN0.find(p=>p.id===s);plan0.ex.forEach((e,ei)=>{if(/squat|deadlift|press|row|pulldown|thrust|curls|pushdown|swings/i.test(e[0])){const key=s+':'+ei;(kg[key]||(kg[key]={}))[dt]=String(({A:[12,14,0,40,0,0],B:[8,30,25,7,6,15],C:[40,8,0,0,5,0],D:[30,0,12,0,0]})[s][ei]+(6-w)*(s==='A'&&ei===3?2.5:.5))}});
-   const dy=days[dt];if(dy){dy.sets={};dy.sets[s]={};plan0.ex.forEach((e,ei)=>dy.sets[s][ei]=Array(nSets(e[1])).fill(true))}})}
- days[TODAY].sets={C:{0:[true,true,false,false]}};days[TODAY].wu={0:true,1:true};
+   const dy=gün[dt];if(dy){dy.sets={};dy.sets[s]={};plan0.ex.forEach((e,ei)=>dy.sets[s][ei]=Array(nSets(e[1])).fill(true))}})}
+ gün[TODAY].sets={C:{0:[true,true,false,false]}};gün[TODAY].wu={0:true,1:true};
  const W=WEEK,bl=(t,d,h,dur,c,done)=>({id:uid(),t,d,h,dur,c,done:!!done});
- const rec=[{id:'sgym',t:'Gym',days:[0,2,4],h:7,dur:60,c:'t6'},{id:'sdw',t:'Deep work',days:[0,1,2,3,4],h:9,dur:120,c:'t1'}];
+ const rec=[{id:'sgym',t:'Gym',gün:[0,2,4],h:7,dur:60,c:'t6'},{id:'sdw',t:'Deep work',gün:[0,1,2,3,4],h:9,dur:120,c:'t1'}];
  const recDone={};[0,1,2].forEach(d=>{recDone[W+':sdw:'+d]=true});recDone[W+':sgym:0']=true;recDone[W+':sgym:2']=true;
- const blocks={};blocks[W]=[bl('Online course',1,14,120,'t2',1),bl('Client call',2,15,60,'t1',1),bl('Film reels',3,11.5,90,'t4'),bl('Book dentist',3,null,60,'t3'),
-  bl('Lunch with friends',4,12.5,90,'t7'),bl('Call Mum',5,10,60,'t3'),bl('Date night',5,19.5,150,'t5'),bl('Yoga',6,9,60,'t6'),bl('Grocery run',6,11,60,'t7'),bl('Plan next week',6,18,30,'t2')];
- const later=[{id:uid(),t:'Buy flowers',d:false},{id:uid(),t:'Send brand invoice',d:false},{id:uid(),t:'Plan beach trip dates',d:false},{id:uid(),t:'Back up phone photos',d:true}];
+ const blocks={};blocks[W]=[bl('AI öğrenme zamanı',1,14,120,'t2',1),bl('İş görüşmesi',2,15,60,'t1',1),bl('İçerik hazırlığı',3,11.5,90,'t4'),bl('Randevu al',3,null,60,'t3'),
+  bl('Arkadaşlarla buluşma',4,12.5,90,'t7'),bl('Ailemi ara',5,10,60,'t3'),bl('Aile zamanı',5,19.5,150,'t5'),bl('Hareket zamanı',6,9,60,'t6'),bl('Market alışverişi',6,11,60,'t7'),bl('Gelecek haftayı planla',6,18,30,'t2')];
+ const later=[{id:uid(),t:'Çiçek al',d:false},{id:uid(),t:'Faturayı gönder',d:false},{id:uid(),t:'Aile gezisini planla',d:false},{id:uid(),t:'Fotoğrafları yedekle',d:true}];
  const meals={},M=meals[W]={},used=new Set();
  SLOTS.forEach(([s])=>{const p=FOOD.map((f,i)=>Object.assign({i},f)).filter(f=>f.s===s&&f.dt==='v');for(let i=0;i<7;i++){const f=p.find(x=>!used.has(x.n))||pick(p);used.add(f.n);
   M[i+s]={n:f.n,e:f.e,tg:f.tg,ing:f.ing,ate:i<todayIdx||(i===todayIdx&&(s==='b'||s==='l'))}}});
  const got={};Object.values(M).forEach(c=>(c.ing||[]).forEach(x=>{if(rnd()<.5)got[x]=true}));
- Object.assign(S,{days,posted,weeks,wdone,kg,rec,recDone,blocks,later,meals,groc:{[W]:{got,extra:['coffee beans']}},diet:'veg',
+ Object.assign(S,{gün,posted,weeks,wdone,kg,rec,recDone,blocks,later,meals,groc:{[W]:{got,extra:['coffee beans']}},diet:'veg',
   wheel:{hop:7,content:8,mba:5,body:6,mind:4,money:6,love:8,travel:3},ms:{'hop:0':true,'mba:0':true},cnt:{save:3,trips:1,talks:1},dump:'',sample:true,sampleOffered:true,_real:real});
- seed();save();all();toast('Sample data on ✦ tap "Clear sample data" when you are ready to start')}
+ seed();save();all();toast('Sample data on ✦ tap "Örnek verileri temizle" when you are ready to start')}
 function clearSample(){if(!S._real)return;const wv=S.wv,snd=S.sound;let r={};try{r=JSON.parse(S._real)}catch(e){}
- S=Object.assign({v:3,days:{},weeks:{},ms:{},cnt:{},wheel:{},posted:[],sound:true,t:0},r,{wv,sound:snd,sampleOffered:true});delete S.sample;delete S._real;ensure();seed();save();all();toast('Back to my own data')}
-function renderSampleBtn(){const b=$('#sampleBtn');if(b)b.querySelector('span').textContent=S.sample?'Clear sample data':'Show sample data'}
+ S=Object.assign({v:3,gün:{},weeks:{},ms:{},cnt:{},wheel:{},posted:[],sound:true,t:0},r,{wv,sound:snd,sampleOffered:true});delete S.sample;delete S._real;ensure();seed();save();all();toast('Back to my own data')}
+function renderSampleBtn(){const b=$('#sampleBtn');if(b)b.querySelector('span').textContent=S.sample?'Örnek verileri temizle':'Örnek verileri göster'}
 function autoSample(){renderSampleBtn()}
 
 /* routing */
 const VIEWS=['home','today','week','food','work','goals','chapters','wheel','story'];let curCh=1,played=false;
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
- if(v==='week')renderWeek();if(v==='food')renderFood();if(v==='work')renderWork();
+ if(v==='week')renderWeek();if(v==='food')renderYemek Planı();if(v==='work')renderWork();
  if(v==='home'){renderBig4();renderPixels();if(!played){played=true;setTimeout(playCollage,250)}}
- if(v==='today')renderToday();if(v==='goals')renderGoals();if(v==='chapters')renderChaps(curCh);if(v==='wheel')renderWheel();
+ if(v==='today')renderBugün();if(v==='goals')renderHedefler();if(v==='chapters')renderChaps(curCh);if(v==='wheel')renderWheel();
  window.scrollTo({top:0})}
 function all(){curCh=renderTime();show();renderSampleBtn()}
 
 /* taps */
-function addWater(t,d){const before=day().water;day().water=Math.max(0,Math.min(8,before+d));renderWater();if(d>0)blip(520+day().water*40);else blip(380,.05);if(before<8&&day().water===8)burst($('#bigGlass'),22);save();renderMedals()}
+function addSu(t,d){const before=day().water;day().water=Math.max(0,Math.min(8,before+d));renderSu();if(d>0)blip(520+day().water*40);else blip(380,.05);if(before<8&&day().water===8)burst($('#bigGlass'),22);save();renderMedals()}
 document.addEventListener('click',e=>{
  const sec=e.target.closest('.goal.secret');if(sec&&!e.target.closest('button')){sec.classList.remove('shake');void sec.offsetWidth;sec.classList.add('shake');blip(220,.08);return}
  const t=e.target.closest('button,[data-a],.box,[data-gl]');if(!t)return;const D=t.dataset;shine(t);
  if(tapV6(t,D,e))return;
  if(D.pal){S.wv=WORLDS[(WORLDS.indexOf(S.wv)+1)%WORLDS.length];applyWorld();save();blip(660,.1);burst(t,12);return}
  if(t.id==='replay'){playCollage();return}
- if(t.id==='snd'){S.sound=!S.sound;t.querySelector('span').textContent=S.sound?'Tap sounds on':'Tap sounds off';t.setAttribute('aria-pressed',S.sound);save();return}
- if(t.id==='bigGlass'||t.id==='wAdd'){addWater(t,1);return}
- if(t.id==='wUndo'){addWater(t,-1);return}
- if(D.gl){const i=+D.gl;addWater(t,(day().water===i+1?i:i+1)-day().water);return}
+ if(t.id==='snd'){S.sound=!S.sound;t.querySelector('span').textContent=S.sound?'Dokunma sesleri açık':'Dokunma sesleri kapalı';t.setAttribute('aria-pressed',S.sound);save();return}
+ if(t.id==='bigGlass'||t.id==='wEkle'){addSu(t,1);return}
+ if(t.id==='wGeri al'){addSu(t,-1);return}
+ if(D.gl){const i=+D.gl;addSu(t,(day().water===i+1?i:i+1)-day().water);return}
  if(D.sp){const k=D.sp;day().supp[k]=!day().supp[k];renderSupp();if(day().supp[k]){blip(700);burst($(`[data-sp="${k}"]`),12)}save();renderMedals();return}
- if(t.id==='stepPlus'||t.id==='stepMinus'){day().steps=Math.max(0,day().steps+(t.id==='stepPlus'?1000:-1000));renderSteps();blip(480+day().steps/40,.05);if(day().steps===10000&&t.id==='stepPlus')burst($('#stepRing'),20);save();renderMedals();return}
+ if(t.id==='stepPlus'||t.id==='stepMinus'){day().steps=Math.max(0,day().steps+(t.id==='stepPlus'?1000:-1000));renderHareket();blip(480+day().steps/40,.05);if(day().steps===10000&&t.id==='stepPlus')burst($('#stepRing'),20);save();renderMedals();return}
  if(['rdPlus','rdMinus','rdPlus5'].includes(t.id)){const before=day().read;day().read=Math.max(0,before+({rdPlus:1,rdMinus:-1,rdPlus5:5})[t.id]);renderRead();blip(560,.05);if(before<20&&day().read>=20)burst($('#rdNum'),14);save();renderMedals();return}
  if(t.id==='postBtn'){const i=S.posted.indexOf(TODAY);if(i<0){S.posted.push(TODAY);const f=$('#flame');f.classList.add('pop');setTimeout(()=>f.classList.remove('pop'),500);burst(f,18);blip(760,.12)}else S.posted.splice(i,1);renderStreak();save();return}
  if(D.gy){const i=+D.gy,w=wk();w.gym=w.gym===i+1?i:i+1;renderGym();renderLists();blip(400+w.gym*80);if(w.gym===4)burst($(`[data-gy="3"]`),18);save();return}
  if(D.off){const i=+D.off,w=wk();w.off=w.off===i?null:i;renderGym();blip(600);save();return}
  if(D.c){const c=D.c;if(c==='date')wk().date=!wk().date;else day()[c]=!day()[c];renderCalm();if(c==='date'?wk().date:day()[c]){blip(720);burst($(`[data-c="${c}"] .box`),12)}save();renderMedals();return}
  if(t.classList.contains('box')&&D.k){const arr=D.k==='three'?day().three:wk().focus,x=arr[+D.i];if(!x||x.auto)return;x.d=!x.d;renderLists();if(x.d){blip(720);burst($(`.box[data-k="${D.k}"][data-i="${D.i}"]`),12)}save();return}
- if(D.f){filt=D.f;renderGoals();blip(500,.04);return}
- if(D.ms){const k=D.ms;S.ms[k]=!S.ms[k];save();const hv=location.hash.slice(1)||'home';if(hv==='chapters')renderChaps(curCh);else if(hv==='home')renderBig4();else renderGoals();if(S.ms[k]){blip(880,.1);burst($(`[data-ms="${k}"]`),20)}return}
- if(D.jar){S.cnt.save=Math.max(0,Math.min(50,(S.cnt.save||0)+(+D.jar)));save();renderGoals();blip(620);if(S.cnt.save===50)burst($('[data-jar="1"]'),22);return}
- if(D.cn){const g=GOALS.find(x=>x.id===D.cn);S.cnt[g.id]=((S.cnt[g.id]||0)+1)%(g.n+1);save();renderGoals();if(S.cnt[g.id]){blip(820,.1);burst($(`[data-cn="${g.id}"]`),16)}return}
+ if(D.f){filt=D.f;renderHedefler();blip(500,.04);return}
+ if(D.ms){const k=D.ms;S.ms[k]=!S.ms[k];save();const hv=location.hash.slice(1)||'home';if(hv==='chapters')renderChaps(curCh);else if(hv==='home')renderBig4();else renderHedefler();if(S.ms[k]){blip(880,.1);burst($(`[data-ms="${k}"]`),20)}return}
+ if(D.jar){S.cnt.save=Math.max(0,Math.min(50,(S.cnt.save||0)+(+D.jar)));save();renderHedefler();blip(620);if(S.cnt.save===50)burst($('[data-jar="1"]'),22);return}
+ if(D.cn){const g=GOALS.find(x=>x.id===D.cn);S.cnt[g.id]=((S.cnt[g.id]||0)+1)%(g.n+1);save();renderHedefler();if(S.cnt[g.id]){blip(820,.1);burst($(`[data-cn="${g.id}"]`),16)}return}
  if(D.a){S.wheel[D.a]=((S.wheel[D.a]||0)+1)%11;selA=D.a;save();renderWheel();blip(330+(S.wheel[D.a]||0)*55,.07);if(S.wheel[D.a]===10)burst($(`.area[data-a="${D.a}"]`),14);return}
- if(t.id==='clearDay'){if(t.dataset.arm!=='1'){t.dataset.arm='1';t.textContent='Tap again to reset';setTimeout(()=>{t.dataset.arm='';t.textContent="Reset this page (for a new take)"},3000);return}
-  t.dataset.arm='';t.textContent="Reset this page (for a new take)";const th=day().three;S.days[TODAY]={water:0,sleep:null,steps:0,read:0,supp:{},nophone:false,journal:false,three:th?th.map(x=>({t:x.t,d:false})):null};const w=wk();w.gym=0;w.off=null;w.date=false;(w.focus||[]).forEach(x=>x.d=false);S.posted=S.posted.filter(d=>d!==TODAY);S.dump='';{const W=S.wdone[WEEK];if(W)Object.keys(W).forEach(k=>{if(W[k]===TODAY)delete W[k]});const M=S.meals[WEEK];if(M)SLOTS.forEach(([sl])=>{const c=M[todayIdx+sl];if(c)c.ate=false})}$('#dumpOut').textContent='Anything with a day goes to my week. The rest fills My 3, then Later.';seed();save();renderToday();blip(400,.1);return}
+ if(t.id==='clearDay'){if(t.dataset.arm!=='1'){t.dataset.arm='1';t.textContent='Tap again to reset';setTimeout(()=>{t.dataset.arm='';t.textContent="Bu sayfayı sıfırla"},3000);return}
+  t.dataset.arm='';t.textContent="Bu sayfayı sıfırla";const th=day().three;S.gün[TODAY]={water:0,sleep:null,steps:0,read:0,supp:{},nophone:false,journal:false,three:th?th.map(x=>({t:x.t,d:false})):null};const w=wk();w.gym=0;w.off=null;w.date=false;(w.focus||[]).forEach(x=>x.d=false);S.posted=S.posted.filter(d=>d!==TODAY);S.dump='';{const W=S.wdone[WEEK];if(W)Object.keys(W).forEach(k=>{if(W[k]===TODAY)delete W[k]});const M=S.meals[WEEK];if(M)SLOTS.forEach(([sl])=>{const c=M[todayIdx+sl];if(c)c.ate=false})}$('#dumpOut').textContent='Tarih verdiğin işler haftana, diğerleri bugünün önceliklerine veya sonraya eklenir.';seed();save();renderBugün();blip(400,.1);return}
  if(t.id==='wheelReset'){S.wheel={};selA=null;save();renderWheel();return}
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('box')){e.preventDefault();e.target.click()}});
@@ -1195,9 +1195,9 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.k
 const dial=$('#dial');let drag=false;
 dial.addEventListener('pointerdown',e=>{drag=true;try{dial.setPointerCapture(e.pointerId)}catch(_){}dialAt(e)});
 dial.addEventListener('pointermove',e=>{if(drag)dialAt(e)});
-['pointerup','pointercancel'].forEach(ev=>dial.addEventListener(ev,()=>{if(drag){drag=false;save();renderMedals();renderSleepBars();if(day().sleep>=7.5)burst(dial,16)}}));
+['pointerup','pointercancel'].forEach(ev=>dial.addEventListener(ev,()=>{if(drag){drag=false;save();renderMedals();renderUykuBars();if(day().sleep>=7.5)burst(dial,16)}}));
 window.addEventListener('hashchange',show);
-$('#snd').querySelector('span').textContent=S.sound?'Tap sounds on':'Tap sounds off';
+$('#snd').querySelector('span').textContent=S.sound?'Dokunma sesleri açık':'Dokunma sesleri kapalı';
 /* the water surface keeps moving */
 if(!RM){let ph=0;(function wv(){ph=(ph+0.6)%60;const w=$('#wwave');if(w&&$('#v-today').classList.contains('on'))w.setAttribute('transform',`translate(${ph},0)`);requestAnimationFrame(wv)})()}
 sparkles();renderCollage();all();
@@ -1208,7 +1208,7 @@ sparkles();renderCollage();all();
  const snap=await docRef.get();
  if(snap.exists){const r=JSON.parse((snap.data()||{}).json||'{}');if(r.v!==3){S.t=S.t||1;save()}else if((r.t||0)>(S.t||0)){S=Object.assign(S,r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}seed();applyWorld();all()}else if((S.t||0)>(r.t||0))save()}
  else if(!(snap.metadata&&snap.metadata.fromCache)&&S.t)save();
- $('#saveState').textContent='Saved to my account'}catch(e){$('#saveState').dataset.err=String(e&&e.message||e)}})().finally(autoSample);
+ $('#saveState').textContent='Kaydetd to my account'}catch(e){$('#saveState').dataset.err=String(e&&e.message||e)}})().finally(autoSample);
 }
 </script>
 </body>
