@@ -164,6 +164,16 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 #learningSessionList .learning-session-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
 #learningSessionList .learning-session-row>button{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:none!important;margin:0!important}
 
+
+/* Takvim etkinlikleri: uzun başlık/not ve dar ekran taşmalarını önle */
+#calendarEvents{width:100%;min-width:0;max-width:100%;}
+#calendarEvents .calendar-event{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:10px;width:100%;min-width:0;max-width:100%;}
+#calendarEvents .calendar-event-info{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal;}
+#calendarEvents .calendar-event-info b,#calendarEvents .calendar-event-info small{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.5;}
+#calendarEvents .calendar-event-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%;min-width:0;max-width:100%;}
+#calendarEvents .calendar-event-actions .btn{flex:1 1 110px;width:auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:8px 12px;}
+#selectedDateLabel{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.5;}
+@media(max-width:650px){#calendarEvents .calendar-event-actions .btn{flex:1 1 100%;width:100%;}}
 </style>
 </head>
 <body>
@@ -201,12 +211,12 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 </article>
 <article class="card wide">
  <h3>Google Takvim bağlantısı</h3>
- <p class="muted small">Google hesabını bağlayarak 2027 etkinliklerini ajandaya alabilir ve ajandadaki yeni etkinlikleri Google Takvim'e gönderebilirsin. İşlem yapmadan önce onay istenir.</p>
+ <p class="muted small">Google Takvim ile ajandayı karşılıklı eşitleyebilirsin. Eşitleme öncesinde değişiklikler kontrol edilir; çakışan düzenlemelerde hangi tarafın korunacağı sorulur.</p>
  <div class="field"><label for="googleClientId">Google OAuth Client ID</label><input id="googleClientId" type="text" autocomplete="off" placeholder="...apps.googleusercontent.com"></div>
  <div class="row calendar-actions"><button class="btn" id="saveGoogleClientId" type="button">Client ID'yi kaydet</button><button class="btn soft" id="connectGoogle" type="button">Google hesabına bağlan</button></div>
- <div class="row calendar-actions"><button class="btn soft" id="importGoogleEvents" type="button" disabled>Google'dan 2027 etkinliklerini al</button><button class="btn soft" id="syncGoogleEvents" type="button" disabled>Yeni ajanda etkinliklerini Google'a gönder</button></div>
+ <div class="row calendar-actions"><button class="btn soft" id="importGoogleEvents" type="button" disabled>Google'dan etkinlikleri al</button><button class="btn soft" id="syncGoogleEvents" type="button" disabled>İki yönlü eşitle</button></div>
  <p class="muted small" id="googleStatus" role="status">Bağlantı henüz kurulmadı. Client ID'yi kaydedip Google hesabına bağlan.</p>
- <p class="muted small">Erişim anahtarı yalnızca açık oturum süresince bellekte tutulur; sayfa yenilenince yeniden bağlanman gerekir. Client Secret girme. Google'dan alınan etkinlikleri ajandadan silmek, Google Takvim'deki asıl etkinliği silmez.</p>
+ <p class="muted small">Erişim anahtarı yalnızca açık oturum süresince bellekte tutulur; sayfa yenilenince yeniden bağlanman gerekir. Client Secret girme. Ajandada sildiğin eşleşmiş etkinlik, bir sonraki eşitlemede Google Takvim’den de silinmek üzere işaretlenir.</p>
  <div class="row calendar-actions"><button class="btn soft" id="exportIcs" type="button">Etkinlikleri .ics olarak dışa aktar</button><button class="btn soft" id="openGoogleCalendar" type="button">Google Takvim'i aç</button></div>
 </article>
 </div></section>
@@ -268,7 +278,7 @@ window.addEventListener('unhandledrejection',event=>{
  }catch(ignore){}
 });
 const KEY='denge-donusum-ajanda-2027-v1';
-const defaults={habits:{},priorities:{},weekly:{},learning:{},learningSessions:[],learningTargets:{},courseProgress:{},linkedinPosts:[],linkedinTargets:{},fields:{},events:[],courses:['Google AI Professional Certificate','Building Effective Human-Agent Teams (Beta)','AI Agents with MongoDB'],projects:['AI Agent Development ve Governance yol haritası','Agent Impact & Regression Guardian'],discoveries:[],shopping:[],meals:{},prep:{},family:{},monthly:{}};
+const defaults={habits:{},priorities:{},weekly:{},learning:{},learningSessions:[],learningTargets:{},courseProgress:{},linkedinPosts:[],linkedinTargets:{},fields:{},events:[],deletedGoogleEvents:[],courses:['Google AI Professional Certificate','Building Effective Human-Agent Teams (Beta)','AI Agents with MongoDB'],projects:['AI Agent Development ve Governance yol haritası','Agent Impact & Regression Guardian'],discoveries:[],shopping:[],meals:{},prep:{},family:{},monthly:{}};
 let data;try{data=Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){data={...defaults};}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 let googleAccessToken=null,googleTokenClient=null;
@@ -304,6 +314,14 @@ function googleDateTime(item){
  const get=t=>parts.find(p=>p.type===t)?.value;
  return {date:get('year')+'-'+get('month')+'-'+get('day'),start:get('hour')+':'+get('minute')};
 }
+function eventSnapshot(ev){return {title:ev.title||'',date:ev.date||'',start:ev.start||'09:00',end:ev.end||'10:00',notes:ev.notes||''};}
+function googleItemSnapshot(item){
+ const dt=googleDateTime(item);if(!dt)return null;
+ let end='10:00';
+ if(item.end?.dateTime){const ed=new Date(item.end.dateTime),p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(ed),g=t=>p.find(x=>x.type===t)?.value;end=g('hour')+':'+g('minute');}
+ return {title:item.summary||'(Başlıksız etkinlik)',date:dt.date,start:dt.start,end,notes:item.description||''};
+}
+function googleEventBody(ev){return {summary:ev.title,description:ev.notes||'',start:{dateTime:ev.date+'T'+ev.start+':00',timeZone:'Europe/Istanbul'},end:{dateTime:ev.date+'T'+ev.end+':00',timeZone:'Europe/Istanbul'}};}
 $('#importGoogleEvents').onclick=async()=>{
  try{
   googleStatus('Google Takvim etkinlikleri okunuyor…');
@@ -313,29 +331,60 @@ $('#importGoogleEvents').onclick=async()=>{
   let added=0;
   items.forEach(item=>{
    if(item.status==='cancelled'||!item.start)return;
-   const dt=googleDateTime(item);if(!dt)return;
-   const endValue=item.end?.dateTime||item.end?.date;let end='10:00';
-   if(item.end?.dateTime){const ed=new Date(endValue),p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(ed),g=t=>p.find(x=>x.type===t)?.value;end=g('hour')+':'+g('minute');}
-   else if(item.end?.date){end='10:00';}
-   if((data.events||[]).some(e=>e.googleEventId===item.id))return;
-   data.events.push({id:'gcal-'+item.id,googleEventId:item.id,title:item.summary||'(Başlıksız etkinlik)',date:dt.date,start:dt.start,end,category:'personal',notes:item.description||''});added++;
+   const remote=googleItemSnapshot(item);if(!remote)return;
+   let local=(data.events||[]).find(e=>e.googleEventId===item.id);
+   if(local){if(!local.googleSnapshot)local.googleSnapshot=eventSnapshot(local);return;}
+   data.events.push({id:'gcal-'+item.id,googleEventId:item.id,...remote,category:'personal',googleSnapshot:remote});added++;
   });
-  save();renderCalendar();googleStatus(added+' yeni etkinlik ajandaya alındı. Mevcut eşleşen etkinlikler tekrar eklenmedi.');
+  save();renderCalendar();googleStatus(added+' yeni etkinlik ajandaya alındı. Eşleşen kayıtlar tekrar oluşturulmadı. Değişiklikleri karşılıklı uygulamak için “İki yönlü eşitle”yi kullan.');
  }catch(error){googleStatus('Etkinlikler alınamadı: '+error.message);}
 };
 $('#syncGoogleEvents').onclick=async()=>{
- const pending=(data.events||[]).filter(e=>!e.googleEventId);
- if(!pending.length){googleStatus('Google Takvim’e gönderilecek yeni etkinlik yok.');return;}
- if(!confirm(pending.length+' yeni etkinlik Google Takvim’e eklenecek. Devam edilsin mi?'))return;
- let added=0,failed=0;
- for(const ev of pending){
-  try{
-   const body={summary:ev.title,description:ev.notes||'',start:{dateTime:ev.date+'T'+ev.start+':00',timeZone:'Europe/Istanbul'},end:{dateTime:ev.date+'T'+ev.end+':00',timeZone:'Europe/Istanbul'}};
-   const result=await googleApi('calendars/primary/events',{method:'POST',body:JSON.stringify(body)});
-   ev.googleEventId=result.id;added++;
-  }catch(error){failed++;googleStatus('Bazı etkinlikler gönderilemedi: '+error.message);}
- }
- save();renderCalendar();googleStatus(added+' etkinlik Google Takvim’e gönderildi.'+(failed?' '+failed+' etkinlik gönderilemedi.':''));
+ try{
+  googleStatus('İki yönlü eşitleme için Google Takvim okunuyor…');
+  const timeMin='2027-01-01T00:00:00+03:00',timeMax='2028-01-01T00:00:00+03:00';
+  let pageToken='',items=[];
+  do{const q=new URLSearchParams({timeMin,timeMax,singleEvents:'true',maxResults:'2500'});if(pageToken)q.set('pageToken',pageToken);const result=await googleApi('calendars/primary/events?'+q.toString());items=items.concat(result.items||[]);pageToken=result.nextPageToken||'';}while(pageToken);
+  const remoteById=new Map(items.filter(x=>x.status!=='cancelled').map(x=>[x.id,x]));
+  let created=0,updatedLocal=0,updatedGoogle=0,deleted=0,conflicts=0,failed=0;
+  const tombstones=data.deletedGoogleEvents||[];
+  for(const id of [...tombstones]){
+   try{await googleApi('calendars/primary/events/'+encodeURIComponent(id),{method:'DELETE'});deleted++;}
+   catch(err){if(!String(err.message).includes('404')&&!String(err.message).includes('410')){failed++;continue;}}
+   data.deletedGoogleEvents=data.deletedGoogleEvents.filter(x=>x!==id);
+  }
+  for(const ev of [...(data.events||[])]){
+   if(!ev.googleEventId)continue;
+   const item=remoteById.get(ev.googleEventId);
+   if(!item){
+    if(!(data.deletedGoogleEvents||[]).includes(ev.googleEventId)){data.events=data.events.filter(x=>x.id!==ev.id);updatedLocal++;}
+    continue;
+   }
+   const remote=googleItemSnapshot(item);if(!remote)continue;
+   const baseline=ev.googleSnapshot||eventSnapshot(ev),localNow=eventSnapshot(ev);
+   const localChanged=JSON.stringify(localNow)!==JSON.stringify(baseline);
+   const remoteChanged=JSON.stringify(remote)!==JSON.stringify(baseline);
+   if(localChanged&&remoteChanged){
+    conflicts++;
+    const keepLocal=confirm('Çakışan etkinlik: “'+(ev.title||remote.title)+'”\n\nTamam = Ajanda değişikliğini Google Takvim’e uygula\nİptal = Google Takvim’deki değişikliği ajandaya al');
+    if(keepLocal){
+     try{await googleApi('calendars/primary/events/'+encodeURIComponent(ev.googleEventId),{method:'PATCH',body:JSON.stringify(googleEventBody(ev))});ev.googleSnapshot=localNow;updatedGoogle++;}
+     catch(err){failed++;}
+    }else{Object.assign(ev,remote);ev.googleSnapshot=remote;updatedLocal++;}
+   }else if(localChanged){
+    try{await googleApi('calendars/primary/events/'+encodeURIComponent(ev.googleEventId),{method:'PATCH',body:JSON.stringify(googleEventBody(ev))});ev.googleSnapshot=localNow;updatedGoogle++;}
+    catch(err){failed++;}
+   }else if(remoteChanged){
+    Object.assign(ev,remote);ev.googleSnapshot=remote;updatedLocal++;
+   }else if(!ev.googleSnapshot){ev.googleSnapshot=remote;}
+  }
+  for(const ev of (data.events||[]).filter(x=>!x.googleEventId)){
+   try{const result=await googleApi('calendars/primary/events',{method:'POST',body:JSON.stringify(googleEventBody(ev))});ev.googleEventId=result.id;ev.googleSnapshot=eventSnapshot(ev);created++;}
+   catch(err){failed++;}
+  }
+  save();renderCalendar();
+  googleStatus('Eşitleme tamamlandı · Google’a eklenen: '+created+' · Ajandada güncellenen: '+updatedLocal+' · Google’da güncellenen: '+updatedGoogle+' · Google’dan silinen: '+deleted+' · Çakışma: '+conflicts+' · Hata: '+failed+'.');
+ }catch(error){googleStatus('Eşitleme tamamlanamadı: '+error.message);}
 };
 updateGoogleButtons();
 
@@ -369,7 +418,7 @@ function renderCalendar(){
 function renderCalendarEvents(){
  const d=new Date(selectedCalendarDate+'T12:00:00');$('#selectedDateLabel').textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const events=(data.events||[]).filter(e=>e.date===selectedCalendarDate).sort((a,b)=>(a.start||'').localeCompare(b.start||''));
- $('#calendarEvents').innerHTML=events.length?events.map(e=>'<div class="calendar-event"><div><b>'+esc(e.title)+'</b><small>'+esc(e.start||'')+(e.end?' – '+esc(e.end):'')+' · '+categoryNames[e.category]+'</small>'+(e.notes?'<small>'+esc(e.notes)+'</small>':'')+'</div><div><button class="btn soft" data-google-event="'+e.id+'" type="button">Google Takvim</button><button class="btn pink" data-delete-event="'+e.id+'" type="button">Sil</button></div></div>').join(''):'<p class="muted small">Bu gün için ajandaya eklenmiş etkinlik yok.</p>';
+ $('#calendarEvents').innerHTML=events.length?events.map(e=>'<div class="calendar-event"><div class="calendar-event-info"><b>'+esc(e.title)+'</b><small>'+esc(e.start||'')+(e.end?' – '+esc(e.end):'')+' · '+(categoryNames[e.category]||'Kişisel')+'</small>'+(e.notes?'<small>'+esc(e.notes)+'</small>':'')+'</div><div class="calendar-event-actions"><button class="btn soft" data-edit-event="'+e.id+'" type="button">Düzenle</button><button class="btn soft" data-google-event="'+e.id+'" type="button">Google Takvim</button><button class="btn pink" data-delete-event="'+e.id+'" type="button">Sil</button></div></div>').join(''):'<p class="muted small">Bu gün için ajandaya eklenmiş etkinlik yok.</p>';
 }
 $('#calendarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-caldate]');if(!b)return;selectedCalendarDate=b.dataset.caldate;$('#eventDate').value=selectedCalendarDate;renderCalendar();});
 $('#prevMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar();};
@@ -378,7 +427,7 @@ $('#eventDate').value=selectedCalendarDate;
 $('#eventDate').addEventListener('change',()=>{if($('#eventDate').value){selectedCalendarDate=$('#eventDate').value;const d=new Date(selectedCalendarDate+'T12:00:00');calendarCursor=new Date(d.getFullYear(),d.getMonth(),1);renderCalendar();}});
 $('#addEvent').onclick=()=>{const title=$('#eventTitle').value.trim(),date=$('#eventDate').value,start=$('#eventStart').value,end=$('#eventEnd').value;if(!title||!date||!start||!end){alert('Etkinlik adı, tarih ve saatleri doldur.');return;}if(end<=start){alert('Bitiş saati başlangıçtan sonra olmalı.');return;}const ev={id:'ev-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,date,start,end,category:$('#eventCategory').value,notes:$('#eventNotes').value.trim()};(data.events||(data.events=[])).push(ev);save();$('#eventTitle').value='';$('#eventNotes').value='';selectedCalendarDate=date;calendarCursor=new Date(date+'T12:00:00');renderCalendar();};
 function googleEventUrl(ev){const stamp=t=>ev.date.replace(/-/g,'')+'T'+t.replace(':','')+'00';const p=new URLSearchParams({action:'TEMPLATE',text:ev.title,dates:stamp(ev.start)+'/'+stamp(ev.end),details:ev.notes||'',ctz:'Europe/Istanbul'});return 'https://calendar.google.com/calendar/render?'+p.toString();}
-document.body.addEventListener('click',e=>{const g=e.target.closest('[data-google-event]');if(g){const ev=data.events.find(x=>x.id===g.dataset.googleEvent);if(ev)window.open(googleEventUrl(ev),'_blank','noopener');}const del=e.target.closest('[data-delete-event]');if(del){data.events=data.events.filter(x=>x.id!==del.dataset.deleteEvent);save();renderCalendar();}});
+document.body.addEventListener('click',e=>{const edit=e.target.closest('[data-edit-event]');if(edit){const ev=data.events.find(x=>x.id===edit.dataset.editEvent);if(!ev)return;const title=prompt('Etkinlik adı:',ev.title||'');if(title===null)return;const date=prompt('Tarih (YYYY-AA-GG):',ev.date||'');if(date===null)return;const start=prompt('Başlangıç (SS:DD):',ev.start||'09:00');if(start===null)return;const end=prompt('Bitiş (SS:DD):',ev.end||'10:00');if(end===null)return;const notes=prompt('Not:',ev.notes||'');if(notes===null)return;if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||!/^\\d{2}:\\d{2}$/.test(start)||!/^\\d{2}:\\d{2}$/.test(end)||end<=start||!title.trim()){alert('Etkinlik bilgilerini kontrol et. Tarih YYYY-AA-GG, saat SS:DD biçiminde olmalı.');return;}Object.assign(ev,{title:title.trim(),date,start,end,notes});save();selectedCalendarDate=date;calendarCursor=new Date(date+'T12:00:00');renderCalendar();return;}const g=e.target.closest('[data-google-event]');if(g){const ev=data.events.find(x=>x.id===g.dataset.googleEvent);if(ev)window.open(googleEventUrl(ev),'_blank','noopener');}const del=e.target.closest('[data-delete-event]');if(del){const ev=data.events.find(x=>x.id===del.dataset.deleteEvent);if(ev?.googleEventId){data.deletedGoogleEvents=data.deletedGoogleEvents||[];if(!data.deletedGoogleEvents.includes(ev.googleEventId))data.deletedGoogleEvents.push(ev.googleEventId);}data.events=data.events.filter(x=>x.id!==del.dataset.deleteEvent);save();renderCalendar();}});
 $('#openGoogleCalendar').onclick=()=>window.open('https://calendar.google.com/calendar/u/0/r/month','_blank','noopener');
 $('#exportIcs').onclick=()=>{const escIcs=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//2027 Ajanda//TR'];(data.events||[]).forEach(e=>{lines.push('BEGIN:VEVENT','UID:'+e.id+'@2027-ajanda','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART;TZID=Europe/Istanbul:'+e.date.replace(/-/g,'')+'T'+e.start.replace(':','')+'00','DTEND;TZID=Europe/Istanbul:'+e.date.replace(/-/g,'')+'T'+e.end.replace(':','')+'00','SUMMARY:'+escIcs(e.title));if(e.notes)lines.push('DESCRIPTION:'+escIcs(e.notes));lines.push('END:VEVENT');});lines.push('END:VCALENDAR');const blob=new Blob([lines.join('\\r\\n')],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='2027-ajanda-etkinlikleri.ics';a.click();URL.revokeObjectURL(url);};
 const days=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
