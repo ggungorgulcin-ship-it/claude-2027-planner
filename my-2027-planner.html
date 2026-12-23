@@ -186,6 +186,7 @@ textarea{width:100%;min-height:100px;resize:vertical;padding:11px 13px}
 <section class="page active" id="home"><div class="pagehead"><div><div class="eyebrow">Yeni bir yıl, sürdürülebilir bir tempo</div><h2>Merhaba, 2027 ✨</h2></div><span class="tag">Denge & Dönüşüm</span></div>
 <div class="grid"><article class="card wide"><div class="quote">“2027'de dengeli bir tempoyla öğreniyor, üretiyor ve sevdiklerime zaman ayırıyorum.”</div><div class="tags"><span class="tag">AI & Kariyer</span><span class="tag pink">Aile & Yaşam</span><span class="tag">Kendimi güçlendirmek</span></div></article>
 <article class="card"><h3>2026'dan bana kalan</h3><div class="metric">Dönüşüm</div><p class="muted">Öğrendiklerimi, başardıklarımı ve beni yoranları fark ederek yeni yıla daha bilinçli başlıyorum.</p></article>
+<article class="card wide"><h3>🎙 Sesli komut</h3><p class="muted">Ajandanı konuşarak yönet: günlük öncelik ekle, etkinlik oluştur veya planını sorgula.</p><button class="btn soft" id="homeVoiceShortcut" type="button">Sesli komut ekranına git</button></article>
 <article class="card"><h3>2027'nin üç önceliği</h3><div class="list"><div>✧ <b>AI ve kariyer:</b> öğrenmek, uygulamak, görünürlük kazanmak.</div><div>♡ <b>Aile ve yaşam:</b> Emirhan ve Eylül ile nitelikli zaman.</div><div>☼ <b>Kişisel güçlenme:</b> hareket, dinlenme, hobiler ve birikim.</div></div></article>
 <article class="card"><h3>Bu yılın öğrenme ritmi</h3><div class="metric">2,25–3 saat</div><p class="muted">Pazartesi, Çarşamba, Perşembe · 21.30 sonrası · 45–60 dakika</p></article>
 <article class="card"><h3>Planın çalışma ilkesi</h3><p>En fazla üç ana öncelik. Hafta sonları aile, keşif ve dinlenme için esnek. Aksayan planı suçluluk duymadan yeniden düzenle.</p></article>
@@ -396,6 +397,7 @@ const dayData=()=>data.habits[today()]||(data.habits[today()]={});
 const habits=[['water','Su içmek'],['move','Hareket etmek (ev bisikleti veya Luna ile yürüyüş)'],['sleep','Uyku düzenime dikkat etmek'],['meTime','Kendime zaman ayırmak']];
 function nav(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
+$('#homeVoiceShortcut').onclick=()=>{nav('daily');$('#startVoiceCommand').focus();};
 function renderHabits(){const d=dayData();$('#habits').innerHTML=habits.map(([k,t])=>'<div class="checkrow '+(d[k]?'done':'')+'"><input type="checkbox" data-habit="'+k+'" '+(d[k]?'checked':'')+'><label>'+esc(t)+'</label></div>').join('');const n=habits.filter(([k])=>d[k]).length;$('#habitProgress').style.width=(n/4*100)+'%';$('#habitCount').textContent=n+' / 4 alışkanlık tamamlandı';}
 $('#dailyDate').value=new Date().toISOString().slice(0,10);$('#dailyDate').addEventListener('change',()=>{renderHabits();renderPriorities();loadFields();});
 $('#habits').addEventListener('change',e=>{if(e.target.dataset.habit){dayData()[e.target.dataset.habit]=e.target.checked;save();renderHabits();}});
