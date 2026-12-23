@@ -189,9 +189,9 @@ html{scroll-behavior:smooth}
 .voice-command-card .field{margin:12px 0}
 .voice-command-card textarea{min-height:88px;background:rgba(17,10,55,.2);border-color:#ffffff60}
 #voiceCommandFeedback{padding:11px 13px;border:1px solid #ffffff30;border-radius:13px;background:rgba(255,255,255,.09);line-height:1.5}
-.nav .back-top-nav{justify-content:center!important;margin-bottom:5px;background:rgba(255,255,255,.2)!important;border:1px solid #ffffff65!important;color:#fff!important;font-weight:700!important;box-shadow:inset 0 1px 0 #ffffff45!important;transition:background .2s ease,transform .2s ease!important}
-.nav .back-top-nav:hover{background:rgba(255,255,255,.3)!important;transform:translateY(-1px)}
-@media(max-width:800px){.nav .back-top-nav{grid-column:1/-1;justify-content:center!important;margin-bottom:2px}}
+.nav .voice-nav-btn{justify-content:center!important;margin-bottom:7px;background:linear-gradient(135deg,#fff,#e7e0ff)!important;border:1px solid #fff!important;color:#25164f!important;font-weight:750!important;box-shadow:0 5px 18px #10083240,inset 0 1px 0 #fff!important;transition:filter .2s ease,transform .2s ease!important}
+.nav .voice-nav-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+@media(max-width:800px){.nav .voice-nav-btn{flex:0 0 auto;justify-content:center!important;margin-bottom:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 </style>
@@ -200,7 +200,7 @@ html{scroll-behavior:smooth}
 <header><div class="brand"><div><div class="eyebrow">Kişisel planlama alanım</div><h1>2027 Ajanda</h1><p>Denge & Dönüşüm · Öğren, üret, sevdiklerine zaman ayır.</p></div><div class="year">2027</div></div></header>
 <div class="layout">
 <aside class="sidebar"><nav class="nav" aria-label="Ajanda bölümleri">
-<button class="back-top-nav" id="backToTop" type="button" aria-label="Sayfanın en üstüne dön">↑ En üste al</button><button class="active" data-page="home">✦ Ana Sayfam</button><button data-page="calendar">▦ Takvimim</button><button data-page="daily">☀ Günlük Planım</button><button data-page="weekly">▦ Haftalık Planım</button><button data-page="career">✧ AI & Kariyer</button><button data-page="family">♡ Ailem & Keşif</button><button data-page="food">♧ Yemek Planım</button><button data-page="budget">₺ Bütçem</button><button data-page="monthly">◷ Aylık Değerlendirmem</button>
+<button class="voice-nav-btn" id="navVoiceCommand" type="button" aria-label="Sesli komut alanına git">🎙 Sesli komut</button><button class="active" data-page="home">✦ Ana Sayfam</button><button data-page="calendar">▦ Takvimim</button><button data-page="daily">☀ Günlük Planım</button><button data-page="weekly">▦ Haftalık Planım</button><button data-page="career">✧ AI & Kariyer</button><button data-page="family">♡ Ailem & Keşif</button><button data-page="food">♧ Yemek Planım</button><button data-page="budget">₺ Bütçem</button><button data-page="monthly">◷ Aylık Değerlendirmem</button>
 </nav><div class="side-note"><b>Hatırlatma</b><br>Her şeyi aynı anda yapmak zorunda değilim. Planım bana hizmet eder; gerektiğinde değişebilir.</div></aside>
 <main class="content">
 <section class="page active" id="home"><div class="pagehead"><div><div class="eyebrow">Yeni bir yıl, sürdürülebilir bir tempo</div><h2>Merhaba, 2027 ✨</h2></div><span class="tag">Denge & Dönüşüm</span></div>
@@ -416,7 +416,8 @@ const today=()=>$('#dailyDate').value||new Date().toISOString().slice(0,10);
 const dayData=()=>data.habits[today()]||(data.habits[today()]={});
 const habits=[['water','Su içmek'],['move','Hareket etmek (ev bisikleti veya Luna ile yürüyüş)'],['sleep','Uyku düzenime dikkat etmek'],['meTime','Kendime zaman ayırmak']];
 function nav(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
+document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
+ $('#navVoiceCommand').addEventListener('click',()=>{nav('home');const card=$('#voiceCommandCard');card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('#startVoiceCommand').focus({preventScroll:true});});
 
 function renderHabits(){const d=dayData();$('#habits').innerHTML=habits.map(([k,t])=>'<div class="checkrow '+(d[k]?'done':'')+'"><input type="checkbox" data-habit="'+k+'" '+(d[k]?'checked':'')+'><label>'+esc(t)+'</label></div>').join('');const n=habits.filter(([k])=>d[k]).length;$('#habitProgress').style.width=(n/4*100)+'%';$('#habitCount').textContent=n+' / 4 alışkanlık tamamlandı';}
 $('#dailyDate').value=new Date().toISOString().slice(0,10);$('#dailyDate').addEventListener('change',()=>{renderHabits();renderPriorities();loadFields();});
@@ -523,7 +524,7 @@ function handleVoiceCommand(raw){
  $('#voiceCommandFeedback').textContent='Bu komutu henüz tanıyamadım. Örnek: “Öncelik ekle, raporu tamamla”, “Yarın saat 10 toplantı etkinliği ekle”, “Bugünkü önceliklerimi göster”, “Bugünkü eğitimimi tamamlandı olarak işaretle”.';
 }
 
-const backToTop=$('#backToTop');if(backToTop)backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+
 
 $('#runVoiceCommand').onclick=()=>{const v=$('#voiceCommandText').value.trim();if(v)handleVoiceCommand(v);else $('#voiceCommandFeedback').textContent='Önce komut söyle veya metin alanına yaz.';};
 $('#startVoiceCommand').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('#voiceCommandFeedback').textContent='Bu tarayıcı ses tanımayı desteklemiyor. Komutu metin alanına yazıp “Komutu yorumla” düğmesine basabilirsin.';return;}const rec=new SR();let finalText='',heard=false;const button=$('#startVoiceCommand');rec.lang='tr-TR';rec.interimResults=true;rec.maxAlternatives=1;button.disabled=true;button.classList.add('voice-listening');button.textContent='🔴 Dinliyorum…';$('#voiceCommandText').value='';$('#voiceCommandFeedback').textContent='Mikrofon açılıyor…';rec.onstart=()=>{$('#voiceCommandFeedback').textContent='🎙 Seni dinliyorum. Söylediklerin burada anlık görünecek.';};rec.onspeechstart=()=>{$('#voiceCommandFeedback').textContent='🎙 Konuşmanı algılıyorum…';};rec.onresult=e=>{let interim='';for(let n=e.resultIndex;n<e.results.length;n++){const part=e.results[n][0].transcript;if(e.results[n].isFinal)finalText+=part;else interim+=part;}const live=(finalText+' '+interim).trim();if(live){heard=true;$('#voiceCommandText').value=live;$('#voiceCommandFeedback').textContent='Duyduğum: “'+live+'”';}};rec.onerror=e=>{const messages={'not-allowed':'Mikrofon izni verilmedi. Safari ayarlarından mikrofon iznini aç.','service-not-allowed':'Tarayıcı ses tanıma servisine izin vermedi.','no-speech':'Henüz konuşma algılayamadım. Mikrofon açıkken tekrar deneyebilirsin.',network:'Ses tanıma servisine ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.',aborted:'Ses tanıma durduruldu.'};$('#voiceCommandFeedback').textContent=messages[e.error]||('Ses tanıma hatası: '+e.error);};rec.onend=()=>{button.disabled=false;button.classList.remove('voice-listening');button.textContent='🎙 Sesli komut başlat';if(finalText.trim()){$('#voiceCommandText').value=finalText.trim();$('#voiceCommandFeedback').textContent='✓ Söylediklerin metne aktarıldı. Kontrol edip “Komutu yorumla” düğmesine bas.';}else if(!heard&&!$('#voiceCommandFeedback').textContent.includes('hata')&&!$('#voiceCommandFeedback').textContent.includes('izin'))$('#voiceCommandFeedback').textContent='Konuşmanı net algılayamadım. Tekrar deneyebilir veya komutunu yazarak yorumlatabilirsin.';};try{rec.start();}catch(error){button.disabled=false;button.classList.remove('voice-listening');button.textContent='🎙 Sesli komut başlat';$('#voiceCommandFeedback').textContent='Mikrofon başlatılamadı: '+error.message;}};
