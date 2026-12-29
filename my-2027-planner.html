@@ -617,4 +617,22 @@ $('#startVoiceCommand').onclick=()=>{const SR=window.SpeechRecognition||window.w
 renderHabits();renderPriorities();renderLearning();renderCareerTasks();renderWeek();renderCalendar();renderMeals();renderLearningTracker();renderCourseProgress();renderLinkedin();renderList('#courses','courses');renderList('#projects','projects');renderList('#discoveries','discoveries');renderList('#shopping','shopping');renderFamily();loadFields();renderMonthly();
 })();
 </script>
+<script>
+/* Bağımsız gezinme yedeği: ana uygulama kodundan etkilenmeden sayfa sekmelerini açar. */
+document.addEventListener('click', function(event) {
+  const button = event.target.closest('.nav button[data-page]');
+  if (!button) return;
+  const pageId = button.getAttribute('data-page');
+  const target = document.getElementById(pageId);
+  if (!target) return;
+  event.preventDefault();
+  document.querySelectorAll('.page').forEach(function(page) {
+    page.classList.toggle('active', page.id === pageId);
+  });
+  document.querySelectorAll('.nav button[data-page]').forEach(function(item) {
+    item.classList.toggle('active', item === button);
+  });
+  window.scrollTo({top: 0, behavior: 'auto'});
+}, true);
+</script>
 </body></html>
